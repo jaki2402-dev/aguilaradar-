@@ -2436,5 +2436,15 @@
     "sentiment": "positif",
     "message": "INJ repasse au-dessus de sa moyenne 200 jours (+4 %) : la tendance de fond redevient haussière. Mesure automatique sur les cours, pas un conseil.",
     "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261129-aioz-mm200-dessous",
+    "ticker_ou_theme": "AIOZ",
+    "type": "signal_technique",
+    "signal_kind": "mm200_dessous",
+    "triggered_at": "2026-11-29T03:51:18Z",
+    "sentiment": "négatif",
+    "message": "AIOZ passe sous sa moyenne 200 jours (−3 %) : la tendance de fond devient baissière. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
   }
 ]
