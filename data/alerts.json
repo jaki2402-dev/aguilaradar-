@@ -2446,5 +2446,35 @@
     "sentiment": "négatif",
     "message": "AIOZ passe sous sa moyenne 200 jours (−3 %) : la tendance de fond devient baissière. Mesure automatique sur les cours, pas un conseil.",
     "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261130-aioz-mm200-dessus",
+    "ticker_ou_theme": "AIOZ",
+    "type": "signal_technique",
+    "signal_kind": "mm200_dessus",
+    "triggered_at": "2026-11-30T04:22:06Z",
+    "sentiment": "positif",
+    "message": "AIOZ repasse au-dessus de sa moyenne 200 jours (+0 %) : la tendance de fond redevient haussière. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261130-btc-rsi-survente",
+    "ticker_ou_theme": "BTC",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-11-30T04:22:06Z",
+    "sentiment": "neutre",
+    "message": "BTC entre en zone de survente (RSI 14 j à 30) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −16 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261130-eth-rsi-survente",
+    "ticker_ou_theme": "ETH",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-11-30T04:22:06Z",
+    "sentiment": "neutre",
+    "message": "ETH entre en zone de survente (RSI 14 j à 29) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −21 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
   }
 ]
