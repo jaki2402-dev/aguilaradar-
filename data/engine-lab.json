@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-30T04:22:06Z",
+  "updated_at": "2026-12-01T11:58:12Z",
   "method": "Cas réels : chaque favori, chaque jour avec 200 jours d'historique ; issue = cours 7 ou 14 jours plus tard (horizon de l'actif), seuil ±5 %, comme les verdicts. 60 % des jours les plus anciens pour apprendre, les plus récents pour noter.",
   "period": {
-    "from": "2026-06-18",
-    "cut": "2026-09-21",
-    "to": "2026-11-23"
+    "from": "2026-06-19",
+    "cut": "2026-09-22",
+    "to": "2026-11-24"
   },
   "samples": {
     "total": 2343,
@@ -12,62 +12,62 @@
     "valid": 918
   },
   "actual_valid": {
-    "ACHAT": 112,
-    "ATTENTE": 245,
-    "VENTE": 561
+    "ACHAT": 102,
+    "ATTENTE": 251,
+    "VENTE": 565
   },
   "rules": {
     "tendance_rsi": {
-      "train": 36.4,
-      "valid": 27.8,
+      "train": 36.8,
+      "valid": 27.3,
       "name": "Tendance + RSI",
       "real_recent": 16.7
     },
     "retour_moyenne_rsi": {
-      "train": 37.7,
-      "valid": 13.9,
+      "train": 38.3,
+      "valid": 13,
       "name": "Retour à la moyenne (RSI)",
       "real_recent": 0
     },
     "retour_moyenne_marche": {
-      "train": 37,
-      "valid": 13.1,
+      "train": 37.6,
+      "valid": 12.1,
       "name": "Retour à la moyenne + marché",
       "real_recent": 0
     },
     "tendance_pure": {
-      "train": 30,
-      "valid": 25.9,
+      "train": 29.9,
+      "valid": 25.4,
       "name": "Suivi de tendance",
       "real_recent": 16.7
     },
     "marche_baissier_protege": {
-      "train": 36.8,
-      "valid": 15.1,
+      "train": 37.4,
+      "valid": 14.2,
       "name": "Retour à la moyenne protégé",
       "real_recent": 0
     },
     "sentiment_marche": {
-      "train": 37.7,
-      "valid": 13.9,
+      "train": 38.3,
+      "valid": 13,
       "name": "Sentiment de marché",
       "real_recent": 0
     },
     "sentiment_marche_rsi": {
-      "train": 37.7,
-      "valid": 13.9,
+      "train": 38.3,
+      "valid": 13,
       "name": "Sentiment de marché + RSI",
       "real_recent": 0
     },
     "retour_moyenne_prudent": {
-      "train": 41.2,
-      "valid": 13.3,
+      "train": 41.9,
+      "valid": 12.2,
       "name": "Retour à la moyenne prudent",
       "real_recent": 0
     },
     "regle_apprise": {
-      "train": 36.2,
-      "valid": 26.7,
+      "train": 36.4,
+      "valid": 27.3,
       "name": "Règle apprise",
       "real_recent": 0
     }
@@ -75,28 +75,37 @@
   "learned_rule": {
     "tree": {
       "key": "btc_macd",
-      "threshold": -49.72,
+      "threshold": 387.38,
       "left": {
-        "leaf": "ACHAT",
-        "n": 465
+        "key": "fng",
+        "threshold": 26,
+        "left": {
+          "leaf": "ATTENTE",
+          "n": 225
+        },
+        "right": {
+          "leaf": "ACHAT",
+          "n": 720
+        }
       },
       "right": {
-        "key": "volume_ratio",
-        "threshold": 0.84,
+        "key": "change_30d",
+        "threshold": -10.9,
         "left": {
           "leaf": "VENTE",
-          "n": 329
+          "n": 151
         },
         "right": {
           "leaf": "ATTENTE",
-          "n": 631
+          "n": 329
         }
       }
     },
     "description": [
-      "si Élan du bitcoin < négatif ou nul → ACHAT",
-      "si Élan du bitcoin ≥ négatif ou nul et Volume 7 j / 30 j < 0,84 → VENTE",
-      "si Élan du bitcoin ≥ négatif ou nul et Volume 7 j / 30 j ≥ 0,84 → ATTENTE"
+      "si Élan du bitcoin < positif et Peur / cupidité < 26 → ATTENTE",
+      "si Élan du bitcoin < positif et Peur / cupidité ≥ 26 → ACHAT",
+      "si Élan du bitcoin ≥ positif et Évolution 30 j < -10,9 → VENTE",
+      "si Élan du bitcoin ≥ positif et Évolution 30 j ≥ -10,9 → ATTENTE"
     ]
   },
   "selected": "tendance_rsi",
@@ -104,25 +113,25 @@
     {
       "key": "btc_macd",
       "name": "Élan du bitcoin",
-      "low_below": -248.05,
-      "high_from": 88.15,
+      "low_below": -261.3,
+      "high_from": 85.59,
       "train": {
-        "low_n": 180,
+        "low_n": 165,
         "high_n": 690,
-        "up_low": 82.2,
+        "up_low": 85.5,
         "up_high": 21.7,
-        "down_low": 12.2,
-        "down_high": 34.5
+        "down_low": 9.1,
+        "down_high": 33.8
       },
       "valid": {
-        "low_n": 588,
+        "low_n": 603,
         "high_n": 105,
         "up_low": 6,
         "up_high": 35.2,
-        "down_low": 69.7,
+        "down_low": 68.7,
         "down_high": 32.4
       },
-      "up_diff_train": -60.5,
+      "up_diff_train": -63.8,
       "up_diff_valid": 29.2,
       "predictive": false,
       "direction": null
@@ -130,7 +139,7 @@
     {
       "key": "btc_rsi",
       "name": "RSI du bitcoin",
-      "low_below": 43.5,
+      "low_below": 43.3,
       "high_from": 55.4,
       "train": {
         "low_n": 225,
@@ -143,41 +152,15 @@
       "valid": {
         "low_n": 543,
         "high_n": 210,
-        "up_low": 5.2,
+        "up_low": 4.8,
         "up_high": 30.5,
-        "down_low": 72.4,
+        "down_low": 71.3,
         "down_high": 32.9
       },
       "up_diff_train": -22,
-      "up_diff_valid": 25.3,
+      "up_diff_valid": 25.7,
       "predictive": false,
       "direction": null
-    },
-    {
-      "key": "change_30d",
-      "name": "Évolution 30 j",
-      "low_below": -12.1,
-      "high_from": 11.6,
-      "train": {
-        "low_n": 446,
-        "high_n": 413,
-        "up_low": 28.9,
-        "up_high": 50.1,
-        "down_low": 35.2,
-        "down_high": 18.2
-      },
-      "valid": {
-        "low_n": 333,
-        "high_n": 368,
-        "up_low": 3.6,
-        "up_high": 21.7,
-        "down_low": 70.9,
-        "down_high": 48.9
-      },
-      "up_diff_train": 21.2,
-      "up_diff_valid": 18.1,
-      "predictive": true,
-      "direction": "plus haut → plus de hausses"
     },
     {
       "key": "macd_histogram",
@@ -185,25 +168,51 @@
       "low_below": 0,
       "high_from": 0,
       "train": {
-        "low_n": 303,
-        "high_n": 579,
-        "up_low": 48.8,
-        "up_high": 31.3,
-        "down_low": 18.8,
-        "down_high": 28.7
+        "low_n": 297,
+        "high_n": 585,
+        "up_low": 49.8,
+        "up_high": 32.5,
+        "down_low": 17.8,
+        "down_high": 27.5
       },
       "valid": {
-        "low_n": 478,
-        "high_n": 202,
-        "up_low": 7.7,
-        "up_high": 25.7,
-        "down_low": 65.9,
-        "down_high": 45
+        "low_n": 484,
+        "high_n": 196,
+        "up_low": 7.2,
+        "up_high": 24.5,
+        "down_low": 65.5,
+        "down_high": 46.9
       },
-      "up_diff_train": -17.5,
-      "up_diff_valid": 18,
+      "up_diff_train": -17.3,
+      "up_diff_valid": 17.3,
       "predictive": false,
       "direction": null
+    },
+    {
+      "key": "change_30d",
+      "name": "Évolution 30 j",
+      "low_below": -12.3,
+      "high_from": 11.6,
+      "train": {
+        "low_n": 431,
+        "high_n": 420,
+        "up_low": 29.7,
+        "up_high": 50.5,
+        "down_low": 34.6,
+        "down_high": 17.9
+      },
+      "valid": {
+        "low_n": 346,
+        "high_n": 361,
+        "up_low": 3.8,
+        "up_high": 20.8,
+        "down_low": 68.8,
+        "down_high": 49.9
+      },
+      "up_diff_train": 20.8,
+      "up_diff_valid": 17,
+      "predictive": true,
+      "direction": "plus haut → plus de hausses"
     },
     {
       "key": "fng",
@@ -211,23 +220,23 @@
       "low_below": 28,
       "high_from": 59,
       "train": {
-        "low_n": 600,
-        "high_n": 405,
-        "up_low": 20.5,
-        "up_high": 52.6,
-        "down_low": 35,
-        "down_high": 15.6
+        "low_n": 585,
+        "high_n": 420,
+        "up_low": 20.9,
+        "up_high": 53.3,
+        "down_low": 33.8,
+        "down_high": 15
       },
       "valid": {
-        "low_n": 153,
-        "high_n": 405,
+        "low_n": 168,
+        "high_n": 390,
         "up_low": 6.5,
-        "up_high": 22,
-        "down_low": 60.1,
-        "down_high": 45.7
+        "up_high": 20,
+        "down_low": 57.1,
+        "down_high": 47.4
       },
-      "up_diff_train": 32.1,
-      "up_diff_valid": 15.5,
+      "up_diff_train": 32.4,
+      "up_diff_valid": 13.5,
       "predictive": true,
       "direction": "plus haut → plus de hausses"
     },
@@ -237,49 +246,75 @@
       "low_below": -9.5,
       "high_from": 11.7,
       "train": {
-        "low_n": 660,
-        "high_n": 300,
-        "up_low": 18.9,
-        "up_high": 41.7,
-        "down_low": 33.8,
-        "down_high": 21
+        "low_n": 645,
+        "high_n": 315,
+        "up_low": 19.2,
+        "up_high": 43.2,
+        "down_low": 32.7,
+        "down_high": 20
       },
       "valid": {
-        "low_n": 93,
-        "high_n": 495,
-        "up_low": 7.5,
-        "up_high": 19,
-        "down_low": 49.5,
-        "down_high": 50.5
+        "low_n": 108,
+        "high_n": 480,
+        "up_low": 7.4,
+        "up_high": 17.3,
+        "down_low": 46.3,
+        "down_high": 52.1
       },
-      "up_diff_train": 22.8,
-      "up_diff_valid": 11.5,
-      "predictive": true,
-      "direction": "plus haut → plus de hausses"
+      "up_diff_train": 24,
+      "up_diff_valid": 9.9,
+      "predictive": false,
+      "direction": null
+    },
+    {
+      "key": "rel_strength_30d",
+      "name": "Force relative vs BTC (30 j)",
+      "low_below": -9.4,
+      "high_from": 4.5,
+      "train": {
+        "low_n": 544,
+        "high_n": 379,
+        "up_low": 34,
+        "up_high": 43.8,
+        "down_low": 31.6,
+        "down_high": 22.2
+      },
+      "valid": {
+        "low_n": 236,
+        "high_n": 403,
+        "up_low": 2.5,
+        "up_high": 18.6,
+        "down_low": 72,
+        "down_high": 54.3
+      },
+      "up_diff_train": 9.8,
+      "up_diff_valid": 16.1,
+      "predictive": false,
+      "direction": null
     },
     {
       "key": "change_7d",
       "name": "Évolution 7 j",
-      "low_below": -5.2,
-      "high_from": 2.2,
+      "low_below": -5.3,
+      "high_from": 2.1,
       "train": {
-        "low_n": 364,
-        "high_n": 538,
-        "up_low": 47.3,
-        "up_high": 36.6,
-        "down_low": 20.6,
-        "down_high": 26.8
+        "low_n": 361,
+        "high_n": 546,
+        "up_low": 47.4,
+        "up_high": 38.3,
+        "down_low": 20.2,
+        "down_high": 24.2
       },
       "valid": {
-        "low_n": 413,
-        "high_n": 250,
-        "up_low": 6.8,
-        "up_high": 27.6,
-        "down_low": 64.9,
-        "down_high": 47.2
+        "low_n": 419,
+        "high_n": 236,
+        "up_low": 6.9,
+        "up_high": 24.6,
+        "down_low": 64.2,
+        "down_high": 50.4
       },
-      "up_diff_train": -10.7,
-      "up_diff_valid": 20.8,
+      "up_diff_train": -9.1,
+      "up_diff_valid": 17.7,
       "predictive": false,
       "direction": null
     },
@@ -287,77 +322,51 @@
       "key": "volume_ratio",
       "name": "Volume 7 j / 30 j",
       "low_below": 0.81,
-      "high_from": 1.03,
+      "high_from": 1.04,
       "train": {
-        "low_n": 389,
-        "high_n": 516,
-        "up_low": 32.6,
-        "up_high": 41.7,
-        "down_low": 34.4,
-        "down_high": 22.7
+        "low_n": 382,
+        "high_n": 507,
+        "up_low": 33.5,
+        "up_high": 42.6,
+        "down_low": 33,
+        "down_high": 22.3
       },
       "valid": {
-        "low_n": 365,
-        "high_n": 285,
-        "up_low": 5.8,
-        "up_high": 22.5,
-        "down_low": 66.8,
-        "down_high": 54.7
+        "low_n": 368,
+        "high_n": 275,
+        "up_low": 5.7,
+        "up_high": 20.7,
+        "down_low": 66.6,
+        "down_high": 56
       },
       "up_diff_train": 9.1,
-      "up_diff_valid": 16.7,
-      "predictive": false,
-      "direction": null
-    },
-    {
-      "key": "rel_strength_30d",
-      "name": "Force relative vs BTC (30 j)",
-      "low_below": -9.3,
-      "high_from": 4.5,
-      "train": {
-        "low_n": 548,
-        "high_n": 377,
-        "up_low": 33.9,
-        "up_high": 42.4,
-        "down_low": 31.9,
-        "down_high": 23.6
-      },
-      "valid": {
-        "low_n": 233,
-        "high_n": 410,
-        "up_low": 2.1,
-        "up_high": 20,
-        "down_low": 73,
-        "down_high": 53.4
-      },
-      "up_diff_train": 8.5,
-      "up_diff_valid": 17.9,
+      "up_diff_valid": 15,
       "predictive": false,
       "direction": null
     },
     {
       "key": "sma200_gap_pct",
       "name": "Écart à la moyenne 200 j",
-      "low_below": -10.4,
-      "high_from": 14.4,
+      "low_below": -10.5,
+      "high_from": 14.3,
       "train": {
-        "low_n": 684,
-        "high_n": 265,
-        "up_low": 32.2,
-        "up_high": 40,
-        "down_low": 27.5,
-        "down_high": 27.5
+        "low_n": 674,
+        "high_n": 277,
+        "up_low": 32.8,
+        "up_high": 40.8,
+        "down_low": 26.6,
+        "down_high": 26
       },
       "valid": {
-        "low_n": 97,
-        "high_n": 516,
-        "up_low": 4.1,
-        "up_high": 15.1,
-        "down_low": 66,
-        "down_high": 55
+        "low_n": 106,
+        "high_n": 509,
+        "up_low": 3.8,
+        "up_high": 13.9,
+        "down_low": 63.2,
+        "down_high": 56.2
       },
-      "up_diff_train": 7.8,
-      "up_diff_valid": 11,
+      "up_diff_train": 8,
+      "up_diff_valid": 10.1,
       "predictive": false,
       "direction": null
     },
@@ -367,75 +376,23 @@
       "low_below": 30,
       "high_from": 71,
       "train": {
-        "low_n": 357,
-        "high_n": 572,
-        "up_low": 42.9,
-        "up_high": 36.7,
-        "down_low": 26.9,
-        "down_high": 23.6
+        "low_n": 356,
+        "high_n": 573,
+        "up_low": 44.4,
+        "up_high": 37.2,
+        "down_low": 25.3,
+        "down_high": 23.2
       },
       "valid": {
-        "low_n": 422,
-        "high_n": 213,
-        "up_low": 14.9,
-        "up_high": 1.9,
-        "down_low": 62.1,
-        "down_high": 70
+        "low_n": 416,
+        "high_n": 215,
+        "up_low": 13.9,
+        "up_high": 0.5,
+        "down_low": 62.7,
+        "down_high": 69.8
       },
-      "up_diff_train": -6.2,
-      "up_diff_valid": -13,
-      "predictive": false,
-      "direction": null
-    },
-    {
-      "key": "drawdown_pct",
-      "name": "Repli depuis le plus haut",
-      "low_below": -48,
-      "high_from": -30.6,
-      "train": {
-        "low_n": 618,
-        "high_n": 283,
-        "up_low": 39.2,
-        "up_high": 33.9,
-        "down_low": 28.2,
-        "down_high": 27.9
-      },
-      "valid": {
-        "low_n": 163,
-        "high_n": 498,
-        "up_low": 6.1,
-        "up_high": 13.3,
-        "down_low": 65.6,
-        "down_high": 57.2
-      },
-      "up_diff_train": -5.3,
-      "up_diff_valid": 7.2,
-      "predictive": false,
-      "direction": null
-    },
-    {
-      "key": "rsi14",
-      "name": "RSI 14 j",
-      "low_below": 38.6,
-      "high_from": 56.4,
-      "train": {
-        "low_n": 367,
-        "high_n": 509,
-        "up_low": 35.1,
-        "up_high": 40.3,
-        "down_low": 26.7,
-        "down_high": 19.1
-      },
-      "valid": {
-        "low_n": 412,
-        "high_n": 274,
-        "up_low": 4.4,
-        "up_high": 25.5,
-        "down_low": 68.7,
-        "down_high": 43.8
-      },
-      "up_diff_train": 5.2,
-      "up_diff_valid": 21.1,
+      "up_diff_train": -7.2,
+      "up_diff_valid": -13.4,
       "predictive": false,
       "direction": null
     },
@@ -445,54 +402,106 @@
       "low_below": 64,
       "high_from": 89,
       "train": {
-        "low_n": 617,
+        "low_n": 616,
         "high_n": 316,
-        "up_low": 38.2,
-        "up_high": 42.7,
-        "down_low": 23,
-        "down_high": 28.8
+        "up_low": 38.5,
+        "up_high": 44,
+        "down_low": 22.6,
+        "down_high": 27.5
       },
       "valid": {
-        "low_n": 153,
-        "high_n": 478,
-        "up_low": 0.7,
-        "up_high": 13.6,
-        "down_low": 68.6,
-        "down_high": 60.9
+        "low_n": 154,
+        "high_n": 477,
+        "up_low": 0,
+        "up_high": 12.6,
+        "down_low": 69.5,
+        "down_high": 61.2
       },
-      "up_diff_train": 4.5,
-      "up_diff_valid": 12.9,
+      "up_diff_train": 5.5,
+      "up_diff_valid": 12.6,
+      "predictive": false,
+      "direction": null
+    },
+    {
+      "key": "drawdown_pct",
+      "name": "Repli depuis le plus haut",
+      "low_below": -48.3,
+      "high_from": -30.7,
+      "train": {
+        "low_n": 611,
+        "high_n": 290,
+        "up_low": 39.9,
+        "up_high": 34.8,
+        "down_low": 27.3,
+        "down_high": 26.6
+      },
+      "valid": {
+        "low_n": 169,
+        "high_n": 492,
+        "up_low": 4.7,
+        "up_high": 12.2,
+        "down_low": 64.5,
+        "down_high": 57.9
+      },
+      "up_diff_train": -5.1,
+      "up_diff_valid": 7.5,
+      "predictive": false,
+      "direction": null
+    },
+    {
+      "key": "rsi14",
+      "name": "RSI 14 j",
+      "low_below": 38.5,
+      "high_from": 56.4,
+      "train": {
+        "low_n": 357,
+        "high_n": 519,
+        "up_low": 35.9,
+        "up_high": 40.7,
+        "down_low": 25.5,
+        "down_high": 18.7
+      },
+      "valid": {
+        "low_n": 424,
+        "high_n": 264,
+        "up_low": 4.5,
+        "up_high": 24.2,
+        "down_low": 67.2,
+        "down_high": 45.5
+      },
+      "up_diff_train": 4.8,
+      "up_diff_valid": 19.7,
       "predictive": false,
       "direction": null
     }
   ],
   "errors": {
     "n": 918,
-    "error_pct": 72.2,
+    "error_pct": 72.7,
     "worst": [
       {
         "key": "sma200_gap_pct",
         "name": "Écart à la moyenne 200 j",
         "zone": "haut",
-        "bound": 32.4,
+        "bound": 32,
         "n": 306,
-        "error_pct": 81.7
+        "error_pct": 83
       },
       {
         "key": "drawdown_pct",
         "name": "Repli depuis le plus haut",
         "zone": "haut",
-        "bound": -21.5,
-        "n": 307,
-        "error_pct": 81.1
+        "bound": -21.8,
+        "n": 308,
+        "error_pct": 82.5
       },
       {
-        "key": "volatility_30d_pct",
-        "name": "Volatilité 30 j",
+        "key": "rel_strength_30d",
+        "name": "Force relative vs BTC (30 j)",
         "zone": "haut",
-        "bound": 105,
-        "n": 306,
-        "error_pct": 79.4
+        "bound": 15.5,
+        "n": 307,
+        "error_pct": 79.8
       }
     ],
     "best": [
@@ -500,46 +509,46 @@
         "key": "sma200_gap_pct",
         "name": "Écart à la moyenne 200 j",
         "zone": "bas",
-        "bound": 8.2,
+        "bound": 7.5,
         "n": 305,
-        "error_pct": 47.5
+        "error_pct": 46.6
       },
       {
         "key": "drawdown_pct",
         "name": "Repli depuis le plus haut",
         "zone": "bas",
-        "bound": -36.9,
+        "bound": -37.4,
         "n": 306,
-        "error_pct": 51.6
+        "error_pct": 52.3
       },
       {
         "key": "rsi14",
         "name": "RSI 14 j",
         "zone": "bas",
-        "bound": 33.4,
-        "n": 304,
-        "error_pct": 59.5
+        "bound": 32.9,
+        "n": 306,
+        "error_pct": 60.1
       }
     ]
   },
   "calibration": {
     "ACHAT": {
-      "n": 631,
-      "correct": 79,
+      "n": 623,
+      "correct": 71,
       "btc": {
         "hausse": {
           "n": 56,
           "correct": 24
         },
         "baisse": {
-          "n": 575,
-          "correct": 55
+          "n": 567,
+          "correct": 47
         }
       },
-      "pct": 13
+      "pct": 11
     },
     "ATTENTE": {
-      "n": 113,
+      "n": 110,
       "correct": 43,
       "btc": {
         "hausse": {
@@ -547,34 +556,34 @@
           "correct": 22
         },
         "baisse": {
-          "n": 49,
+          "n": 46,
           "correct": 21
         }
       },
-      "pct": 38
+      "pct": 39
     },
     "VENTE": {
-      "n": 174,
-      "correct": 133,
+      "n": 185,
+      "correct": 137,
       "btc": {
         "hausse": {
           "n": 0,
           "correct": 0
         },
         "baisse": {
-          "n": 174,
-          "correct": 133
+          "n": 185,
+          "correct": 137
         }
       },
-      "pct": 76
+      "pct": 74
     }
   },
   "fng_available": true,
   "corrections": {
     "method": "Par situation (élan du bitcoin × peur/cupidité) : si une autre issue a été plus fréquente d'au moins 10 points sur au moins 80 cas, l'appel de la règle est corrigé vers elle. Validation : apprise sur la période ancienne, notée sur la récente.",
     "test": {
-      "raw_valid": 27.8,
-      "corrected_valid": 16.2,
+      "raw_valid": 27.3,
+      "corrected_valid": 15.4,
       "learned_on_train": 3
     },
     "used": false,
