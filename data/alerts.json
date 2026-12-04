@@ -2516,5 +2516,15 @@
     "sentiment": "négatif",
     "message": "JUP passe sous sa moyenne 200 jours (−2 %) : la tendance de fond devient baissière. Mesure automatique sur les cours, pas un conseil.",
     "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261204-jup-mm200-dessus",
+    "ticker_ou_theme": "JUP",
+    "type": "signal_technique",
+    "signal_kind": "mm200_dessus",
+    "triggered_at": "2026-12-04T11:35:50Z",
+    "sentiment": "positif",
+    "message": "JUP repasse au-dessus de sa moyenne 200 jours (+2 %) : la tendance de fond redevient haussière. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
   }
 ]
