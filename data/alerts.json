@@ -2526,5 +2526,35 @@
     "sentiment": "positif",
     "message": "JUP repasse au-dessus de sa moyenne 200 jours (+2 %) : la tendance de fond redevient haussière. Mesure automatique sur les cours, pas un conseil.",
     "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261205-inj-mm200-dessous",
+    "ticker_ou_theme": "INJ",
+    "type": "signal_technique",
+    "signal_kind": "mm200_dessous",
+    "triggered_at": "2026-12-05T04:33:55Z",
+    "sentiment": "négatif",
+    "message": "INJ passe sous sa moyenne 200 jours (−15 %) : la tendance de fond devient baissière. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261205-tia-rsi-survente",
+    "ticker_ou_theme": "TIA",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-05T04:33:55Z",
+    "sentiment": "neutre",
+    "message": "TIA entre en zone de survente (RSI 14 j à 22) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −41 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261205-ctsi-rsi-survente",
+    "ticker_ou_theme": "CTSI",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-05T04:33:55Z",
+    "sentiment": "neutre",
+    "message": "CTSI entre en zone de survente (RSI 14 j à 24) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −38 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
   }
 ]
