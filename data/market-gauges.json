@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T18:56:06Z",
+  "updated_at": "2026-12-06T03:27:46Z",
   "fear_greed": {
-    "value": 9,
+    "value": 8,
     "classification": "Extreme Fear",
-    "as_of": "2026-12-05T00:00:00Z",
+    "as_of": "2026-12-06T00:00:00Z",
     "source": "alternative.me /fng (Crypto Fear & Greed Index)"
   },
   "btc_dominance": {
-    "pct": 53.21,
-    "as_of": "2026-12-05T18:55:44Z",
+    "pct": 53.11,
+    "as_of": "2026-12-06T03:27:19Z",
     "source": "CoinGecko /api/v3/global (market_cap_percentage.btc)"
   },
   "gold": {
-    "usd_per_oz": 3747.02,
-    "spread_pct": 0.08,
-    "as_of": "2026-12-05T18:55:29Z",
+    "usd_per_oz": 3751.4,
+    "spread_pct": 0.11,
+    "as_of": "2026-12-06T03:27:10Z",
     "source": "CoinGecko /simple/price : moyenne PAX Gold + Tether Gold (jetons adossés chacun à une once d'or) — approximation du cours au comptant"
   },
   "treasury_10y": {
@@ -23,9 +23,9 @@
     "source": "FRED (Réserve fédérale de Saint-Louis), série DGS10"
   },
   "stablecoins": {
-    "total_usd": 278940954111,
-    "change_7d_pct": -0.84,
-    "as_of": "2026-12-05T00:00:00Z",
+    "total_usd": 278040947124,
+    "change_7d_pct": -0.96,
+    "as_of": "2026-12-06T00:00:00Z",
     "source": "DefiLlama /stablecoincharts/all (stablecoins adossés au dollar)"
   },
   "errors": []
