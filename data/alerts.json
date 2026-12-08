@@ -2566,5 +2566,35 @@
     "sentiment": "neutre",
     "message": "LPT entre en zone de survente (RSI 14 j à 30) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −46 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
     "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261208-link-rsi-survente",
+    "ticker_ou_theme": "LINK",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-08T08:22:39Z",
+    "sentiment": "neutre",
+    "message": "LINK entre en zone de survente (RSI 14 j à 27) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −26 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261208-aioz-rsi-survente",
+    "ticker_ou_theme": "AIOZ",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-08T08:22:39Z",
+    "sentiment": "neutre",
+    "message": "AIOZ entre en zone de survente (RSI 14 j à 28) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −18 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "alert-20261208-flux-rsi-survente",
+    "ticker_ou_theme": "FLUX",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-08T08:22:39Z",
+    "sentiment": "neutre",
+    "message": "FLUX entre en zone de survente (RSI 14 j à 24) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −27 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
   }
 ]
