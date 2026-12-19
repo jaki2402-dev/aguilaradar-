@@ -1,80 +1,75 @@
 {
-  "generated_at": "2026-11-02T05:03:21Z",
+  "generated_at": "2026-12-19T18:20:00Z",
   "positions": {
     "bitcoin": {
       "recommendation": "Conserver",
       "conviction": 6,
-      "constat": "Un maintien de la Fed suivi d'une baisse du bitcoin (zone 74 000-78 000 $ selon deux sources aux dates imprécises) pèse sur le sentiment ; flux ETF de la semaine : donnée non confirmée. Socle du portefeuille : pas de raison de renforcer tant que la macro (baisses de taux repoussées) reste défavorable."
+      "constat": "BTC à 46 689 $ (CoinMarketCap, 19/12) : -26 % sur 30 jours, -46 % sur un an. Les ETF américains ont perdu 902 M$ sur la semaine du 14 au 18/12 (+12,6 M$ seulement le 18/12) et 6,2 Md$ en novembre ; la Fed a relevé son taux à 4,00-4,25 % le 9/12 avec deux hausses de plus anticipées en 2027. Socle du portefeuille, mais aucun signal de reprise durable : ne renforcer qu'après 3 jours d'entrées ETF nettes, selon ta propre règle."
     },
     "ethereum": {
       "recommendation": "Conserver",
       "conviction": 5,
-      "constat": "L'ether a décroché plus que le bitcoin après la décision de la Fed (zone 2 250-2 350 $, sources non datées avec certitude) ; flux ETF et staking de la semaine : donnée non confirmée. Plus sensible au risque que BTC, à conserver sans renforcer à ce stade."
+      "constat": "ETH à 1 535 $ : +4,8 % sur 7 jours mais -13,6 % sur 30 jours et -48 % sur un an. Les ETF ether ont reçu 49,2 M$ le 17/12 pendant que ceux du bitcoin saignaient, premier signe de rotation à confirmer. Même cadre macro restrictif que le BTC : rebond technique, pas de changement de tendance."
     },
     "fetch-ai": {
       "recommendation": "Attendre",
-      "conviction": 4,
-      "constat": "Position la plus lourde parmi les altcoins, sur un secteur IA volatil. Aucun catalyseur ni unlock daté confirmé : un tracker indique un calendrier de vesting terminé, une note MEXC mentionne un petit déblocage en juin 2026 (sources divergentes). Pas de renfort sans catalyseur vérifié."
+      "conviction": 3,
+      "constat": "FET à 0,0888 $ : -30 % sur 30 jours, -58 % depuis janvier, 98e capitalisation (226 M$). Aucune actualité de décembre trouvée en deux recherches ; le calendrier du mainnet L1 « fin 2026 ou début 2027 » vient d'une source de juin 2026 non reconfirmée. C'est ta plus grosse ligne en capital engagé et de loin la plus touchée : ne pas moyenner sans catalyseur daté, et trancher FET contre TAO à la revue de fin mars."
     },
     "celestia": {
-      "recommendation": "Attendre",
-      "conviction": 4,
-      "constat": "Les mises à jour Matcha puis Hibiscus sont annoncées, mais le lancement d'Hibiscus n'est pas confirmé et l'unlock d'avril 2026 ne repose que sur une source peu fiable. Position déjà importante : donnée non confirmée sur tout catalyseur de la semaine, donc pas de renfort."
+      "recommendation": "Conserver",
+      "conviction": 3,
+      "constat": "TIA à 0,253 $, -26 % sur 30 jours, avec un plus bas historique à 0,201 $ touché la semaine précédant le 13/12 ; support à 0,335 $ perdu début décembre. Seul fait daté : la feuille de route post-quantique du 4/12 (migration vers 2027-2029), sans effet démontré sur la demande. Ton projet de recharge à 0,30 $ est désormais sous le cours : attendre un plancher confirmé plutôt que d'acheter un couteau qui tombe."
     },
     "chainlink": {
       "recommendation": "Conserver",
       "conviction": 6,
-      "constat": "Fondamentaux solides : partenariats institutionnels fin octobre (LG CNS/Banque de Corée, Anchorage, S&P Global, événement Link:NYC avec Swift, Citi, DTCC), mais cours en baisse d'environ 21 % sur le mois (sources agrégées, chiffres divergents) et aucune entrée nette sur les ETF LINK le 26 octobre. Conserver."
+      "constat": "LINK à 7,86 $ : +9,5 % sur 7 jours, mais -13 % sur 30 jours et plus de 50 % sous le pic d'octobre (~15 $). Faits datés : S&P Stablecoin Stability Assessments disponibles sur Canton via DataLink (9/12), post-quantique prévu en 2027, la réserve détenait 6,93 M LINK au 2/12, Fidelity a déposé un S-1 pour un ETF LINK, et CCIP a arrêté 11 chaînes au 30/11. Résistance 7,50 $ à surveiller ; fondamentaux solides, prix sans confirmation."
     },
     "the-graph": {
-      "recommendation": "Conserver",
-      "conviction": 4,
-      "constat": "Aucune actualité 2026 trouvée sur The Graph : donnée non confirmée pour catalyseurs, unlocks et risques de la semaine. Revenu de la position à surveiller plutôt qu'à renforcer."
+      "recommendation": "Attendre",
+      "conviction": 3,
+      "constat": "GRT à 0,01436 $ : -60 % depuis janvier, -15,7 % sur 30 jours. Aucune actualité de décembre trouvée ; la feuille de route 2026 (Substreams, Amp SQL, staking liquide) est annoncée mais sa livraison n'est pas vérifiée. Ligne sans catalyseur identifié : pas de renfort."
     },
     "peaq-2": {
       "recommendation": "Attendre",
       "conviction": 3,
-      "constat": "Aucune actualité vérifiable trouvée cette semaine sur peaq : donnée non confirmée. Petite position DePIN/machines à faible visibilité ; attendre un catalyseur confirmé."
-    },
-    "livepeer": {
-      "recommendation": "Conserver",
-      "conviction": 4,
-      "constat": "Feuille de route évoquant une initiative de gestion du capital du protocole (échéance février 2026, avancement donnée non confirmée). Capitalisation faible d'après un instantané non daté, donc risque de liquidité élevé. Conserver sans renforcer."
+      "constat": "PEAQ à 0,0178 $ : -9 % sur 7 jours, -18 % sur 30 jours, capitalisation 47 M$ (314e). Aucune actualité de décembre trouvée. Pas de catalyseur daté : conserver sans renforcer."
     },
     "injective-protocol": {
       "recommendation": "Conserver",
       "conviction": 5,
-      "constat": "Un tracker indique l'offre intégralement débloquée, donc pas de pression d'unlock à venir. Catalyseurs de la semaine : donnée non confirmée. Petite ligne, à conserver."
+      "constat": "INJ à 5,03 $ : -29,6 % sur 30 jours mais +11 % depuis janvier, l'une des rares lignes en positif annuel. Faits datés : mise à jour Veyra et lancement d'un ETF mi-novembre (+6 % ce jour-là), enregistrement SEC d'agent de transfert en août. Relatif de force dans un marché faible, mais le cours reste sous pression."
     },
     "cartesi": {
-      "recommendation": "Conserver",
-      "conviction": 4,
-      "constat": "Mises à jour mensuelles officielles jusqu'en juin 2026 : versions alpha du système de preuve de fraude en route vers la production. Aucune actualité d'octobre confirmée. Petite ligne spéculative à conserver."
+      "recommendation": "Attendre",
+      "conviction": 2,
+      "constat": "CTSI à 0,01725 $ : capitalisation 16,8 M$ (616e) et volume 24 h de seulement 0,65 M$, donc liquidité très faible à la sortie. Aucune actualité de décembre trouvée. Conviction minimale : ne pas renforcer, et réfléchir à réduire si la liquidité s'assèche."
     },
     "jupiter-exchange-solana": {
       "recommendation": "Conserver",
       "conviction": 4,
-      "constat": "Aucun unlock ni catalyseur daté vérifié pour JUP cette semaine : donnée non confirmée. Dépend de l'activité de l'écosystème Solana ; petite ligne à conserver."
-    },
-    "arbitrum": {
-      "recommendation": "Attendre",
-      "conviction": 3,
-      "constat": "Les déblocages mensuels d'ARB pour investisseurs et équipe pèsent structurellement sur le cours (source ancienne, calendrier 2026 : donnée non confirmée). Très petite ligne, pas de renfort."
+      "constat": "JUP à 0,1986 $ : -22,8 % sur 30 jours, stable depuis janvier (-0,5 %). Les émissions nettes ont été ramenées vers zéro par vote DAO (75 %, février) et la moitié des revenus finance des rachats. Un déblocage de 200 M JUP était prévu le 31/01/2027 selon Tokenomist (source de fin 2025), peut-être modifié depuis : à reconfirmer avant cette date."
     },
     "ondo-finance": {
       "recommendation": "Conserver",
-      "conviction": 4,
-      "constat": "Le gros déblocage de janvier 2026 est passé ; le calendrier de novembre 2026 n'a pas été trouvé (donnée non confirmée). Thème actifs réels tokenisés porteur sur le long terme, ligne minime à conserver."
+      "conviction": 5,
+      "constat": "ONDO à 0,2191 $ : -26 % sur 30 jours, -43 % depuis janvier, tombé de 4,5 % le 11/12 sans événement propre. Fondamentaux en progrès : plus de 4 Md$ d'actifs tokenisés sur 13 chaînes (Tokenpost, 12/12) et statut de plus grande plateforme de tokenisation revendiqué par Ondo (5/11, communiqué de l'entreprise). Un gros déblocage est évoqué en janvier 2027 (source de janvier 2026, date non reconfirmée) : à vérifier."
     },
     "aioz-network": {
-      "recommendation": "Conserver",
-      "conviction": 4,
-      "constat": "Repositionnement en couche DePIN (Vision Paper V2, janvier 2026) et lancement S3 en février 2026 selon des sources secondaires. Aucune actualité récente confirmée ; conserver."
+      "recommendation": "Attendre",
+      "conviction": 2,
+      "constat": "AIOZ à 0,0554 $ : -7,6 % sur 7 jours, -27 % sur 30 jours, capitalisation 72 M$ et volume 24 h de 1,5 M$. Aucune actualité de décembre trouvée. Pas de catalyseur : ne pas renforcer."
     },
     "zelcash": {
       "recommendation": "Attendre",
-      "conviction": 3,
-      "constat": "Aucune actualité 2026 trouvée sur Flux : donnée non confirmée. Projet DePIN ancien à faible visibilité, ne pas renforcer sans information vérifiée."
+      "conviction": 2,
+      "constat": "FLUX à 0,0392 $ : -63 % depuis janvier, capitalisation 16,7 M$ (622e), 560 M de plafond contre 427 M en circulation. Aucune actualité de décembre trouvée. Micro-cap à conviction minimale : ne pas renforcer."
+    },
+    "bittensor": {
+      "recommendation": "Conserver",
+      "conviction": 5,
+      "constat": "TAO à 178,6 $ : +9,8 % en 24 h et +21 % sur 7 jours, 32e capitalisation, mais -34 % sur 60 jours. Faits datés : bascule des clés de blocs vers la cryptographie post-quantique le 17/12 (précaution, aucune action pour les détenteurs) et environ 1 000 TAO brûlés par jour (Opentensor, 17/12). Rebond fort : ne pas courir après, c'est le candidat de rotation face à FET à trancher fin mars."
     }
   }
 }
