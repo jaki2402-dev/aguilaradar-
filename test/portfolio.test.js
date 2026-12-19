@@ -553,10 +553,10 @@ describe("portfolio.js — renderTransactionCalculator", () => {
     dom = loadPage(["config.js", "prices.js", "portfolio.js", "allocation.js", "app.js"], { html: PORTFOLIO_FIXTURE_HTML });
   });
 
-  it("peuple le menu déroulant avec les 15 favoris", () => {
+  it("peuple le menu déroulant avec les 16 favoris", () => {
     dom.window.renderTransactionCalculator();
     const options = dom.window.document.querySelectorAll("#tx-asset option");
-    expect(options.length).toBe(15);
+    expect(options.length).toBe(16);
     expect(Array.from(options).some((o) => o.value === "bitcoin" && o.textContent.includes("BTC"))).toBe(true);
   });
 

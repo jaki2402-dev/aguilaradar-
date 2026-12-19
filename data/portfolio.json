@@ -1,34 +1,32 @@
 {
-  "updated_at": "2026-09-08",
-  "source": "Saisie manuelle par l'utilisateur (capture d'écran de son app de suivi de portefeuille), pas une automatisation.",
+  "updated_at": "2026-12-19",
+  "source": "Positions enregistrées par l'utilisateur dans l'artefact « Briefing Crypto Hebdo » (dernier enregistrement le 13/12/2026), importées le 19/12/2026. LPT et ARB soldées (qty 0), TAO ajouté. Capital total déclaré dans l'artefact : 12 376 € (positions vendues comprises).",
   "note": "qty et invested sont figés (capital réellement engagé par position) — jamais recalculés automatiquement, jamais déduits d'un prix. Valeur, P&L et P&L% ne sont JAMAIS stockés ici : toujours recalculés en direct à partir du prix live (voir js/portfolio.js). invested dérivé de valeur-P&L affichés par l'app source pour la plupart des lignes (précision à quelques euros près, l'app source arrondit ses propres champs indépendamment) ; FET utilise le champ 'coût total' exact de sa fiche détail, plus fiable.",
   "positions": [
     {
       "cgId": "bitcoin",
-      "qty": 0.0200363,
-      "invested": 1229.36
+      "qty": 0.0286616,
+      "invested": 1608.4
     },
     {
       "cgId": "ethereum",
-      "qty": 0.621512,
-      "invested": 953.5
+      "qty": 0.994198,
+      "invested": 1443.51
     },
     {
       "cgId": "fetch-ai",
-      "qty": 7635.66127307,
-      "invested": 2876.86,
-      "pending": false
+      "qty": 4906.47,
+      "invested": 2652.81
     },
     {
       "cgId": "celestia",
-      "qty": 1535.46,
-      "invested": 1284.66,
-      "pending": false
+      "qty": 1373.82,
+      "invested": 1234.66
     },
     {
       "cgId": "chainlink",
-      "qty": 25.823,
-      "invested": 234.7
+      "qty": 63.857,
+      "invested": 534.7
     },
     {
       "cgId": "the-graph",
@@ -37,15 +35,8 @@
     },
     {
       "cgId": "peaq-2",
-      "qty": 8339.5,
-      "invested": 434.67,
-      "pending": false
-    },
-    {
-      "cgId": "livepeer",
-      "qty": 170.932,
-      "invested": 253.38,
-      "pending": false
+      "qty": 8340.24,
+      "invested": 434.67
     },
     {
       "cgId": "injective-protocol",
@@ -54,8 +45,8 @@
     },
     {
       "cgId": "cartesi",
-      "qty": 5440.18,
-      "invested": 213.9
+      "qty": 10573.57,
+      "invested": 298.32
     },
     {
       "cgId": "jupiter-exchange-solana",
@@ -63,25 +54,24 @@
       "invested": 263.26
     },
     {
-      "cgId": "arbitrum",
-      "qty": 848.08,
-      "invested": 65.3,
-      "pending": false
-    },
-    {
       "cgId": "ondo-finance",
-      "qty": 298.185,
-      "invested": 40.95
+      "qty": 531.114,
+      "invested": 90.94
     },
     {
       "cgId": "aioz-network",
-      "qty": 2007.43,
-      "invested": 291
+      "qty": 1653.73,
+      "invested": 240.05
     },
     {
       "cgId": "zelcash",
-      "qty": 2759.98,
-      "invested": 400
+      "qty": 4075.85,
+      "invested": 500
+    },
+    {
+      "cgId": "bittensor",
+      "qty": 1.949,
+      "invested": 273.34
     }
   ]
 }

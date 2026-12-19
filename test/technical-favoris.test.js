@@ -27,8 +27,8 @@ function referenceMacd(closes) {
 }
 
 describe("scripts/technical-favoris.mjs : mêmes calculs que le site", () => {
-  it("charge les 15 favoris et les fonctions de js/detail.js", () => {
-    expect(site.FAVORIS).toHaveLength(15);
+  it("charge les 16 favoris et les fonctions de js/detail.js", () => {
+    expect(site.FAVORIS).toHaveLength(16);
     expect(site.FAVORIS.map((f) => f.cgId)).toContain("zelcash");
     expect(typeof site.computeMACD).toBe("function");
   });

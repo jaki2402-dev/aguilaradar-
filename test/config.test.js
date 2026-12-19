@@ -154,8 +154,8 @@ describe("config.js — data contracts", () => {
   const SECTOR_COLORS = getGlobal(dom, "SECTOR_COLORS");
   const THRESHOLDS = getGlobal(dom, "THRESHOLDS");
 
-  it("has exactly 15 favoris, per the README", () => {
-    expect(FAVORIS).toHaveLength(15);
+  it("has exactly 16 favoris (15 d'origine + TAO ajouté le 19/12/2026)", () => {
+    expect(FAVORIS).toHaveLength(16);
   });
 
   it("every favori has a unique, non-empty cgId and ticker", () => {

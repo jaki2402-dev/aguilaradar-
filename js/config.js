@@ -81,6 +81,7 @@ const FAVORIS = [
   { ticker: "FLUX", name: "Flux",                             cgId: "zelcash",                              tvSymbol: "BINANCE:FLUXUSDT", aliases: ["zelcash"], utility: "Jeton multi-usage d'un réseau d'infrastructure décentralisée (cloud Web3) : paie les ressources de calcul, collatéralise les nœuds (FluxNodes) et rémunère mineurs et opérateurs de nœuds." },
   { ticker: "ARB",  name: "Arbitrum",                         cgId: "arbitrum",                             tvSymbol: "BINANCE:ARBUSDT", utility: "Jeton de gouvernance pur du plus grand rollup optimistic Ethereum (L2) : vote sur les paramètres du protocole et l'usage du trésor de la fondation — les frais de transaction restent payés en ETH, pas en ARB." },
   { ticker: "INJ",  name: "Injective",                        cgId: "injective-protocol",                   tvSymbol: "BINANCE:INJUSDT", utility: "Jeton de sécurité (staking des validateurs), de gouvernance et de frais d'un layer-1 dédié à la finance décentralisée : 60% des frais d'échange du réseau servent chaque semaine à racheter et brûler de l'INJ." },
+  { ticker: "TAO",  name: "Bittensor",                        cgId: "bittensor",                            tvSymbol: "BINANCE:TAOUSDT", utility: "Jeton d'un réseau décentralisé de marchés d'intelligence artificielle : les mineurs et validateurs sont rémunérés en TAO selon la valeur des modèles qu'ils fournissent." },
 ];
 
 // Secteurs des 15 favoris — classification publique factuelle, utilisée pour repérer une
@@ -97,6 +98,7 @@ const SECTORS = {
   "ondo-finance": "RWA",
   "jupiter-exchange-solana": "DEX",
   livepeer: "IA / Infra vidéo",
+  bittensor: "IA",
   "aioz-network": "DePIN / Stockage",
   zelcash: "DePIN / Cloud",
   arbitrum: "L2",
@@ -114,6 +116,7 @@ const SECTOR_COLORS = {
   "fetch-ai": "#22b8e0", // IA
   "the-graph": "#22b8e0",
   livepeer: "#22b8e0",
+  bittensor: "#22b8e0",
   celestia: "#b48cf2", // infra modulaire / DePIN
   cartesi: "#b48cf2",
   "peaq-2": "#b48cf2",
@@ -141,6 +144,7 @@ const SECTOR_FAMILIES = {
   "fetch-ai": "IA",
   "the-graph": "IA",
   livepeer: "IA",
+  bittensor: "IA",
   celestia: "Infra modulaire / DePIN",
   cartesi: "Infra modulaire / DePIN",
   "peaq-2": "Infra modulaire / DePIN",
