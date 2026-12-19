@@ -1,499 +1,532 @@
 {
-  "last_computed_at": "2026-11-02T08:36:53Z",
+  "last_computed_at": "2026-12-19T19:00:00Z",
   "assets": {
     "BTC": {
-      "last_computed_at": "2026-10-29T08:28:57Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "XAU",
         "name": "Or (marché de l'or investissable)",
         "comparison_note": "Toujours aucune lecture de prix/dominance BTC confirmée et datée du jour trouvée ce cycle (6e cycle consécutif) : les résultats restent des prévisions (Changelly, ~84 073$ pour le 27/10) ou des données vieilles de 2 semaines (AlphaMaven, 81 700-83 300$ du 08 au 12/10). Côté or, le World Gold Council chiffre le marché investissable à environ 15 000 Md$ dans son rapport d'avril 2026, révisé à environ 13 000 Md$ dans une mise à jour citée en octobre 2026 (stock total d'or ~31 000 Md$ fin 2025) — écart entre les deux non résolu, les deux retenus comme fourchette plutôt qu'un chiffre unique. Bitcoin n'a toujours pas de concurrent crypto direct sur le rôle de réserve de valeur numérique."
       },
       "long_term_thesis": {
-        "bull": "Deux résultats trouvés ce cycle pour le 28/10 : Bitget News (probablement via SoSoValue) cite un flux net ETF spot US de 5 246 BTC (~360,3 M$, dont ~4 369 BTC pour IBIT) ; PANews (SoSoValue) cite 202 M$ pour la même date — écart non résolu, année non explicitement confirmée par les sources mais cohérente avec le niveau de prix BTC actuel. À prendre avec prudence, aucun chiffre choisi arbitrairement entre les deux.",
-        "base": "Open interest et funding rate BTC toujours non confirmés ce cycle (6e cycle consécutif) : seuls des résultats non datés avec certitude (~65 Md$ CoinGlass sans date explicite) ou anciens (pic de 47,6 Md$ en octobre 2025 retombé à 20,8 Md$ en mars 2026) ressortent — laissé à null plutôt que reconduit ou estimé.",
-        "bear": "Aucun mouvement whale daté dans la fenêtre stricte des 48h précédant ce cycle (27-29/10/2026) n'a été trouvé. Le résultat le plus proche (deux transferts vers Binance et Coinbase totalisant 1 644 BTC, ~131,9 M$, signalés par @whale_alert) est daté du 26/10/2026, donc antérieur à la fenêtre — non retenu comme évènement de ce cycle.",
-        "assumptions_note": "Sources : Bitget News et PANews/SoSoValue (flux ETF du 28/10, via WebSearch, chiffres contradictoires), CoinGlass (open interest, via WebSearch, non concluant), coinalertnews.com (whale transferts du 26/10, via WebSearch, hors fenêtre), World Gold Council (marché de l'or, rapports avril et octobre 2026, via WebSearch). Accès API direct non tenté avec succès ce cycle (DefiLlama, Farside, CoinGlass tous injoignables via WebFetch — échec DNS, même blocage que les cycles précédents) ; Blockscout non applicable à BTC (non-EVM).",
-        "resume": "Flux ETF BTC positifs le 28/10 (sources divergentes, 202 à 360 M$) ; open interest toujours non confirmé, aucun mouvement whale daté dans les 48h."
+        "bull": "Reprise des entrées ETF (+12,6 M$ le 18/12) et fin de cycle de resserrement si l'inflation (3,7 %) reflue.",
+        "base": "BTC ~46 700 $ : cadre restrictif (Fed 4,00-4,25 % après hausse du 09/12, 10 ans ~4,9 %), ETF en sorties nettes sur décembre (-1,71 Md$).",
+        "bear": "Deux hausses de taux visées en 2027 et sorties ETF persistantes (-6,2 Md$ en novembre) pèseraient sur la liquidité.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "BTC reste sous pression macro : taux en hausse et ETF en sorties nettes en décembre, avec un premier rebond d'entrées le 18/12."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass — tentative via WebSearch ce cycle, résultats toujours non datés avec certitude pour octobre 2026 (~65 Md$ sans date explicite) ou anciens (pic 47,6 Md$ en octobre 2025, retombé à 20,8 Md$ en mars 2026)",
-        "note": "Non confirmé ce cycle (6e cycle consécutif) : aucun résultat daté avec certitude d'octobre 2026 trouvé malgré une nouvelle tentative — laissé à null plutôt que reconduit ou estimé."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": null,
-        "note": "Exposition BTC wrapped/bridgée (WBTC) toujours non reconfirmée ce cycle : trois candidats trouvés, tous incohérents entre eux (page preview DefiLlama ~13,08 Md$ attribuée à la chaîne Bitcoin, non datée, nouveau chiffre ce cycle ; miroir Oak Research ~7,29 Md$, chiffre strictement identique au cycle précédent — suspect de cache ; source française CryptoActu ~2,5 Md$, également identique au cycle précédent). Aucun des trois choisi arbitrairement : laissé à null."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Recherche ciblée refaite ce cycle (whale alert BTC, fenêtre stricte 48h du 27 au 29/10/2026) : aucun évènement daté dans cette fenêtre trouvé. Le résultat le plus proche (deux transferts de 1 644 BTC vers Binance et Coinbase, @whale_alert) est daté du 26/10/2026, donc hors fenêtre — non retenu.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine BTC daté dans les dernières 48 heures ; un transfert du 26/10 est antérieur à la fenêtre et n'est pas retenu."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "ETH": {
-      "last_computed_at": "2026-10-29T08:28:57Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "SOL",
         "name": "Solana",
         "comparison_note": "Toujours aucune lecture datée d'octobre 2026 trouvée ce cycle (5e cycle consécutif) : les résultats disponibles restent tous antérieurs à mai 2026 (Ethereum ~243-275 Md$ contre Solana ~47-54 Md$ selon la source, soit un ratio d'environ x5 à x6, cohérent avec les cycles précédents). Lecture qualitative reconduite, aucun chiffre daté du jour retenu."
       },
       "long_term_thesis": {
-        "bull": "Aucune lecture d'octobre 2026 trouvée pour l'ETF ETHB de BlackRock ce cycle : les seuls chiffres disponibles (254 M$ selon Decrypt, 106,7 M$ selon KuCoin) datent tous de sa semaine de lancement en mars 2026, pas plus récents que le chiffre de ~170 M$ déjà reconduit — aucun retenu comme mise à jour. La TVL DeFi native de la chaîne Ethereum reste à 53,54 Md$ (rapport Dwellir, période arrêtée au 26/09/2026) : toujours aucune lecture plus récente trouvée (désormais âgée d'environ 5 semaines).",
-        "base": "Open interest ETH retrouvé ce cycle exactement identique au chiffre CoinGlass du 09/10/2026 (~32,15 Md$, détail par bourse Binance/OKX/Bybit/Gate inchangé au centime) — 4e occurrence consécutive de la même donnée (désormais âgée de 20 jours), confirmation quasi certaine d'un résultat indexé en cache plutôt qu'une lecture fraîche.",
-        "bear": "Échantillon Blockscout limité ce cycle (100 derniers transferts natifs consultés, soit quelques minutes de blocs seulement, budget de session Blockscout restreint depuis le 08/10/2026 — clé PRO non configurée) : aucun mouvement supérieur à 2,7 ETH observé dans cet échantillon, donc aucun mouvement whale significatif détecté — échantillon non représentatif de la fenêtre complète de 48h, pas une absence confirmée de mouvement.",
-        "assumptions_note": "Sources : Decrypt/KuCoin (ETHB, lancement mars 2026, via WebSearch, non plus récent), Dwellir « État du DeFi T3 2026 » (TVL datée 26/09/2026, via WebSearch, reconduite), CoinGlass (OI daté 09/10/2026, via WebSearch, reconduit pour la 4e fois — cache quasi certain). Blockscout MCP (chain_id=1, /api/v2/advanced-filters, 2 pages de 50 transferts natifs ; /api/v2/stats pour le prix) — budget de session limité à 8 appels/session depuis le 08/10/2026 (clé PRO non configurée), 2 pages seulement explorées. DefiLlama (api.llama.fi) toujours injoignable via WebFetch (échec DNS, même blocage que les cycles précédents).",
-        "resume": "Open interest ETH figé à ~32,15 Md$ (cache quasi certain) ; TVL DeFi stable à 53,54 Md$ ; aucun mouvement whale notable observé."
+        "bull": "Entrées ETF ETH (+49,2 M$ le 17/12) et adoption des actifs tokenisés sur Ethereum.",
+        "base": "ETH ~1 535 $ suit le beta de BTC ; pas de catalyseur propre confirmé en décembre.",
+        "bear": "Liquidité rare et taux élevés freinent le risque ; ETH sous-performe en phase défensive.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "ETH ~1 535 $ : flux ETF légèrement positifs mais dépendance au cadre macro restrictif ; aucun catalyseur propre vérifié."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, article daté du 09/10/2026) — identique pour la 4e fois consécutive",
-        "note": "Chiffre strictement identique au 09/10/2026 (~32,15 Md$, détail par bourse inchangé) retrouvé pour la 4e fois consécutive (09/10, 14/10, 19/10, 24/10, puis 29/10/2026) malgré 20 jours écoulés — confirmation quasi certaine d'une page indexée en cache. Laissé à null plutôt que reconduit comme une lecture fraîche."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 53540000000,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama — via le rapport « État du DeFi T3 2026 » de Dwellir (résultat indexé via WebSearch, chiffre daté du 26/09/2026, TVL de la chaîne Ethereum seule)",
-        "note": "Reconduit à 53,54 Md$ (donnée désormais âgée d'environ 5 semaines) : aucune lecture plus récente trouvée ce cycle (API DefiLlama toujours injoignable via WebFetch — échec DNS —, WebSearch ne remonte qu'un chiffre de mai 2026 à 45,4 Md$, plus ancien, donc non retenu). Variation 7 jours toujours non disponible, laissée à null."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Blockscout MCP chain_id=1, /api/v2/advanced-filters (transaction_types=COIN_TRANSFER, age_from=2026-10-27T08:30Z, age_to=2026-10-29T08:30Z), 2 pages de 50 résultats consultées (budget de session limité à 8 appels, clé PRO non configurée depuis le 08/10/2026) — ces 100 transferts couvrent seulement quelques minutes de blocs (26297176 à 26297191), pas la fenêtre complète de 48h ; tentative de filtre amount_from (500 ETH) en erreur serveur/timeout, non concluante. Montant maximal observé dans l'échantillon : 2,7 ETH. Aucun mouvement whale détecté dans cet échantillon restreint — à ne pas lire comme une absence confirmée sur 48h. Prix ETH de référence : 2 314,53$ (Blockscout /api/v2/stats, 29/10/2026 08h28 UTC).",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine détecté dans l'échantillon consulté ce cycle, mais l'échantillon ne couvre qu'une fraction des 48 dernières heures."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "FET": {
-      "last_computed_at": "2026-10-31T08:24:18Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "RENDER",
         "name": "Render",
         "comparison_note": "Au 31/10/2026 (CoinGecko, compare-coins, appel direct) : FET cote 0,161956 $ (cap. 374,36 M$, rang #121, -95,31% ATH, -1,56% 24h, -8,77% 7j, -33,15% 30j) contre RENDER à 1,57 $ (cap. 837,22 M$, rang #81, -88,41% ATH, -0,51% 24h, -8,79% 7j, -18,55% 30j). RENDER reste ~2,24x plus capitalisé (contre ~2,20x le 26/10/2026), écart qui se réélargit légèrement ; FET recule d'un rang (#120→#121)."
       },
       "long_term_thesis": {
-        "bull": "Recherche ciblée du 31/10/2026 (CoinGecko get-crypto-news + WebSearch) : aucun nouveau catalyseur confirmé depuis l'exploit du pont SingularityNET du 20/09/2026. Le dernier article recensé (17/10/2026, « Bitcoin OG calls for FET price run ») reste non vérifié en détail (contenu non consulté). Faits de référence inchangés : AGI Compute Roadmap du 25/08/2026, ASI:Create en bêta ouverte, mainnet ASI:Chain toujours visé fin 2026.",
-        "base": "Le jeton recule sur 24h (-1,56%), 7 jours (-8,77%) et 30 jours (-33,15%, CoinGecko 31/10/2026), poursuivant la baisse des cycles précédents. Reste à -95,31% de son ATH.",
-        "bear": "L'exploit du pont SingularityNET du 20/09/2026 reste le dernier risque confirmé daté, aucun nouveau fait trouvé ce cycle. Open interest (CoinGlass via WebSearch) toujours incompatible avec le prix live (un relevé à 88,98 M$ affiché à un prix de 0,293 $, très éloigné du prix réel de 0,161956 $) — 7e cycle consécutif avec des chiffres en cache incohérents.",
-        "assumptions_note": "Prix/cap : CoinGecko compare-coins, appel direct, 31/10/2026. Catalyseurs : CoinGecko get-crypto-news + WebSearch du 31/10/2026, aucun fait nouveau daté structurant trouvé depuis le 20/09/2026. Aucune extrapolation non sourcée. Ne constitue pas un conseil d'investissement.",
-        "resume": "FET poursuit son recul sur 24 h, 7 j et 30 j (−33 % sur 30 j) et reste à −95 % de son ATH ; risque : exploit du pont SingularityNET du 20/09 toujours non résolu."
+        "bull": "Lancement du L1 évoqué fin 2026/début 2027 (source de juin 2026, non confirmée).",
+        "base": "FET ~0,089 $ : aucune actualité de décembre trouvée ; thèse IA sans catalyseur daté.",
+        "bear": "Absence de catalyseur et rotation hors IA prolongeraient la baisse.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "FET : donnée non trouvée pour décembre ; le L1 évoqué pour fin 2026/début 2027 reste non confirmé."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, aucun appel API direct possible — coinglass.com bloqué par le proxy réseau, reconfirmé le 31/10/2026)",
-        "note": "Relevé CoinGlass trouvé le 31/10/2026 affiche 88,98 M$ d'OI à un prix de 0,293 $ — incompatible avec le prix live CoinGecko (0,161956 $, écart ~81%). Une note KuCoin donne un funding de +0,0002% mais non datée. 7e cycle consécutif avec des chiffres en cache incompatibles avec le prix réel. Laissé à null conformément à la règle anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": null,
-        "note": "Recherche WebSearch ciblée le 31/10/2026 (incluant la piste wrapped/bridged ASI Alliance) : toujours aucune page DefiLlama dédiée identifiée pour FET/ASI Alliance, ni de chiffre de TVL wrapped/bridged fiable. api.llama.fi confirmé bloqué en appel direct ce cycle (échec DNS). Conclusion inchangée depuis plusieurs cycles."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
-        "available": true,
-        "note": "ERC-20 sur Ethereum (contrat 0xaea46A60368A7bD060eec7Df8CBa43b7EF41Ad85). Fenêtre du 29/10/2026 08:20 UTC au 31/10/2026 08:20 UTC, flux vers/depuis le hot wallet Binance 0x28C6c06298d514Db089934071355E5743bf21d60 (Blockscout get_token_transfers_by_address, chain_id=1, filtre token=FET) : plusieurs dépôts/retraits modestes (13 778 à 200 000 FET, soit ~2 200 $ à ~32 600 $), cohérents avec les cycles précédents, mais aussi deux sorties bien plus importantes vers une adresse non identifiée (0x5227f603C1eE34CE3C06eFe6477003BDfCCB2f8c, appel de contrat méthode 0x8a179be4, pas un simple transfer) : 398 355 FET (~64 900 $) le 29/10 à 21h04 UTC puis surtout 19 393 579,71 FET (~3,16 M$) le 29/10 à 20h24 UTC — un ordre de grandeur nettement supérieur aux flux observés aux cycles précédents (~43 500 $ au 26/10/2026). Adresse destinataire non identifiée (pas de label Blockscout) : nature de l'opération (OTC, pont, autre exchange) non déterminée, à ne pas interpréter comme un achat ou une vente.",
-        "source_url": "https://eth.blockscout.com/tx/0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
-        "resume": "Sortie inhabituellement importante (~3,16 M$) du portefeuille Binance vers une adresse non identifiée, bien au-dessus des flux habituels."
+        "available": false,
+        "note": "Non interrogé le 19/12/2026.",
+        "source_url": null,
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "GRT": {
-      "last_computed_at": "2026-10-31T08:24:18Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "SQD",
         "name": "SQD (Subsquid)",
         "comparison_note": "Au 31/10/2026 (CoinGecko, compare-coins, appel direct) : GRT cote 0,02027606 $ (cap. 221,85 M$, rang #160, -99,29% ATH, +3,52% 24h, -13,11% 7j, -32,03% 30j) contre SQD à 0,01947673 $ (cap. 25,53 M$, rang #729, -93,16% ATH, +3,59% 24h, -1,83% 7j, -35,34% 30j). L'écart de capitalisation continue de se resserrer (~8,7x contre ~9,5x le 26/10/2026) : les deux jetons rebondissent sur 24h, mais SQD résiste mieux sur 7 jours."
       },
       "long_term_thesis": {
-        "bull": "Recherche ciblée du 31/10/2026 (CoinGecko get-crypto-news + WebSearch) : aucune nouvelle annonce confirmée depuis le 01/10/2026 (bilan Q3 2026 « The Network Is the Product », thegraph.com/blog). Faits de référence inchangés : upgrade « Horizon » 2026 (Token API, Substreams, plateforme Amp SQL), Rewards Eligibility Oracle en direct depuis le 26/08/2026.",
-        "base": "Le jeton rebondit sur 24h (+3,52%) mais recule sur 7 jours (-13,11%) et 30 jours (-32,03%, CoinGecko 31/10/2026). Reste à -99,29% de son ATH.",
-        "bear": "Les délistings déjà identifiés aux cycles précédents (Coinbase GRT-BTC le 15/09/2026, Bitget GRT/USDT le 11/09/2026, CoinTR le 15/09/2026) restent les derniers catalyseurs négatifs confirmés ; aucun nouveau délistement trouvé ce cycle. Open interest (CoinGlass via WebSearch) toujours incompatible avec le prix live : relevés trouvés ce cycle entre 12,18 M$ et 14,29 M$ à des prix affichés entre 0,018 $ et 0,026 $, contre 0,02027606 $ en direct — 7e cycle consécutif avec des chiffres en cache incohérents.",
-        "assumptions_note": "Prix/cap : CoinGecko compare-coins, appel direct, 31/10/2026. Aucun nouveau catalyseur confirmé ce cycle (recherche WebSearch + CoinGecko get-crypto-news du 31/10/2026) — faits de référence inchangés depuis le 01/10/2026. Aucune extrapolation non sourcée.",
-        "resume": "GRT rebondit sur 24 h (+3,5 %) mais recule sur 7 j et 30 j (−32 % sur 30 j) et reste à −99 % de son ATH ; risque : accès réduit sur plusieurs exchanges depuis septembre."
+        "bull": "Reprise des requêtes de données indexées si l'activité on-chain remonte.",
+        "base": "GRT ~0,0144 $ : aucune actualité de décembre trouvée.",
+        "bear": "Faible demande de jeton et dilution par émissions restent le risque principal.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "GRT : donnée non trouvée pour décembre ; position sans catalyseur daté, suivie à la baisse."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, non confirmé en direct — coinglass.com bloqué, reconfirmé le 31/10/2026)",
-        "note": "Relevés trouvés le 31/10/2026 contradictoires selon la plateforme : Loris.tools ~14,29 M$ d'OI, Coinranking ~12,18 M$, pour un prix affiché entre 0,018 $ et 0,026 $ — plage proche de celle déjà écartée aux cycles précédents (03/10 au 26/10/2026), toujours incompatible avec le prix live CoinGecko (0,02027606 $). 7e cycle consécutif avec le même type de résultat en cache. Laissé à null."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama (résultat indexé via WebSearch, non confirmé en direct)",
-        "note": "Nouvelle recherche WebSearch le 31/10/2026 : aucun chiffre daté distinct trouvé ce cycle ; la documentation DefiLlama confirme que le TVL de staking (catégorie où apparaîtrait un chiffre GRT) est compté séparément du TVL « core » du protocole, cohérent avec la contradiction déjà observée aux cycles précédents (staking ~253,82 M$ vs TVL protocole affiché à 0 $). api.llama.fi confirmé bloqué en appel direct ce cycle. Laissé à null, conclusion inchangée."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
-        "available": true,
-        "note": "Contrat de staking GraphProxy (0xF55041E37E12cD407ad00CE2910B8269B01263b9, Ethereum) interrogé via Blockscout get_token_transfers_by_address sur la fenêtre du 29/10/2026 08:20 UTC au 31/10/2026 08:20 UTC : aucun transfert détecté sur cette fenêtre — contrairement aux cycles précédents (123 916,54 GRT le 20/10/2026, puis deux retraits de ~3 730 et ~3 060 GRT le 24/10/2026), fenêtre notablement plus calme.",
-        "source_url": "https://eth.blockscout.com/address/0xF55041E37E12cD407ad00CE2910B8269B01263b9",
-        "resume": "Aucun retrait ni dépôt détecté sur le contrat de staking GraphProxy durant les dernières 48 heures, fenêtre plus calme qu'aux cycles précédents."
+        "available": false,
+        "note": "Non interrogé le 19/12/2026.",
+        "source_url": null,
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "TIA": {
-      "last_computed_at": "2026-11-01T08:20:00Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "AVAIL",
         "name": "Avail",
         "comparison_note": "Cotation en direct confirmée via l'API CoinGecko (appel direct, 01/11/2026) : TIA à 0,478376$ (market cap ~472,67 M$) contre AVAIL à 0,00226107$ (market cap ~9,23 M$), soit un écart de ~51,2x en faveur de TIA (cohérent avec l'écart ~52,9x du cycle précédent). Phemex (résultat indexé via WebSearch, instantané non daté début octobre 2026) citait un écart similaire de ~54x et un volume de données transportées ~78x supérieur pour Celestia sur une journée donnée."
       },
       "long_term_thesis": {
-        "bull": "Les comparatifs Celestia vs Avail/EigenDA (Blockeden, Phemex, KuCoin, ChainScore Labs — résultats indexés via WebSearch, non primaires) continuent de positionner Celestia comme la solution de disponibilité des données la plus éprouvée en volume ; Avail est crédité d'un débit théorique supérieur (~10 Mo/s vs ~6 Mo/s) mais d'un écosystème de rollups moins mature selon une des sources, contesté par une autre qui lui crédite des engagements de plusieurs L2 majeurs.",
-        "base": "TIA cote 0,478376$ ce cycle (CoinGecko, appel direct, 01/11/2026), en léger recul par rapport au cycle précédent (0,529097$). Aucune actualité datée de novembre 2026 trouvée malgré une recherche ciblée : l'information la plus récente identifiée reste un résumé CoinMarketCap AI du 06/05/2026 évoquant un sentiment de marché mitigé malgré des intégrations d'exchanges et des mises à jour réseau.",
-        "bear": "Un résumé CoinMarketCap AI du 14/04/2026 signalait une pression de l'offre liée à un déblocage important de tokens ; un article non daté évoque un risque de chute de ~30% lié à un déblocage de ~890 M$. La TVL native de Celestia sur DefiLlama reste quasi nulle (0$ sur la page chain principale, ~3,1 k$ sur une page écosystème citant Stride) — cohérent avec son rôle de couche de disponibilité des données plutôt que chaîne d'exécution avec DeFi native.",
-        "assumptions_note": "Sources : API CoinGecko en appel direct (prix/market caps TIA et AVAIL, 01/11/2026). WebSearch : CoinMarketCap AI (résumés du 06/05/2026 et 14/04/2026) ; digitalmoneybox.com (déblocage ~890 M$, non daté) ; comparatifs Celestia vs Avail/EigenDA (blockeden.xyz, phemex.com, kucoin.com, chainscorelabs.com, non primaires, certains datés janv./fév. 2026) ; DefiLlama via WebSearch (page chain Celestia, TVL 0$ ; page écosystème, ~3,1 k$ via Stride) ; CoinGlass via WebSearch (open interest TIA, valeur quasi identique au cycle précédent à un prix incompatible avec le cours réel — signe de cache).",
-        "resume": "TIA recule légèrement à ~0,48$, sans catalyseur de novembre 2026 confirmé, dans un contexte de pression d'offre évoquée (déblocages de tokens)."
+        "bull": "Feuille de route post-quantique (04/12) et usage des rollups modulaires si le marché se retourne.",
+        "base": "TIA ~0,253 $, plus bas historique à 0,201 $ : pas de catalyseur fort confirmé.",
+        "bear": "Nouveau plus bas historique possible si l'appétit pour le risque reste faible.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "TIA proche de son plus bas historique (0,201 $) ; seule actualité vérifiée : feuille de route post-quantique du 04/12."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/currencies/TIA/futures)",
-        "note": "Instantané WebSearch ce cycle : OI ~52,09 M$ à un prix TIA de 0,4102$ (vol 24h ~89,88 M$) — valeur très proche de celle du cycle précédent (~48,8-56,7 M$ à 0,385$/0,328$), signe probable d'un résultat indexé en cache réutilisé plutôt qu'une lecture fraîche, incompatible avec le cours réel actuel (0,478376$, CoinGecko direct 01/11/2026). Laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 3100,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama (résultat indexé via WebSearch, page chain Celestia : TVL principale 0$ ; page écosystème ~3,1 k$ citant Stride, instantané non daté, reconfirmé ce cycle)",
-        "note": "La page chain principale de DefiLlama affiche 0$ de TVL pour Celestia ; une page écosystème distincte évoque ~3,1 k$ (1 projet, Stride), chiffre reconfirmé ce cycle par un nouvel instantané WebSearch. À distinguer de la « valeur sécurisée » (TVS) d'environ 1 Md$ citée par Stakin pour les rollups utilisant Celestia pour la disponibilité des données, qui n'est pas une TVL native."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "TIA (Cosmos SDK, non-EVM) hors couverture Blockscout : recherche WebSearch ciblée sur un mouvement de baleine daté d'octobre/novembre 2026, sans explorateur spécifique interrogé directement. Aucun résultat concluant trouvé pour cette fenêtre : les résultats pertinents dataient de juin 2026 (trackers génériques BTC/ETH/SOL, sans TIA) ou n'étaient pas datés (allégation de vente par des identités Sybil, déblocage de tokens). Résultat non concluant, ne confirme pas l'absence réelle de mouvement récent.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable identifié sur TIA, recherche récente non concluante."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "CTSI": {
-      "last_computed_at": "2026-11-01T08:20:00Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "METIS",
         "name": "Metis",
         "comparison_note": "Cotation en direct confirmée via l'API CoinGecko (appel direct, 01/11/2026) : CTSI à 0,02744438$ (market cap ~26,21 M$) contre METIS à 2,88$ (market cap ~23,42 M$), soit un léger avantage pour CTSI (~1,12x) — inversion par rapport au cycle précédent où Metis était légèrement devant (~1,03x). Optimism et Arbitrum restent cités comme concurrents par des listes auto-générées (CB Insights) mais sont d'un ordre de grandeur bien supérieur ; Metis demeure le concurrent le plus comparable en taille."
       },
       "long_term_thesis": {
-        "bull": "Un résumé CoinMarketCap AI (mai 2026) relie une partie de la hausse de prix d'avril 2026 à des progrès vers la classification de sécurité Stage 2 de L2BEAT, et un résumé daté du 19/05/2026 évoque le lancement de « Cartesi Skills », compatible avec Cartesi Rollups v2.0 (scaffolding, développement backend/frontend, contrats, API du Rollups Node) — informations secondaires, à vérifier directement sur L2BEAT et le blog officiel.",
-        "base": "CTSI cote 0,02744438$ ce cycle (CoinGecko, appel direct, 01/11/2026), en hausse de ~4,1% sur 24h. Aucune actualité spécifique à Cartesi (le projet blockchain) datée de novembre 2026 n'a été trouvée malgré une recherche ciblée — les résultats les plus récents et pertinents restent les résumés CoinMarketCap AI d'avril/mai 2026 sur Cartesi Skills et L2BEAT.",
-        "bear": "Un profil d'actif identifié au cycle précédent indiquait que CTSI est mentionné dans une plainte civile américaine visant Coinbase, sans action d'application de la SEC spécifique à Cartesi confirmée à ce jour. Aucune TVL DefiLlama chiffrée n'a pu être confirmée pour Cartesi ce cycle non plus (aucune page DefiLlama chiffrée trouvée).",
-        "assumptions_note": "Sources : API CoinGecko en appel direct (prix/market caps CTSI et METIS, 01/11/2026). WebSearch : CoinMarketCap AI (résumés avril/mai 2026, Cartesi Skills et L2BEAT Stage 2, secondaires) ; cbinsights.com (liste auto-générée de concurrents) ; CoinGlass via WebSearch (open interest CTSI, valeur quasi identique au cycle précédent — signe de cache) ; DefiLlama (aucune page chiffrée trouvée pour Cartesi) ; Blockscout MCP (get_token_transfers_by_address, chain_id=1, voir onchain_signal).",
-        "resume": "CTSI progresse de ~4% à ~0,027$ ; aucune TVL DefiLlama confirmée et aucune actualité de novembre 2026 trouvée."
+        "bull": "Reprise de l'intérêt pour l'infrastructure de calcul vérifiable.",
+        "base": "CTSI ~0,0173 $ : aucune actualité de décembre trouvée.",
+        "bear": "Petite capitalisation illiquide, sensible aux sorties de marché.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "CTSI : donnée non trouvée pour décembre ; petite capitalisation sans catalyseur daté."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/currencies/CTSI/futures)",
-        "note": "Instantané WebSearch ce cycle : OI ~2,18 M$ à un prix CTSI de ~0,02179$ (market cap affiché ~20,31 M$) — valeur quasiment identique à celle du cycle précédent (~2,18-2,19 M$ à 0,0218$), confirmant un résultat indexé en cache réutilisé plutôt qu'une lecture fraîche, incompatible avec le cours réel actuel (0,02744438$, écart ~26%). Laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama (recherche WebSearch, aucun résultat chiffré trouvé)",
-        "note": "Aucune page DefiLlama avec une TVL chiffrée pour Cartesi n'a été trouvée ce cycle, comme au cycle précédent. Laissé à null plutôt que 0 : l'absence de résultat direct ne permet pas de confirmer un vrai zéro."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "CTSI est un jeton ERC-20 sur Ethereum (contrat 0x491604c0FDF08347Dd1fa4Ee062a822A5DD06B5D) : Blockscout MCP interrogé ce cycle (chain_id=1, get_token_transfers_by_address sur le portefeuille chaud Coinbase connu 0x71660c4005BA85c37ccec55d0C4493E66Fe775d3, filtré sur ce contrat, fenêtre 2026-10-30T08:00:00Z → aujourd'hui, ~48h) : aucun transfert retourné — résultat non concluant (ne confirme pas l'absence de mouvement à l'échelle du marché, seulement sur ce portefeuille précis).",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable identifié sur CTSI ces dernières 48 heures (portefeuille chaud Coinbase)."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "PEAQ": {
-      "last_computed_at": "2026-11-01T08:20:00Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "IOTX",
         "name": "IoTeX",
         "comparison_note": "Cotation en direct confirmée via l'API CoinGecko (appel direct, 01/11/2026) : PEAQ à 0,03239343$ (market cap ~84,05 M$) contre IOTX à 0,00350462$ (market cap ~33,09 M$), soit un écart de ~2,5x en faveur de PEAQ (stable par rapport au cycle précédent, ~2,5x). Aucune nouvelle table comparative DePIN datée n'a été trouvée ce cycle ; la table « DePIN Rankings » citée au cycle précédent (21 projets peaq vs 17 IoTeX) n'a pas été revérifiée et n'est donc pas reprise."
       },
       "long_term_thesis": {
-        "bull": "Un résumé CoinMarketCap AI du 09/09/2026 (citant un article TradingView du 21/08/2026) indique que World ID est désormais en ligne sur peaqOS, permettant aux machines de vérifier qu'un utilisateur est humain sans révéler son identité ; la même note évoque une possible « Get Real Season 3 » à venir, sans date précise.",
-        "base": "PEAQ cote 0,03239343$ ce cycle (CoinGecko, appel direct, 01/11/2026), en recul de ~2,8% sur 24h. Aucune actualité spécifique à peaq datée de novembre 2026 n'a été trouvée malgré une recherche ciblée ; deux sources de prix se contredisent sur une date future (Delta cite 0,017$ au 08/11/2026, postérieure à aujourd'hui, écartée comme probable erreur ; CoinCheckup situe le prix entre ~0,036$ et ~0,04$ mi/fin octobre 2026).",
-        "bear": "La page DefiLlama de la catégorie DePIN pour peaq affiche une TVL de 0$ (seul le protocole Silencio listé, également à 0$) ; une page tierce non datée évoque des frais annualisés de seulement ~163 600$ pour l'ensemble du réseau. Des chiffres distincts et non datés (561 k$ sur une page DEX peaq, ~2,35 M$ sur une page écosystème Alphagrowth citant MachineX CL) ne sont pas repris comme TVL fiable de la chaîne elle-même, faute de source primaire confirmée.",
-        "assumptions_note": "Sources : API CoinGecko en appel direct (prix/market caps PEAQ et IOTX, 01/11/2026). WebSearch : CoinMarketCap AI (résumé du 09/09/2026, World ID sur peaqOS) ; delta.app et coincheckup.com (prix contradictoires, écartés comme peu fiables) ; DefiLlama via WebSearch (page DePIN peaq, TVL 0$ ; page DEX, 561k$ non repris ; alphagrowth.io, ~2,35 M$ non daté, non repris) ; ourcryptotalk.com (frais annualisés ~163 600$, non daté) ; CoinGlass via WebSearch (open interest PEAQ, valeur quasi identique au cycle précédent — signe de cache).",
-        "resume": "PEAQ recule de ~2,8% sur 24h à ~0,0324$ ; sa TVL DePIN déclarée reste à 0$ malgré l'arrivée de World ID sur peaqOS."
+        "bull": "Adoption DePIN/machine économie si des partenariats se concrétisent.",
+        "base": "PEAQ ~0,0178 $ : aucune actualité de décembre trouvée.",
+        "bear": "Liquidité faible et absence de catalyseur peuvent prolonger la baisse.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "PEAQ : donnée non trouvée pour décembre ; aucun catalyseur daté vérifié."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/currencies/PEAQ/futures)",
-        "note": "Instantané WebSearch ce cycle : OI ~1,02 M$ à un prix PEAQ de ~0,0204$ (market cap affiché ~45,19 M$) — valeur quasiment identique à celle du cycle précédent (~1,0-1,03 M$ à ~0,0204$), confirmant un résultat indexé en cache réutilisé, incompatible avec le cours réel actuel (0,03239343$, écart ~59%). Laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 0,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama (page protocoles DePIN peaq, résultat indexé via WebSearch, instantané non daté)",
-        "note": "La page DefiLlama des protocoles DePIN affiche explicitement une TVL de 0$ pour peaq ce cycle (seul le protocole Silencio listé, également à 0$) — cohérent avec le cycle précédent. Des chiffres distincts et non datés (561 k$ sur une page DEX peaq, ~2,35 M$ sur une page écosystème Alphagrowth) ne sont pas des TVL de chaîne vérifiées et ne sont pas repris."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "PEAQ (chaîne propre type Substrate, non-EVM confirmée) hors couverture Blockscout : recherche WebSearch ciblée sur un mouvement de baleine, sans explorateur spécifique interrogé directement (les résultats renvoyaient uniquement vers la documentation technique de peaq sur les transferts, pas vers des données d'explorateur réelles). Résultat non concluant, ne confirme pas l'absence réelle de mouvement récent.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable identifié sur PEAQ, recherche récente non concluante."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "LINK": {
-      "last_computed_at": "2026-11-02T08:36:53Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "PYTH",
         "name": "Pyth Network",
         "comparison_note": "Cotation en direct confirmée via l'API CoinGecko (appel direct, 02/11/2026) : LINK à 11,35$ (market cap ~8,705 Md$) contre PYTH à 0,063906$ (market cap ~503,46 M$), soit un écart de ~17,3x en faveur de LINK (contre ~15,9x le 28/10/2026, écart en hausse car LINK a moins reculé que PYTH sur la période)."
       },
       "long_term_thesis": {
-        "bull": "Chainlink Quarterly Review Q2 2026 (chain.link/blog) et couverture presse (21-24/10/2026) confirment CCIP 2.0 en production (>15 Md$ migrés en 2026) ; la conférence annuelle SmartCon 2026 se tient en novembre à New York (confirmé via WebSearch ce cycle), occasion habituelle d'annonces institutionnelles. BitGo a migré WBTC vers CCIP le 04/08/2026 (~7,3 Md$), portant le total de migrations annoncées à ~14,6 Md$ selon une source non officielle — non confirmé par le changelog officiel Chainlink ce cycle.",
-        "base": "LINK recule à 11,35$ ce cycle (CoinGecko, 02/11/2026) contre 11,77$ le 28/10/2026, soit -3,6% en 5 jours (après -3,4% au cycle précédent) ; une source situe un plus haut 2026 autour de 15,70$ plus tôt en octobre, toujours non confirmé par une deuxième source ce cycle.",
-        "bear": "DefiLlama affiche désormais explicitement la TVL du protocole « Chainlink Staking » à 0$ (daté 25/10/2026, confirmé via WebSearch ce cycle), DefiLlama précisant que sa définition par défaut de la TVL EXCLUT le staking — ce n'est donc pas une preuve d'absence de valeur stakée, seulement un artefact de méthodologie. Le miroir Oak Research reste à N/A pour la TVL mais indique ~4,61 M$ de frais sur 30 jours. Les pages CoinGlass d'open interest montrent toujours les mêmes trois valeurs non datées qu'au 28/10/2026 (~381,53 M$, ~415,31 M$, ~460,26 M$) — identiques au cycle précédent malgré un prix qui a bougé, signe probable de pages en cache plutôt que d'une vraie confirmation fraîche.",
-        "assumptions_note": "Sources datées : API CoinGecko en appel direct (prix/market caps LINK et PYTH, 02/11/2026), chain.link/blog (Quarterly Review Q2 2026), couverture CCIP 2.0/SmartCon/BitGo-WBTC (WebSearch, divers médias, 21/10-04/08/2026, dates parfois incohérentes entre sources), DefiLlama page officielle « chainlink-staking » (TVL 0$ par définition, exclut le staking, daté 25/10/2026, via WebSearch) et miroir Oak Research (N/A, 4,61 M$ de frais/30j), DefiLlama « stake.link liquid » (83,73 M$ daté 26/10/2026, produit distinct du staking natif, non retenu comme substitut), CoinGlass pages open-interest/LINK et currencies/LINK/futures (résultats indexés via WebSearch, valeurs inchangées depuis le 28/10/2026, suspectées en cache). Blockscout MCP (get_token_transfers_by_address, chain_id=1, voir onchain_signal).",
-        "resume": "CCIP 2.0 et SmartCon (novembre) soutiennent l'adoption, mais LINK recule de 3,6% en 5 jours et la TVL de staking natif reste à 0$ selon DefiLlama."
+        "bull": "Évaluations de stablecoins S&P sur Canton (09/12), S-1 Fidelity pour un ETF LINK, réserve de 6,93 M LINK.",
+        "base": "LINK ~7,86 $ : adoption institutionnelle réelle mais prix suit le marché ; CCIP a arrêté 11 chaînes (30/11).",
+        "bear": "Retrait de chaînes CCIP et marché baissier prolongé limiteraient la valorisation malgré les partenariats.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "LINK garde des catalyseurs institutionnels (S&P, Fidelity S-1) mais le prix reste dicté par le marché global."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/open-interest/LINK, coinglass.com/currencies/LINK/futures)",
-        "note": "Les trois valeurs non datées retrouvées ce cycle (~381,53 M$, ~415,31 M$, ~460,26 M$) sont IDENTIQUES à celles du cycle du 28/10/2026, alors que le prix LINK a bougé de -3,6% sur la période — signal probable de pages indexées en cache plutôt qu'une confirmation fraîche. Laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama - page officielle « chainlink-staking » (TVL affichée à 0$, résultat indexé via WebSearch, daté 25/10/2026 ; api.llama.fi/defillama.com toujours injoignables en appel direct ce cycle, proxy agent : connect_rejected)",
-        "note": "DefiLlama indique explicitement que sa définition par défaut de la TVL exclut le staking : le 0$ affiché est un artefact de méthodologie, pas une preuve que rien n'est staké. Le miroir Oak Research reste à N/A pour la TVL (mais ~4,61 M$ de frais/30j). La page distincte « stake.link liquid » (produit de liquid staking tiers, pas le staking natif Chainlink) affiche 83,73 M$ datés du 26/10/2026 — non retenue comme substitut, périmètre différent. Laissé à null plutôt que de mélanger les notions."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Blockscout MCP interrogé ce cycle (chain_id=1, get_token_transfers_by_address sur le portefeuille chaud Coinbase connu 0x71660c4005BA85c37ccec55d0C4493E66Fe775d3, filtré sur le contrat LINK 0x514910771AF9Ca656af840dff83E8264EcF986CA, fenêtre 2026-10-31T08:00:00Z → 2026-11-02T08:32:00Z, soit ~48h) : aucun transfert retourné — résultat non concluant (ne confirme pas l'absence de mouvement à l'échelle du marché, seulement sur ce portefeuille précis).",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable sur les 48 dernières heures vers le portefeuille Coinbase surveillé."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "ONDO": {
-      "last_computed_at": "2026-11-02T08:36:53Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "BUIDL",
         "name": "BlackRock USD Institutional Digital Liquidity Fund (via Securitize)",
         "comparison_note": "Cotation ONDO confirmée en direct via l'API CoinGecko (appel direct, 02/11/2026) : 0,398212$, market cap ~1,939 Md$, en baisse de 4,7% par rapport au 28/10/2026 (0,417804$). Toujours aucun chiffre d'AUM BUIDL daté d'octobre 2026 trouvé ce cycle ; estimations dispersées et non datées avec certitude (~2,5 Md$ selon rwa.xyz en mai 2026, jusqu'à ~2,92 Md$ selon une source non datée, ~2,0 Md$ selon une autre) — pas de confirmation plus récente que mai 2026, même constat qu'aux cycles précédents."
       },
       "long_term_thesis": {
-        "bull": "Poursuite annoncée de l'expansion RWA (Ondo Global Markets/Stocks, Ondo Perps) ; aucune actualité officielle de produit datée de novembre 2026 trouvée ce cycle au-delà de ce qui était déjà connu.",
-        "base": "Prix à 0,398212$ ce cycle (CoinGecko, 02/11/2026), en baisse de 4,7% en 5 jours (après -4,5% au cycle précédent) ; la TVL de la plateforme reste de l'ordre de 3,5-3,7 Md$ selon des pages DefiLlama non datées, fourchette comparable aux cycles précédents (voir defi_tvl).",
-        "bear": "Le litige de gouvernance Kathleen C. Allman v. Ondo Finance Inc. (Delaware Court of Chancery) reste non tranché : la couverture la plus récente retrouvée ce cycle (crypto.news, The Block, Mitrade) date toujours de fin juillet/début août 2026, aucune décision judiciaire nouvelle trouvée malgré une recherche ciblée ce cycle. Ian De Bode reste CEO par intérim et une ordonnance continue de limiter les décisions majeures pendant le litige ; Ondo a par ailleurs démenti un rapport affirmant que la société avait été proposée à des acheteurs potentiels après le décès du fondateur.",
-        "assumptions_note": "Sources datées : API CoinGecko en appel direct (prix/market cap ONDO, 02/11/2026), crypto.news, The Block (post/411006), Mitrade, cryptopolitan.com (litige Allman v. Ondo, couverture fin juillet/début août 2026, aucune mise à jour de novembre trouvée), eco.com/rwa.xyz (AUM BUIDL, mai 2026, non daté d'octobre/novembre), pages DefiLlama « Ondo Finance » (résultats indexés via WebSearch, non datées avec certitude). Blockscout MCP (get_token_transfers_by_address, chain_id=1, voir onchain_signal).",
-        "resume": "Expansion RWA en cours mais le litige de gouvernance Allman reste non tranché depuis l'été, et le prix recule de 4,7% en 5 jours."
+        "bull": "Plus de 4 Md$ d'actifs tokenisés sur 13 chaînes (12/12) ; la tokenisation reste un thème de fond.",
+        "base": "ONDO ~0,219 $ : croissance des actifs mais jeton très sensible au risque ; un déblocage en janvier 2027 est évoqué (date non reconfirmée).",
+        "bear": "Déblocages de jetons et taux élevés réduisent l'appétit pour les produits tokenisés.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "ONDO progresse en actifs tokenisés (>4 Md$) ; vigilance sur un déblocage évoqué pour janvier 2027, date non reconfirmée."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/currencies/ONDO/futures, coinglass.com/open-interest/ONDO)",
-        "note": "Les pages CoinGlass en cache affichent les mêmes valeurs non datées qu'au 28/10/2026 (~67,74 M$, ~87,65 M$, ~200,19 M$) ; une couverture presse antérieure (avril/mai 2026) cite ~81,84 M$ puis ~165 M$, trop anciennes pour ce cycle. Aucun extrait daté de novembre 2026 : laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 3650000000,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama - page \"Ondo Finance\" (résultat indexé via WebSearch, pas un appel API direct, api.llama.fi/defillama.com toujours injoignables en direct, échec de connexion confirmé ce cycle)",
-        "note": "Plusieurs pages en cache retrouvées ce cycle, dans la même fourchette que les cycles précédents (3,65 Md$, 3,67 Md$, 3,58 Md$ selon la page, une version citant 3,477 Md$) ; valeur retenue inchangée (3,65 Md$, page protocole principale) par cohérence avec les cycles précédents. La page RWA distincte de DefiLlama indique un AUM on-chain de ~3,786 Md$ à côté d'une TVL DeFi-only de seulement ~69,39 M$ : ces deux notions mesurent des périmètres différents (AUM tokenisé vs TVL DeFi stricte) — valeur retenue ici correspond à la page protocole « Ondo Finance » générale, pas au périmètre RWA ni DeFi-only. Aucune de ces pages n'est datée dans l'extrait WebSearch — ne permet pas de confirmer une vraie mise à jour du jour plutôt qu'une page en cache."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Blockscout MCP interrogé ce cycle (chain_id=1, get_token_transfers_by_address sur le même portefeuille chaud Coinbase connu 0x71660c4005BA85c37ccec55d0C4493E66Fe775d3, filtré sur le contrat ONDO 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3, fenêtre 2026-10-31T08:00:00Z → 2026-11-02T08:32:00Z, soit ~48h) : aucun transfert retourné — résultat non concluant (portefeuille unique testé, ne confirme pas l'absence de mouvement sur l'ensemble du marché).",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable sur les 48 dernières heures vers le portefeuille Coinbase surveillé."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "JUP": {
-      "last_computed_at": "2026-10-30T08:28:07Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "OKX",
         "name": "OKX (plateforme centralisée, routage DEX sur Solana)",
         "comparison_note": "Selon un article CryptoBriefing (2026, date précise non confirmée) citant des données DefiLlama, OKX a dépassé 30% du volume quotidien des DEX sur Solana, faisant retomber la part de Jupiter sous 50% ; un autre agrégateur, DFlow, afficherait ~9,2 Md$ de volume sur 30 jours contre ~15,5 Md$ pour Jupiter selon la même source (non datée précisément). Les chiffres de part de marché varient fortement selon la source (de ~48% à ~95% selon les pages trouvées), à traiter avec prudence."
       },
       "long_term_thesis": {
-        "bull": "TVL Jupiter à 1,814 Md$ selon une page DefiLlama datée du 21/10/2026 (en baisse de 3,1% sur 30 jours) ; Jupiter reste la 2e plus grosse protocole de Solana par TVL selon une source de 2026. Un plan de rachat/destruction de jetons d'environ 3 Md$ a été annoncé (article daté par son identifiant d'URL de juin 2026, non reconfirmé ce cycle).",
-        "base": "Open interest JUP non confirmé pour octobre 2026 : les chiffres trouvés (~58,7 M$ début juillet 2026, ~45 M$ début mai 2026) sont tous antérieurs à ce cycle et ne permettent pas de lecture actuelle. Laissé à null plutôt que reconduit.",
-        "bear": "La part de marché de Jupiter sur l'agrégation Solana s'érode face à OKX (routage côté exchange centralisé) et à l'agrégateur concurrent DFlow, selon un rapport DefiLlama cité par CryptoBriefing (2026, jour non confirmé) ; les chiffres exacts de part de marché divergent fortement selon la source.",
-        "assumptions_note": "Sources : DefiLlama (page protocole Jupiter, via WebSearch, datée du 21/10/2026 pour la TVL), CryptoBriefing citant DefiLlama (part de marché agrégation Solana, via WebSearch, date exacte non confirmée), CoinGlass (open interest, via WebSearch, chiffres de mai et juillet 2026 non repris). api.llama.fi et coinglass.com confirmés injoignables en appel direct ce cycle (proxy : connect_rejected). Blockscout non applicable à JUP (Solana, non-EVM).",
-        "resume": "TVL Jupiter à 1,814 Md$ au 21/10 (−3,1% sur 30 j) ; part de marché Solana sous pression face à OKX et DFlow."
+        "bull": "Émissions nettes votées à ~0 (février 2026), ce qui limite la dilution.",
+        "base": "JUP ~0,199 $ : un déblocage possible de 200 M JUP le 31/01/2027 est cité (source ancienne, à reconfirmer).",
+        "bear": "Déblocage janvier 2027 non confirmé et marché Solana faible pourraient peser.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "JUP : dilution réduite par le vote d'émissions nettes ~0 ; déblocage du 31/01/2027 cité mais à reconfirmer."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, aucun appel API direct possible)",
-        "note": "Chiffres trouvés tous antérieurs à ce cycle et non datés d'octobre 2026 (~58,71 M$ daté du 01/07/2026, ~45 M$ daté du 05/05/2026) : aucune lecture actuelle confirmée, laissé à null plutôt que de reconduire une valeur ancienne."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 1814000000,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama - page protocole \"Jupiter\" (résultat indexé via WebSearch, daté du 21/10/2026 selon l'extrait ; api.llama.fi injoignable en appel direct, connect_rejected confirmé ce cycle)",
-        "note": "Variation disponible uniquement sur 30 jours (−3,1%) dans l'extrait trouvé, jamais sur 7 jours : change_7d_pct laissé à null plutôt que de substituer une période différente. Valeur datée du 21/10/2026, donc âgée d'environ 9 jours à ce cycle."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "JUP est un jeton Solana, hors couverture Blockscout (EVM uniquement) : recherche WebSearch ciblée \"whale transfer alert\" sur une fenêtre stricte de 48h. Aucun évènement daté d'octobre 2026 trouvé ; les signalements les plus proches (accumulation d'un whale sur 3 jours, ~19,48 M$ en SOL+JUP) datent de mai 2026, et un article évoquant des achats de whales date de septembre 2026 (jour exact incertain) - tous hors fenêtre.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine daté dans les 48 dernières heures ; les signalements trouvés datent de mai et septembre 2026, hors fenêtre."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "LPT": {
-      "last_computed_at": "2026-10-30T08:28:07Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "AWS",
         "name": "Amazon Web Services (encodage vidéo centralisé)",
         "comparison_note": "Livepeer se positionne comme alternative moins chère à l'encodage vidéo centralisé : une source cite un coût jusqu'à 10x inférieur à AWS, une autre jusqu'à 50x inférieur aux fournisseurs classiques (affirmations du projet lui-même, non vérifiées de façon indépendante, aucune ne datée d'octobre 2026). Aucun concurrent décentralisé direct nommé dans les sources trouvées ce cycle."
       },
       "long_term_thesis": {
-        "bull": "DefiLlama n'affiche pas de TVL significative pour Livepeer (l'activité du protocole ne passe pas par des pools de liquidité selon une source de 2026). Signal qualitatif : une mise à jour CoinMarketCap datée d'août 2026 rapporte une hausse d'environ 72% de l'usage du réseau au T1 2026, attribuée à la vidéo IA en temps réel (non reconfirmé depuis).",
-        "base": "Open interest LPT trouvé ce cycle entre ~8,5 M$ et ~13,8 M$ selon la page CoinGlass consultée (versions linguistiques différentes, aucune horodatée), avec des prix affichés incohérents (1,43$ vs 2,17$) : écart non résolu, laissé à null plutôt que choisi arbitrairement.",
-        "bear": "Vérification Blockscout du token LPT impossible ce cycle (quota de session de 8 appels épuisé par les vérifications précédentes sur ARB) ; repli WebSearch ciblé \"whale transfer alert\" : aucun évènement daté d'octobre 2026 trouvé, le plus récent (retrait de 526 000 LPT du staking vers Binance, ~4,81 M$) date de juin 2025, largement hors fenêtre des 48h.",
-        "assumptions_note": "Sources : CoinGlass (open interest, via WebSearch, pages non datées et contradictoires), Stacky/StakingRewards (ratio de staking, via WebSearch, non daté et contradictoire entre les deux), CoinMarketCap (mise à jour d'usage réseau, via WebSearch, datée août 2026), recherche whale via WebSearch (Blockscout indisponible ce cycle : quota de session épuisé après la résolution du contrat LPT et les vérifications ARB). api.llama.fi et coinglass.com confirmés injoignables en appel direct ce cycle (proxy : connect_rejected).",
-        "resume": "Pas de TVL/OI fiables ce cycle (sources datées ou contradictoires) ; usage réseau en hausse au T1 2026 ; aucun mouvement whale daté d'octobre 2026."
+        "bull": "Position vendue ; suivi conservé uniquement à titre de référence.",
+        "base": "Position vendue : thèse non actualisée.",
+        "bear": "Non applicable (position soldée).",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026 (position vendue)",
+        "resume": "LPT : position vendue, contexte non actualisé le 19/12/2026."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, aucun appel API direct possible)",
-        "note": "Pages CoinGlass trouvées ce cycle contradictoires et non datées (OI ~13,8 M$ à un prix affiché de 2,17$ sur une page, ~8,5 M$ à 1,43$ sur une autre) : écart de prix de ~50% entre les deux pages, aucune ne confirmée fraîche. Laissé à null."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": null,
-        "note": "DefiLlama n'affiche pas de TVL significative pour Livepeer (protocole sans pools de liquidité selon une source WebSearch de 2026) ; staking LPT trouvé entre ~30% et ~60,9% de l'offre selon la source (Stacky vs StakingRewards), ni l'une ni l'autre datée d'octobre 2026 et les deux mesures incompatibles entre elles. Laissé à null plutôt que de mélanger TVL protocole et ratio de staking."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Vérification Blockscout impossible ce cycle (quota de session de 8 appels épuisé après les recherches ARB et la résolution du contrat LPT, 0x58b6A8A3302369DAEc383334672404Ee733aB239, confirmée via lookup_token_by_symbol) ; repli WebSearch ciblé \"whale transfer alert\" : aucun évènement daté d'octobre 2026, le plus récent (retrait de 526 000 LPT du staking vers Binance, ~4,81 M$) date de juin 2025, hors fenêtre des 48h.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Vérification Blockscout impossible ce cycle (quota épuisé) ; aucun mouvement whale daté d'octobre 2026 trouvé par recherche de repli."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "AIOZ": {
-      "last_computed_at": "2026-11-02T08:36:53Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "RNDR",
         "name": "Render Network",
         "comparison_note": "Cotation en direct confirmée via l'API CoinGecko (appel direct, 02/11/2026) : AIOZ à 0,090957$ (market cap ~117,11 M$) contre RNDR à 1,56$ (market cap ~830,61 M$), soit un écart de ~7,1x — quasiment stable par rapport au cycle précédent (~7,1x, 28/10/2026)."
       },
       "long_term_thesis": {
-        "bull": "Aucun rapport mensuel officiel plus récent que février 2026 trouvé ce cycle malgré une recherche ciblée (aioz.network/blog) — même lacune qu'aux cycles précédents ; roadmap 2026 évoque un « DePIN v5.0 Upgrade » et une expansion agents IA/GenAI sans date précise.",
-        "base": "Prix à 0,090957$ ce cycle (CoinGecko, 02/11/2026), contre 0,095862$ le 28/10/2026, soit -5,1% en 5 jours (après -4,9% au cycle précédent) ; toujours très loin de l'ATH de 2,65$, et aucun rapport mensuel officiel trouvé entre mars et novembre 2026.",
-        "bear": "Capitalisation toujours modeste (~117,11 M$) face à RNDR (~830,61 M$), écart ~7,1x, stable. Les chiffres d'open interest CoinGlass retrouvés ce cycle sont identiques à ceux du 28/10/2026 (~2,17 M$ sur une page, ~1,57 M$ sur une autre), toujours sans date vérifiable ni cohérence confirmée avec le prix réel actuel.",
-        "assumptions_note": "Sources datées : aioz.network/blog (rapport de février 2026, le plus récent confirmé), API CoinGecko en appel direct (prix/market caps AIOZ et RNDR, 02/11/2026), CoinGlass pages open-interest/AIOZ et currencies/AIOZ/futures (résultats indexés via WebSearch, valeurs inchangées depuis le 28/10/2026), DefiLlama pool AIOZ/wETH sur Uniswap V3 (résultat indexé via WebSearch, voir defi_tvl ; pools Curve/Convex/PancakeSwap distincts également trouvés, non agrégés). Recherche WebSearch ciblée sur un mouvement whale/exchange AIOZ daté de novembre 2026 : aucun résultat pertinent trouvé.",
-        "resume": "Petite capitalisation DePIN quasi stable à -5,1% en 5 jours, toujours sans actualité officielle récente et loin derrière RNDR en capitalisation."
+        "bull": "Demande de calcul/CDN décentralisé si des revenus réels apparaissent.",
+        "base": "AIOZ ~0,0554 $ : aucune actualité de décembre trouvée.",
+        "bear": "Faible traction et marché baissier prolongeraient la baisse.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "AIOZ : donnée non trouvée pour décembre ; pas de catalyseur daté vérifié."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "WebSearch (coinglass.com/open-interest/AIOZ, coinglass.com/currencies/AIOZ/futures)",
-        "note": "Les deux valeurs retrouvées ce cycle (~2,17 M$ sur une page, ~1,57 M$ sur une autre) sont IDENTIQUES à celles du cycle du 28/10/2026 — probable pages en cache plutôt qu'une confirmation fraîche. Aucun des deux extraits n'est daté d'aujourd'hui : laissé à null par prudence anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
-        "value_usd": 1070000,
+        "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama - pool de liquidité AIOZ/wETH sur Uniswap V3 (Ethereum) (résultat indexé via WebSearch, pas un appel API direct, api.llama.fi/defillama.com injoignables en direct)",
-        "note": "Chiffre inchangé par rapport aux cycles précédents (~1,07 M$, APY affiché 40,51%) — ce n'est pas une TVL de protocole ni de la chaîne AIOZ elle-même, seulement ce pool DEX précis sur Ethereum. D'autres pools AIOZ/WETH plus petits trouvés ce cycle (Curve ~25,19 K$, Convex ~20,92 K$, PancakeSwap V3 ~265,47 K$) ne sont pas inclus dans la valeur retenue (périmètre différent, non agrégé pour rester cohérent avec les cycles précédents). Aucune TVL multi-pools ou protocole plus large trouvée."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Recherche WebSearch ciblée sur un mouvement whale/exchange AIOZ daté de novembre 2026 : aucun résultat pertinent trouvé ce cycle (une mention d'un whale ayant acheté 8,9M AIOZ pour ~4,12M$ existe mais reste sans date vérifiable, non retenue, identique au constat des cycles précédents). AIOZ reste sur une chaîne propre non couverte par l'outil d'analyse on-chain EVM utilisé par cette routine.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine notable trouvé ; chaîne non couverte par l'outil d'analyse on-chain utilisé."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "FLUX": {
-      "last_computed_at": "2026-10-29T08:28:57Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "AKT",
         "name": "Akash Network",
         "comparison_note": "Toujours aucune lecture datée et cohérente pour les deux actifs ce cycle (6e cycle consécutif) : FLUX reste dans un éventail 0,04-0,09$ sans date fiable (le 0,0811$ \"today\" de Coinranking, déjà vu au cycle précédent, est resurgi sans horodatage nouveau). AKT converge seulement sur une lecture datée ancienne (CryptoSlate, ~0,71$/209 M$ de capitalisation, 02/06/2026) ; les autres résultats (0,51-1,08$) sont non datés. Comparaison quantitative toujours jugée non fiable."
       },
       "long_term_thesis": {
-        "bull": "Catalyseur déjà connu, non actualisé ce cycle : le registre d'applications Flux (RunOnFlux, via Yellow.com) était passé de 1 195 apps (03/09/2026) à 1 913 (02/10/2026) ; aucune lecture plus récente que le 02/10 trouvée. La même source situe la capitalisation FLUX à environ 36 M$ au 12/10/2026.",
-        "base": "Prix FLUX toujours sans lecture datée du jour confirmée (6e cycle consécutif) : éventail incohérent de 0,04$ à 0,09$ selon la source, aucune ne portant une date d'octobre 2026 fiable.",
-        "bear": "L'open interest CoinGlass retrouvé ce cycle affiche de nouveau ~7,44 M$ (5e occurrence consécutive au même chiffre malgré un prix FLUX jamais stabilisé) : confirmation quasi certaine d'une page indexée en cache. Aucun mouvement whale FLUX daté trouvé dans la fenêtre 48h (27-29/10/2026) ; seuls des résultats sur Zcash (ZEC), sans rapport, sont ressortis.",
-        "assumptions_note": "Sources : WebSearch uniquement ce cycle (CoinGecko, DefiLlama, Coinranking, RunOnFlux tous injoignables en accès direct — ENOTFOUND). CoinGlass (OI figé pour la 5e fois), Yellow.com citant RunOnFlux (registre d'apps, non actualisé depuis le 02/10). FLUX (zelcash) non-EVM : pas d'accès Blockscout.",
-        "resume": "Open interest CoinGlass figé pour la 5e fois (~7,44 M$, signe de cache) ; prix FLUX toujours sans lecture datée fiable ; aucun mouvement whale détecté."
+        "bull": "Usage du cloud décentralisé si la demande d'infrastructure revient.",
+        "base": "FLUX ~0,0392 $ : aucune actualité de décembre trouvée.",
+        "bear": "Liquidité réduite et absence de catalyseur pèsent sur le cours.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "FLUX : donnée non trouvée pour décembre ; aucun catalyseur daté vérifié."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": null,
-        "note": "Chiffre CoinGlass ~7,44 M$ retrouvé à l'identique pour une 5e fois consécutive (09/10, 14/10, 19/10, 24/10, puis 29/10/2026) : confirmation quasi certaine d'une page indexée en cache, pas d'une lecture fraîche. Laissé à null."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": null,
-        "note": "Nouvelle recherche ciblée ce cycle (\"DefiLlama wrapped Flux zelcash bridged TVL\") : toujours aucune page DefiLlama référençant une exposition wrapped/bridgée du FLUX de zelcash — seules des pages homonymes sans rapport (Flux Finance, Flux Protocol, Flux Exchange, tous des protocoles DeFi distincts). Flux (zelcash) reste un réseau de calcul décentralisé sans exposition DeFi identifiée."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Recherche ciblée refaite ce cycle (whale alert FLUX/zelcash, fenêtre 27-29/10/2026) : aucun résultat pertinent, uniquement du bruit sur Zcash (ZEC), un actif distinct. FLUX non-EVM, méthode WebSearch ciblée uniquement, conformément à la spécification.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine FLUX daté détecté ce cycle ; aucun fait structurel nouveau trouvé non plus."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "ARB": {
-      "last_computed_at": "2026-10-30T08:28:07Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "BASE",
         "name": "Base (rollup Coinbase, pas de jeton coté)",
         "comparison_note": "Selon des sources de 2026 (non datées avec précision, février-mai 2026), la TVL d'Arbitrum se situait entre ~12,8 Md$ et ~16 Md$ (~40-44% de part L2) contre ~10,2-12 Md$ pour Base (~28-30% de part) ; une source indique que Base a brièvement dépassé Arbitrum sur la mesure \"total value secured\" de L2Beat au T2 2026. Chiffres contradictoires selon la méthodologie (TVL DeFi vs valeur totale sécurisée), aucun daté d'octobre 2026."
       },
       "long_term_thesis": {
-        "bull": "TVL/valeur sécurisée de la chaîne Arbitrum trouvée entre ~1,51 Md$ (DefiLlama, \"DeFi TVL\" via un rapport Cache256 de mai 2026) et ~15,5 Md$ (L2Beat, \"total value secured\", même rapport) : ces deux métriques ne mesurent pas la même chose et aucune n'est datée d'octobre 2026, non retenues comme à jour.",
-        "base": "Open interest ARB trouvé ce cycle entre ~70,7 M$ et ~93,5 M$ selon la page CoinGlass consultée (non datées, incohérentes), et un chiffre KuCoin isolé à ~332 M$ sans date claire et sans accord avec les pages CoinGlass : écart trop important pour retenir une valeur, laissé à null.",
-        "bear": "Vérification Blockscout ce cycle (contrat ARB 0x912CE59144191C1204E64559FE8253a0e49E6548, 50 derniers transferts du jour) : transfert le plus important ≈596 511 ARB (~98 050$ au prix affiché 0,164374$), daté du 30/10/2026 07h25 UTC — sous le seuil considéré comme un mouvement de baleine significatif ; échantillon limité à environ 1h de blocs (budget de session Blockscout épuisé juste après, clé PRO non configurée), pas une fenêtre complète de 48h.",
-        "assumptions_note": "Sources : CoinGlass (open interest, via WebSearch, pages non datées et contradictoires), DefiLlama via un rapport Cache256 et une page AMBCrypto non datée (TVL chaîne, via WebSearch), L2Beat (comparaison avec Base/Optimism, via WebSearch, rapports de février à mai 2026). Blockscout MCP (chain_id=42161, lookup_token_by_symbol puis /api/v2/tokens/{adresse}/transfers, 50 derniers transferts) — vérifié en direct ce cycle, budget de session épuisé juste après (clé PRO non configurée depuis le 08/10/2026).",
-        "resume": "TVL/OI Arbitrum non confirmés pour octobre 2026 (sources contradictoires) ; plus gros transfert ARB du jour ≈98 000$, sous le seuil whale."
+        "bull": "Position vendue ; suivi conservé uniquement à titre de référence.",
+        "base": "Position vendue : thèse non actualisée.",
+        "bear": "Non applicable (position soldée).",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026 (position vendue)",
+        "resume": "ARB : position vendue, contexte non actualisé le 19/12/2026."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, aucun appel API direct possible)",
-        "note": "Pages CoinGlass trouvées ce cycle non datées et incohérentes entre elles (~93,5 M$, ~88,6 M$, ~70,7 M$ selon la page), et un chiffre KuCoin isolé à ~332 M$ sans date claire et sans accord avec CoinGlass. Laissé à null plutôt que de choisir arbitrairement."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama (résultat indexé via WebSearch, aucun appel API direct possible — api.llama.fi confirmé injoignable, connect_rejected)",
-        "note": "Chiffres trouvés contradictoires et non datés d'octobre 2026 : ~1,51 Md$ de \"DeFi TVL\" (rapport Cache256 citant DefiLlama, mai 2026) contre ~4,12 Md$ selon une page AMBCrypto non datée, et ~15,5 Md$ de \"total value secured\" L2Beat (métrique différente). Aucune valeur unique et datée ne peut être confirmée ce cycle — laissé à null."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "Blockscout MCP (chain_id=42161, contrat ARB 0x912CE59144191C1204E64559FE8253a0e49E6548 trouvé via lookup_token_by_symbol, endpoint /api/v2/tokens/{adresse}/transfers, 50 derniers transferts constatés le 30/10/2026 entre 07h25 et 07h26 UTC) : transfert le plus important ≈596 511 ARB (~98 050$ au prix affiché 0,164374$) — sous le seuil considéré comme un mouvement de baleine significatif. Échantillon limité à environ 1h de blocs (budget de session Blockscout épuisé juste après, clé PRO non configurée), pas une fenêtre complète de 48h.",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Plus gros transfert ARB observé ce cycle ≈98 000$, sous le seuil whale ; échantillon Blockscout limité à ~1h, pas les 48h complètes."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     },
     "INJ": {
-      "last_computed_at": "2026-10-31T08:24:18Z",
+      "last_computed_at": "2026-12-19T19:00:00Z",
       "competitor": {
         "ticker": "HYPE",
         "name": "Hyperliquid",
         "comparison_note": "Au 31/10/2026 (CoinGecko, compare-coins, appel direct) : INJ cote 7,09 $ (cap. 709,08 M$, rang #85, -86,52% ATH, -2,53% 24h, -7,79% 7j, -7,21% 30j) contre HYPE à 87,33 $ (cap. 20 907,49 M$, rang #11, -10,85% ATH, -4,69% 24h, +14,67% 7j, -1,87% 30j). L'écart de capitalisation se réélargit nettement (~29,5x contre ~22,4x le 26/10/2026) : HYPE rebondit fortement sur 7 jours (+14,67%) alors qu'INJ recule (-7,79%)."
       },
       "long_term_thesis": {
-        "bull": "Catalyseurs confirmés depuis le 26/10/2026 (CoinGecko get-crypto-news + WebSearch, 31/10/2026) : lancement de SICI, des contrats à terme perpétuels indexés sur le coût de location de GPU Nvidia, jusqu'à 10x de levier (Cointelegraph/crypto.news, 26/10/2026) ; lancement d'options on-chain élargies à l'IA, aux actions et aux matières premières (blog Injective + BSC News, 27/10/2026) ; ouverture des candidatures pour le Hacker House de Bangkok, 20 équipes, 4 500 $ de crédits AWS (BSC News, 28/10/2026) puis nouveau Hacker House annoncé le 29/10/2026 (blog Injective) ; dépôt par Canary Capital d'un ETF INJ staké relayé le 30/10/2026 (Crypto Briefing) — recherche complémentaire : ce produit vise en réalité Cboe BZX (ticker INJS, dépôt SEC initial de juillet 2025, amendement n°3 vers le 25-28/09/2026), distinct du spot ETF Nasdaq TINJ (21Shares, S-1 amendement n°1 du 18/09/2026). Aucune approbation confirmée pour l'un ou l'autre à ce jour.",
-        "base": "Le jeton recule sur 24h (-2,53%), 7 jours (-7,79%) et 30 jours (-7,21%, CoinGecko 31/10/2026), effaçant le rallye du cycle précédent (+8,29% 7j / +13,22% 30j au 21/10/2026). Reste à -86,52% de son ATH.",
-        "bear": "Malgré les annonces produit, le jeton sous-performe nettement HYPE (+14,67% 7j pour HYPE contre -7,79% pour INJ) : l'écart de capitalisation se réélargit à ~29,5x (contre ~22,4x le 26/10/2026). Open interest (CoinGlass) toujours incompatible avec le prix live : relevés trouvés ce cycle entre 62,36 M$ et 65,95 M$ à des prix affichés entre 5,07 $ et 7,09 $ selon la page — cohérent avec l'écart déjà noté aux cycles précédents (un article non daté avec certitude cite 164,24 M$, non reproductible ce cycle).",
-        "assumptions_note": "Prix/cap : CoinGecko compare-coins, appel direct, 31/10/2026. Catalyseurs : CoinGecko get-crypto-news + WebSearch du 31/10/2026, faits datés du 26 au 30/10/2026. INJ confirmé hors périmètre Blockscout MCP (chaîne Cosmos-SDK), non réinterrogé ce cycle. Ne constitue pas un conseil d'investissement.",
-        "resume": "INJ recule sur 7 j et 30 j (−8 %) malgré plusieurs annonces produit (options on-chain, futures GPU Nvidia, dépôt ETF staké) ; écart avec HYPE qui se réélargit nettement, reste à −87 % de son ATH."
+        "bull": "Mise à niveau Veyra et lancement d'ETF INJ mi-novembre soutiennent l'intérêt institutionnel.",
+        "base": "INJ ~5,03 $ : TVL DeFi très faible (11,96 M$ le 13/12, DefiLlama) malgré les annonces.",
+        "bear": "TVL en chute (-59 % sur 7 j le 13/12) et volumes DEX minimes fragilisent la thèse d'usage.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "INJ : ETF et mise à niveau en novembre, mais TVL DeFi à 11,96 M$ (13/12), signe d'un usage faible."
       },
       "open_interest": {
         "value_usd": null,
         "funding_rate_pct": null,
-        "source": "CoinGlass (résultat indexé via WebSearch, non confirmé en direct — coinglass.com bloqué, reconfirmé le 31/10/2026)",
-        "note": "Relevés trouvés le 31/10/2026 : 62,36 M$ et 65,95 M$ d'OI selon la page, à des prix affichés entre 5,07 $ et 7,09 $, contre 7,09 $ en direct (CoinGecko) — écart toujours significatif selon la page consultée. Un article AMBCrypto daté « 10 octobre » (année non confirmée) cite 164,24 M$, non reproductible ce cycle, situation identique au 26/10/2026. Laissé à null conformément à la règle anti-invention."
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
+      },
+      "defi_tvl": {
+        "value_usd": 11960000,
+        "change_7d_pct": -59.68,
+        "source": "DefiLlama chaîne Injective, 13/12/2026",
+        "note": "TVL DeFi 11,96 M$ ; variation 7 j issue de la page DefiLlama (nature exacte de la métrique -59,68 % : TVL)."
+      },
+      "onchain_signal": {
+        "available": false,
+        "note": "Non interrogé le 19/12/2026.",
+        "source_url": null,
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
+      }
+    },
+    "TAO": {
+      "last_computed_at": "2026-12-19T19:00:00Z",
+      "competitor": {
+        "ticker": "NEAR",
+        "name": "NEAR Protocol",
+        "comparison_note": "Concurrent IA/infrastructure indicatif, non recoupé le 19/12/2026."
+      },
+      "long_term_thesis": {
+        "bull": "Passage aux clés post-quantiques (17/12) et environ 1 000 TAO brûlés par jour réduisent l'offre nette.",
+        "base": "TAO ~178,6 $ : actualité technique positive, prix toujours dépendant du marché.",
+        "bear": "Marché de l'IA décentralisée en rotation défensive et taux élevés.",
+        "assumptions_note": "Cotations CoinMarketCap 19/12/2026 17:32 UTC ; recherches web 19/12/2026",
+        "resume": "TAO : bascule post-quantique du 17/12 et ~1 000 TAO brûlés par jour ; prix ~178,6 $ encore dicté par le marché."
+      },
+      "open_interest": {
+        "value_usd": null,
+        "funding_rate_pct": null,
+        "source": "Non récupéré",
+        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
       },
       "defi_tvl": {
         "value_usd": null,
         "change_7d_pct": null,
-        "source": "DefiLlama, page chaîne Injective (résultat indexé via WebSearch — api.llama.fi/defillama.com confirmés bloqués en appel direct ce cycle, échec DNS)",
-        "note": "La rupture de série constatée le 26/10/2026 se poursuit : nouvelle recherche WebSearch le 31/10/2026, chiffres toujours contradictoires et en partie non datés (8,98 M$ et 9,5 M$ selon la version de page DefiLlama consultée, 14,32 M$ selon Oak Research citant DefiLlama). Seul un chiffre protocole isolé est daté (Choice Exchange v2 : 509 296 $ au 16/10/2026) mais ne représente pas la TVL de la chaîne. Aucune valeur unique et datée ne peut être confirmée ce cycle — laissé à null plutôt que de reconduire ou choisir arbitrairement parmi des chiffres contradictoires."
+        "source": "Non récupéré",
+        "note": "Donnée non vérifiée le 19/12/2026."
       },
       "onchain_signal": {
         "available": false,
-        "note": "INJ reste hors périmètre Blockscout MCP (chaîne Cosmos-SDK, reconfirmé aux cycles précédents, non réinterrogé ce cycle) — méthode WebSearch ciblée. Recherche sur un mouvement de baleine daté dans les 48h précédant le 31/10/2026 : aucun événement daté trouvé dans cette fenêtre (résultats trouvés : articles Santiment/Lookonchain de 2024, non pertinents pour la fenêtre actuelle).",
+        "note": "Non interrogé le 19/12/2026.",
         "source_url": null,
-        "resume": "Aucun mouvement de baleine daté trouvé sur les dernières 48 heures pour INJ."
+        "resume": "Signal on-chain non vérifié le 19/12/2026."
       }
     }
   }
