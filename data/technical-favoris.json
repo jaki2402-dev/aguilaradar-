@@ -1,680 +1,680 @@
 {
-  "updated_at": "2026-12-18T02:32:22Z",
+  "updated_at": "2026-12-19T02:24:39Z",
   "currency": "USD",
   "source": "CoinGecko /coins/{id}/market_chart (365 j, quotidien) — calculs de js/detail.js",
   "indicator_basis": "clotures_quotidiennes",
   "assets": {
     "BTC": {
-      "price_usd": 44773.9,
-      "rsi14": 34.5,
-      "sma50": 61486.4,
-      "sma200": 69133.3,
-      "sma200_gap_pct": -35.2,
+      "price_usd": 45715.4,
+      "rsi14": 50.9,
+      "sma50": 60843.9,
+      "sma200": 69005.3,
+      "sma200_gap_pct": -33.8,
       "sma50_above_sma200": false,
-      "macd_histogram": 256.471,
+      "macd_histogram": 401.88,
       "change_pct": {
-        "7d": -4.5,
-        "30d": -31,
-        "90d": -44.6,
+        "7d": -2.6,
+        "30d": -27.4,
+        "90d": -43.7,
         "365d": null
       },
-      "volatility_30d_pct": 82,
-      "drawdown_from_365d_high_pct": -53.8,
-      "reading": "Tendance de fond baissière (-35 % vs moyenne 200 j), élan positif ; RSI 35 neutre.",
+      "volatility_30d_pct": 83,
+      "drawdown_from_365d_high_pct": -52.8,
+      "reading": "Tendance de fond baissière (-34 % vs moyenne 200 j), élan positif ; RSI 51 neutre.",
       "valuation": {
-        "ratio": 23,
-        "percentile": 1,
+        "ratio": 24.2,
+        "percentile": 4,
         "score": 10,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 894606292158,
-        "fdv_usd": 894606292158,
+        "market_cap_usd": 945802268689,
+        "fdv_usd": 945802268689,
         "circulating_supply": 20124390.625,
         "total_supply": 20124390.625,
         "max_supply": 21000000,
-        "volume_24h_usd": 29491082037
+        "volume_24h_usd": 29486555331
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "ETH": {
-      "price_usd": 1435.5,
-      "rsi14": 38.3,
-      "sma50": 1780.76,
-      "sma200": 2043.68,
-      "sma200_gap_pct": -29.8,
+      "price_usd": 1514.81,
+      "rsi14": 58,
+      "sma50": 1766.06,
+      "sma200": 2041.24,
+      "sma200_gap_pct": -25.8,
       "sma50_above_sma200": false,
-      "macd_histogram": 13.046,
+      "macd_histogram": 21.3282,
       "change_pct": {
-        "7d": -0.9,
-        "30d": -21.3,
-        "90d": -45,
+        "7d": 4.5,
+        "30d": -14.7,
+        "90d": -42.4,
         "365d": null
       },
-      "volatility_30d_pct": 76,
-      "drawdown_from_365d_high_pct": -57.2,
-      "reading": "Tendance de fond baissière (-30 % vs moyenne 200 j), élan positif ; RSI 38 neutre.",
+      "volatility_30d_pct": 79,
+      "drawdown_from_365d_high_pct": -54.8,
+      "reading": "Tendance de fond baissière (-26 % vs moyenne 200 j), élan positif ; RSI 58 neutre.",
       "valuation": {
-        "ratio": 13.2,
-        "percentile": 21,
-        "score": 8,
+        "ratio": 14.3,
+        "percentile": 29,
+        "score": 7,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 174114395555,
-        "fdv_usd": 174114395555,
-        "circulating_supply": 122311402.27705245,
-        "total_supply": 122311402.27705245,
+        "market_cap_usd": 191605162519,
+        "fdv_usd": 191605162519,
+        "circulating_supply": 122314364.2023352,
+        "total_supply": 122317330.27604282,
         "max_supply": null,
-        "volume_24h_usd": 13027119373
+        "volume_24h_usd": 12341570484
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "FET": {
-      "price_usd": 0.0889806,
-      "rsi14": 20,
-      "sma50": 0.121394,
-      "sma200": 0.164034,
-      "sma200_gap_pct": -45.8,
+      "price_usd": 0.0868292,
+      "rsi14": 33.5,
+      "sma50": 0.119868,
+      "sma200": 0.1631,
+      "sma200_gap_pct": -46.8,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.000684534,
+      "macd_histogram": 0.00112625,
       "change_pct": {
-        "7d": 2.8,
-        "30d": -33.4,
-        "90d": -52,
+        "7d": 0.3,
+        "30d": -32.4,
+        "90d": -50.9,
         "365d": null
       },
       "volatility_30d_pct": 96,
-      "drawdown_from_365d_high_pct": -69.8,
-      "reading": "Tendance de fond baissière (-46 % vs moyenne 200 j), élan positif ; RSI 20 : survente.",
+      "drawdown_from_365d_high_pct": -70.5,
+      "reading": "Tendance de fond baissière (-47 % vs moyenne 200 j), élan positif ; RSI 34 neutre.",
       "valuation": {
-        "ratio": 3.5,
-        "percentile": 13,
+        "ratio": 3.3,
+        "percentile": 10,
         "score": 9,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 210737965,
-        "fdv_usd": 247467792,
+        "market_cap_usd": 204945562,
+        "fdv_usd": 240665823,
         "circulating_supply": 2311508384.055814,
         "total_supply": 2714384546.672,
         "max_supply": 2714384546.672,
-        "volume_24h_usd": 67032504
+        "volume_24h_usd": 57938460
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "GRT": {
-      "price_usd": 0.014055,
-      "rsi14": 40,
-      "sma50": 0.016625,
-      "sma200": 0.0189314,
-      "sma200_gap_pct": -25.8,
+      "price_usd": 0.0140913,
+      "rsi14": 57.9,
+      "sma50": 0.0165,
+      "sma200": 0.0188762,
+      "sma200_gap_pct": -25.3,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.0000541136,
+      "macd_histogram": 0.000089261,
       "change_pct": {
-        "7d": -3.2,
-        "30d": -20.5,
-        "90d": -31.5,
+        "7d": -1.3,
+        "30d": -18.3,
+        "90d": -31.6,
         "365d": null
       },
       "volatility_30d_pct": 76,
-      "drawdown_from_365d_high_pct": -67.8,
-      "reading": "Tendance de fond baissière (-26 % vs moyenne 200 j), élan positif ; RSI 40 neutre.",
+      "drawdown_from_365d_high_pct": -67.7,
+      "reading": "Tendance de fond baissière (-25 % vs moyenne 200 j), élan positif ; RSI 58 neutre.",
       "valuation": {
-        "ratio": 26.4,
+        "ratio": 27.6,
         "percentile": 100,
         "score": 0,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 155125922,
-        "fdv_usd": 164648923,
-        "circulating_supply": 10941320353.04,
-        "total_supply": 11612995353.0437,
+        "market_cap_usd": 159536841,
+        "fdv_usd": 168449129,
+        "circulating_supply": 11098524731.788816,
+        "total_supply": 11718533066.998138,
         "max_supply": null,
-        "volume_24h_usd": 3844713
+        "volume_24h_usd": 3969666
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "TIA": {
-      "price_usd": 0.243354,
-      "rsi14": 29.6,
-      "sma50": 0.342229,
-      "sma200": 0.385899,
-      "sma200_gap_pct": -36.9,
+      "price_usd": 0.250727,
+      "rsi14": 59.8,
+      "sma50": 0.337464,
+      "sma200": 0.385154,
+      "sma200_gap_pct": -34.9,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.00303572,
+      "macd_histogram": 0.00478446,
       "change_pct": {
-        "7d": -0.4,
-        "30d": -32.2,
-        "90d": -40.2,
+        "7d": 4.3,
+        "30d": -27.3,
+        "90d": -40.5,
         "365d": null
       },
       "volatility_30d_pct": 106,
-      "drawdown_from_365d_high_pct": -64.6,
-      "reading": "Tendance de fond baissière (-37 % vs moyenne 200 j), élan positif ; RSI 30 : survente.",
+      "drawdown_from_365d_high_pct": -63.5,
+      "reading": "Tendance de fond baissière (-35 % vs moyenne 200 j), élan positif ; RSI 60 neutre.",
       "valuation": {
-        "ratio": 8.3,
-        "percentile": 38,
+        "ratio": 8.6,
+        "percentile": 44,
         "score": 6,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 247461357,
-        "fdv_usd": 292976681,
-        "circulating_supply": 1000038858.215626,
-        "total_supply": 1183975021.007407,
+        "market_cap_usd": 256009783,
+        "fdv_usd": 303038488,
+        "circulating_supply": 1000292764.291233,
+        "total_supply": 1184045403.308357,
         "max_supply": null,
-        "volume_24h_usd": 24907660
+        "volume_24h_usd": 16782606
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "CTSI": {
-      "price_usd": 0.017101,
-      "rsi14": 38.1,
-      "sma50": 0.021,
-      "sma200": 0.0245144,
-      "sma200_gap_pct": -30.2,
+      "price_usd": 0.0171332,
+      "rsi14": 63,
+      "sma50": 0.0208274,
+      "sma200": 0.0244577,
+      "sma200_gap_pct": -29.9,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.000238687,
+      "macd_histogram": 0.000270343,
       "change_pct": {
-        "7d": 0.6,
-        "30d": -22,
-        "90d": -34.6,
+        "7d": -2.6,
+        "30d": -21.9,
+        "90d": -41.7,
         "365d": null
       },
       "volatility_30d_pct": 83,
       "drawdown_from_365d_high_pct": -59.5,
-      "reading": "Tendance de fond baissière (-30 % vs moyenne 200 j), élan positif ; RSI 38 neutre.",
+      "reading": "Tendance de fond baissière (-30 % vs moyenne 200 j), élan positif ; RSI 63 neutre.",
       "valuation": {
-        "ratio": 13.4,
-        "percentile": 96,
+        "ratio": 13.6,
+        "percentile": 97,
         "score": 0,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 16455446,
-        "fdv_usd": 17139899,
+        "market_cap_usd": 16655825,
+        "fdv_usd": 17348613,
         "circulating_supply": 960066674.3982263,
         "total_supply": 1000000000,
         "max_supply": 1000000000,
-        "volume_24h_usd": 841705
+        "volume_24h_usd": 817043
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "PEAQ": {
-      "price_usd": 0.018116,
-      "rsi14": 40.6,
-      "sma50": 0.0234771,
-      "sma200": 0.0252918,
-      "sma200_gap_pct": -28.4,
+      "price_usd": 0.0166298,
+      "rsi14": 40.5,
+      "sma50": 0.0231579,
+      "sma200": 0.0252266,
+      "sma200_gap_pct": -34.1,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.0000225984,
+      "macd_histogram": -0.0000513845,
       "change_pct": {
-        "7d": -4.8,
-        "30d": -27.4,
-        "90d": -39.3,
+        "7d": -14.8,
+        "30d": -29.4,
+        "90d": -45,
         "365d": null
       },
-      "volatility_30d_pct": 115,
-      "drawdown_from_365d_high_pct": -60.5,
-      "reading": "Tendance de fond baissière (-28 % vs moyenne 200 j), élan positif ; RSI 41 neutre.",
+      "volatility_30d_pct": 117,
+      "drawdown_from_365d_high_pct": -63.7,
+      "reading": "Tendance de fond baissière (-34 % vs moyenne 200 j), élan négatif ; RSI 41 neutre.",
       "valuation": {
-        "ratio": 28.2,
-        "percentile": 73,
-        "score": 3,
+        "ratio": 26.2,
+        "percentile": 65,
+        "score": 4,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 47453274,
-        "fdv_usd": 79811821,
-        "circulating_supply": 2660830938.4874988,
-        "total_supply": 4475260492.042574,
+        "market_cap_usd": 44931901,
+        "fdv_usd": 75560376,
+        "circulating_supply": 2661405026.0264015,
+        "total_supply": 4475599798.240472,
         "max_supply": 5667620228.64,
-        "volume_24h_usd": 1047297
+        "volume_24h_usd": 2023328
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "LINK": {
-      "price_usd": 7.44923,
-      "rsi14": 34.3,
-      "sma50": 9.07972,
-      "sma200": 9.87355,
-      "sma200_gap_pct": -24.6,
+      "price_usd": 7.83207,
+      "rsi14": 54.6,
+      "sma50": 9.02436,
+      "sma200": 9.86749,
+      "sma200_gap_pct": -20.6,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.0450671,
+      "macd_histogram": 0.102777,
       "change_pct": {
-        "7d": 3.8,
-        "30d": -20.1,
-        "90d": -39.1,
+        "7d": 8.3,
+        "30d": -13.7,
+        "90d": -36.9,
         "365d": null
       },
-      "volatility_30d_pct": 69,
-      "drawdown_from_365d_high_pct": -51.8,
-      "reading": "Tendance de fond baissière (-25 % vs moyenne 200 j), élan positif ; RSI 34 neutre.",
+      "volatility_30d_pct": 72,
+      "drawdown_from_365d_high_pct": -49.3,
+      "reading": "Tendance de fond baissière (-21 % vs moyenne 200 j), élan positif ; RSI 55 neutre.",
       "valuation": {
-        "ratio": 23.5,
-        "percentile": 66,
-        "score": 3,
+        "ratio": 25.4,
+        "percentile": 77,
+        "score": 2,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 5746437734,
-        "fdv_usd": 7493561916,
-        "circulating_supply": 766849970.424884,
+        "market_cap_usd": 6256680477,
+        "fdv_usd": 8040972516,
+        "circulating_supply": 778099970.424884,
         "total_supply": 1000000000,
         "max_supply": 1000000000,
-        "volume_24h_usd": 206028551
+        "volume_24h_usd": 206510589
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "ONDO": {
-      "price_usd": 0.205742,
-      "rsi14": 20.2,
-      "sma50": 0.29675,
-      "sma200": 0.362661,
-      "sma200_gap_pct": -43.3,
+      "price_usd": 0.217059,
+      "rsi14": 43.8,
+      "sma50": 0.293494,
+      "sma200": 0.361966,
+      "sma200_gap_pct": -40,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.000873013,
+      "macd_histogram": 0.00230855,
       "change_pct": {
-        "7d": -6.8,
-        "30d": -34.1,
-        "90d": -48.4,
+        "7d": 0,
+        "30d": -27.2,
+        "90d": -48.3,
         "365d": null
       },
-      "volatility_30d_pct": 69,
-      "drawdown_from_365d_high_pct": -65,
-      "reading": "Tendance de fond baissière (-43 % vs moyenne 200 j), élan positif ; RSI 20 : survente.",
+      "volatility_30d_pct": 72,
+      "drawdown_from_365d_high_pct": -63.1,
+      "reading": "Tendance de fond baissière (-40 % vs moyenne 200 j), élan positif ; RSI 44 neutre.",
       "valuation": {
-        "ratio": 13.1,
-        "percentile": 30,
-        "score": 7,
+        "ratio": 14.1,
+        "percentile": 38,
+        "score": 6,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 1008406274,
-        "fdv_usd": 2070934072,
+        "market_cap_usd": 1089234433,
+        "fdv_usd": 2236928465,
         "circulating_supply": 4869330647,
         "total_supply": 10000000000,
         "max_supply": 10000000000,
-        "volume_24h_usd": 51456322
+        "volume_24h_usd": 74507039
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "JUP": {
-      "price_usd": 0.192578,
-      "rsi14": 32.8,
-      "sma50": 0.231419,
-      "sma200": 0.233201,
-      "sma200_gap_pct": -17.4,
+      "price_usd": 0.199932,
+      "rsi14": 53,
+      "sma50": 0.230421,
+      "sma200": 0.233189,
+      "sma200_gap_pct": -14.3,
       "sma50_above_sma200": false,
-      "macd_histogram": -0.000473829,
+      "macd_histogram": 0.000681244,
       "change_pct": {
-        "7d": -0.9,
-        "30d": -26.6,
-        "90d": -27.5,
+        "7d": 2.5,
+        "30d": -23.7,
+        "90d": -29,
         "365d": null
       },
-      "volatility_30d_pct": 107,
-      "drawdown_from_365d_high_pct": -48.6,
-      "reading": "Tendance de fond baissière (-17 % vs moyenne 200 j), élan négatif ; RSI 33 neutre.",
+      "volatility_30d_pct": 108,
+      "drawdown_from_365d_high_pct": -46.6,
+      "reading": "Tendance de fond baissière (-14 % vs moyenne 200 j), élan positif ; RSI 53 neutre.",
       "valuation": {
-        "ratio": 13.2,
-        "percentile": 23,
-        "score": 8,
+        "ratio": 14.1,
+        "percentile": 29,
+        "score": 7,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 643469419,
-        "fdv_usd": 1330118994,
+        "market_cap_usd": 678001340,
+        "fdv_usd": 1401500108,
         "circulating_supply": 3319369204.37,
-        "total_supply": 6861485405.667712,
+        "total_supply": 6861485405.49558,
         "max_supply": 10000000000,
-        "volume_24h_usd": 37754269
+        "volume_24h_usd": 33328134
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "LPT": {
-      "price_usd": 0.777111,
-      "rsi14": 27.3,
-      "sma50": 1.08971,
-      "sma200": 1.43061,
-      "sma200_gap_pct": -45.7,
+      "price_usd": 0.761604,
+      "rsi14": 37.7,
+      "sma50": 1.07671,
+      "sma200": 1.42385,
+      "sma200_gap_pct": -46.5,
       "sma50_above_sma200": false,
-      "macd_histogram": -0.00334849,
+      "macd_histogram": -0.00210225,
       "change_pct": {
-        "7d": -12.3,
-        "30d": -29.4,
-        "90d": -51.3,
+        "7d": -14.3,
+        "30d": -29.7,
+        "90d": -53,
         "365d": null
       },
       "volatility_30d_pct": 83,
-      "drawdown_from_365d_high_pct": -78.4,
-      "reading": "Tendance de fond baissière (-46 % vs moyenne 200 j), élan négatif ; RSI 27 : survente.",
+      "drawdown_from_365d_high_pct": -78.8,
+      "reading": "Tendance de fond baissière (-46 % vs moyenne 200 j), élan négatif ; RSI 38 neutre.",
       "valuation": {
-        "ratio": 11.3,
-        "percentile": 93,
+        "ratio": 11.1,
+        "percentile": 90,
         "score": 1,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 46853018,
-        "fdv_usd": 46853018,
-        "circulating_supply": 60124457.55509265,
-        "total_supply": 60124457.55509265,
+        "market_cap_usd": 47195464,
+        "fdv_usd": 47195464,
+        "circulating_supply": 60151692.71454201,
+        "total_supply": 60151692.71454201,
         "max_supply": null,
-        "volume_24h_usd": 4756335
+        "volume_24h_usd": 3626538
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "AIOZ": {
-      "price_usd": 0.054936,
-      "rsi14": 36.6,
-      "sma50": 0.0733635,
-      "sma200": 0.0706631,
-      "sma200_gap_pct": -22.3,
+      "price_usd": 0.0556199,
+      "rsi14": 49.1,
+      "sma50": 0.0726704,
+      "sma200": 0.070609,
+      "sma200_gap_pct": -21.2,
       "sma50_above_sma200": true,
-      "macd_histogram": 0.000200277,
+      "macd_histogram": 0.000397349,
       "change_pct": {
-        "7d": -3.8,
-        "30d": -32.4,
-        "90d": -31.9,
+        "7d": -2,
+        "30d": -27.2,
+        "90d": -37,
         "365d": null
       },
-      "volatility_30d_pct": 79,
-      "drawdown_from_365d_high_pct": -60.8,
-      "reading": "Tendance de fond baissière (-22 % vs moyenne 200 j), élan positif ; RSI 37 neutre.",
+      "volatility_30d_pct": 77,
+      "drawdown_from_365d_high_pct": -60.3,
+      "reading": "Tendance de fond baissière (-21 % vs moyenne 200 j), élan positif ; RSI 49 neutre.",
       "valuation": {
-        "ratio": 14.5,
-        "percentile": 18,
-        "score": 8,
+        "ratio": 15.3,
+        "percentile": 26,
+        "score": 7,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 70025736,
-        "fdv_usd": 70030224,
+        "market_cap_usd": 74169575,
+        "fdv_usd": 74185903,
         "circulating_supply": 1297306593.5259178,
-        "total_supply": 1297389738.6856506,
+        "total_supply": 1297605533.2327642,
         "max_supply": null,
-        "volume_24h_usd": 5106730
+        "volume_24h_usd": 4340701
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "FLUX": {
-      "price_usd": 0.0384175,
-      "rsi14": 33.7,
-      "sma50": 0.048258,
-      "sma200": 0.0522221,
-      "sma200_gap_pct": -26.4,
+      "price_usd": 0.0390261,
+      "rsi14": 53.4,
+      "sma50": 0.047819,
+      "sma200": 0.0520834,
+      "sma200_gap_pct": -25.1,
       "sma50_above_sma200": false,
-      "macd_histogram": 0.000150073,
+      "macd_histogram": 0.000255997,
       "change_pct": {
-        "7d": -0.5,
-        "30d": -22.4,
-        "90d": -32.1,
+        "7d": -1,
+        "30d": -22.9,
+        "90d": -34.4,
         "365d": null
       },
-      "volatility_30d_pct": 103,
-      "drawdown_from_365d_high_pct": -67.3,
-      "reading": "Tendance de fond baissière (-26 % vs moyenne 200 j), élan positif ; RSI 34 neutre.",
+      "volatility_30d_pct": 102,
+      "drawdown_from_365d_high_pct": -66.8,
+      "reading": "Tendance de fond baissière (-25 % vs moyenne 200 j), élan positif ; RSI 53 neutre.",
       "valuation": {
-        "ratio": 11.4,
-        "percentile": 88,
+        "ratio": 12,
+        "percentile": 90,
         "score": 1,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 16434670,
-        "fdv_usd": 16435796,
-        "circulating_supply": 426437080.8991484,
-        "total_supply": 426466287.6991484,
+        "market_cap_usd": 16923571,
+        "fdv_usd": 16925843,
+        "circulating_supply": 426480097.29914844,
+        "total_supply": 426542190.09914845,
         "max_supply": 440000000,
-        "volume_24h_usd": 842154
+        "volume_24h_usd": 670268
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "ARB": {
-      "price_usd": 0.1043,
-      "rsi14": 35.1,
-      "sma50": 0.126947,
-      "sma200": 0.123184,
-      "sma200_gap_pct": -15.3,
+      "price_usd": 0.109342,
+      "rsi14": 56.7,
+      "sma50": 0.126049,
+      "sma200": 0.123219,
+      "sma200_gap_pct": -11.3,
       "sma50_above_sma200": true,
-      "macd_histogram": 0.00144397,
+      "macd_histogram": 0.00208931,
       "change_pct": {
-        "7d": 7.5,
-        "30d": -21.9,
-        "90d": -52.8,
+        "7d": 12.3,
+        "30d": -14.1,
+        "90d": -46.9,
         "365d": null
       },
-      "volatility_30d_pct": 78,
-      "drawdown_from_365d_high_pct": -55.6,
-      "reading": "Tendance de fond baissière (-15 % vs moyenne 200 j), élan positif ; RSI 35 neutre.",
+      "volatility_30d_pct": 79,
+      "drawdown_from_365d_high_pct": -53.5,
+      "reading": "Tendance de fond baissière (-11 % vs moyenne 200 j), élan positif ; RSI 57 neutre.",
       "valuation": {
-        "ratio": 8.3,
-        "percentile": 47,
+        "ratio": 9.1,
+        "percentile": 53,
         "score": 5,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 733117627,
-        "fdv_usd": 1047659559,
-        "circulating_supply": 6997670388,
+        "market_cap_usd": 803222038,
+        "fdv_usd": 1114785830,
+        "circulating_supply": 7205169062,
         "total_supply": 10000000000,
         "max_supply": 10000000000,
-        "volume_24h_usd": 96722455
+        "volume_24h_usd": 99843938
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
     },
     "INJ": {
-      "price_usd": 4.73999,
-      "rsi14": 25.2,
-      "sma50": 6.41137,
-      "sma200": 5.97372,
-      "sma200_gap_pct": -20.7,
+      "price_usd": 4.88036,
+      "rsi14": 44.3,
+      "sma50": 6.36246,
+      "sma200": 5.96323,
+      "sma200_gap_pct": -18.2,
       "sma50_above_sma200": true,
-      "macd_histogram": 0.00582805,
+      "macd_histogram": 0.0281846,
       "change_pct": {
-        "7d": -4.7,
-        "30d": -36.1,
-        "90d": -29,
+        "7d": -1.5,
+        "30d": -30.2,
+        "90d": -38.4,
         "365d": null
       },
       "volatility_30d_pct": 101,
-      "drawdown_from_365d_high_pct": -47,
-      "reading": "Tendance de fond baissière (-21 % vs moyenne 200 j), élan positif ; RSI 25 : survente.",
+      "drawdown_from_365d_high_pct": -45.4,
+      "reading": "Tendance de fond baissière (-18 % vs moyenne 200 j), élan positif ; RSI 44 neutre.",
       "valuation": {
-        "ratio": 5.9,
-        "percentile": 36,
-        "score": 6,
+        "ratio": 6.3,
+        "percentile": 48,
+        "score": 5,
         "days": 347
       },
-      "as_of": "2026-12-18T00:00:00Z",
+      "as_of": "2026-12-19T00:00:00Z",
       "supply": {
-        "market_cap_usd": 474733200,
-        "fdv_usd": 474733200,
+        "market_cap_usd": 503625476,
+        "fdv_usd": 503625476,
         "circulating_supply": 100000000,
         "total_supply": 100000000,
         "max_supply": null,
-        "volume_24h_usd": 46432432
+        "volume_24h_usd": 57818508
       },
       "proposed_verdict": {
         "rule": "tendance_pure",
         "verdict": "VENTE",
         "raw_verdict": "VENTE",
         "corrected": false,
-        "confidence_pct": 74,
-        "sample_n": 428,
-        "context": "bitcoin en élan positif, sentiment inconnu",
-        "context_n": 0,
+        "confidence_pct": 94,
+        "sample_n": 443,
+        "context": "bitcoin en élan positif, peur (< 45)",
+        "context_n": 89,
         "basis": "Suivi de tendance : VENTE",
         "vigilance": []
       }
@@ -998,7 +998,7 @@
         "btc_sma200_gap_pct": -8.8,
         "btc_macd_histogram": -24.0986,
         "btc_change_30d": 1.5,
-        "valuation_percentile": 83
+        "valuation_percentile": 84
       },
       {
         "id": "v-20260807-grt",
@@ -1019,7 +1019,7 @@
         "btc_sma200_gap_pct": -8.8,
         "btc_macd_histogram": -24.0986,
         "btc_change_30d": 1.5,
-        "valuation_percentile": 34
+        "valuation_percentile": 35
       },
       {
         "id": "v-20260807-tia",
@@ -1157,7 +1157,7 @@
         "rsi14": 36.8,
         "sma200_gap_pct": -38.4,
         "sma50_above_sma200": false,
-        "macd_histogram": -0.000872297,
+        "macd_histogram": -0.000872298,
         "change_7d": 1.1,
         "change_30d": -18.6,
         "change_90d": -45.7,
@@ -1166,7 +1166,7 @@
         "btc_sma200_gap_pct": -8.8,
         "btc_macd_histogram": -24.0986,
         "btc_change_30d": 1.5,
-        "valuation_percentile": 43
+        "valuation_percentile": 44
       },
       {
         "id": "v-20260807-aioz",
@@ -1178,7 +1178,7 @@
         "rsi14": 36,
         "sma200_gap_pct": -24.9,
         "sma50_above_sma200": false,
-        "macd_histogram": -0.0000063438,
+        "macd_histogram": -0.00000634383,
         "change_7d": -5.7,
         "change_30d": -10.1,
         "change_90d": -35,
@@ -1187,7 +1187,7 @@
         "btc_sma200_gap_pct": -8.8,
         "btc_macd_histogram": -24.0986,
         "btc_change_30d": 1.5,
-        "valuation_percentile": 76
+        "valuation_percentile": 74
       },
       {
         "id": "v-20260807-flux",
@@ -1250,7 +1250,7 @@
         "btc_sma200_gap_pct": -8.8,
         "btc_macd_histogram": -24.0986,
         "btc_change_30d": 1.5,
-        "valuation_percentile": 63
+        "valuation_percentile": 64
       },
       {
         "id": "v-20260817-ctsi",
@@ -1502,7 +1502,7 @@
         "btc_sma200_gap_pct": 11.8,
         "btc_macd_histogram": 1572.42,
         "btc_change_30d": 18.5,
-        "valuation_percentile": 89
+        "valuation_percentile": 88
       },
       {
         "id": "v-20260823-flux",
@@ -1691,7 +1691,7 @@
         "btc_sma200_gap_pct": 14.6,
         "btc_macd_histogram": -108.595,
         "btc_change_30d": 24.2,
-        "valuation_percentile": 33
+        "valuation_percentile": 34
       },
       {
         "id": "v-20260906-grt",
@@ -1775,7 +1775,7 @@
         "btc_sma200_gap_pct": 14.6,
         "btc_macd_histogram": -108.595,
         "btc_change_30d": 24.2,
-        "valuation_percentile": 65
+        "valuation_percentile": 64
       },
       {
         "id": "v-20260906-ondo",
@@ -1901,7 +1901,7 @@
         "btc_sma200_gap_pct": 14.6,
         "btc_macd_histogram": -108.595,
         "btc_change_30d": 24.2,
-        "valuation_percentile": 53
+        "valuation_percentile": 54
       },
       {
         "id": "v-20260906-inj",
@@ -2153,7 +2153,7 @@
         "btc_sma200_gap_pct": 15.3,
         "btc_macd_histogram": -167.722,
         "btc_change_30d": 11.3,
-        "valuation_percentile": 83
+        "valuation_percentile": 82
       },
       {
         "id": "v-20260920-eth",
@@ -2174,7 +2174,7 @@
         "btc_sma200_gap_pct": 15.3,
         "btc_macd_histogram": -167.722,
         "btc_change_30d": 11.3,
-        "valuation_percentile": 79
+        "valuation_percentile": 78
       },
       {
         "id": "v-20260920-fet",
@@ -2279,7 +2279,7 @@
         "btc_sma200_gap_pct": 15.3,
         "btc_macd_histogram": -167.722,
         "btc_change_30d": 11.3,
-        "valuation_percentile": 57
+        "valuation_percentile": 58
       },
       {
         "id": "v-20260920-peaq",
@@ -2384,7 +2384,7 @@
         "btc_sma200_gap_pct": 15.3,
         "btc_macd_histogram": -167.722,
         "btc_change_30d": 11.3,
-        "valuation_percentile": 86
+        "valuation_percentile": 85
       },
       {
         "id": "v-20260920-arb",
@@ -2426,7 +2426,7 @@
         "btc_sma200_gap_pct": 15.3,
         "btc_macd_histogram": -167.722,
         "btc_change_30d": 11.3,
-        "valuation_percentile": 61
+        "valuation_percentile": 62
       },
       {
         "id": "v-20260922-ctsi",
@@ -2468,7 +2468,7 @@
         "btc_sma200_gap_pct": 18.8,
         "btc_macd_histogram": 221.155,
         "btc_change_30d": 8.5,
-        "valuation_percentile": 80
+        "valuation_percentile": 81
       },
       {
         "id": "v-20260928-tia",
@@ -2489,7 +2489,7 @@
         "btc_sma200_gap_pct": 18.8,
         "btc_macd_histogram": 221.155,
         "btc_change_30d": 8.5,
-        "valuation_percentile": 61
+        "valuation_percentile": 62
       },
       {
         "id": "v-20260928-peaq",
@@ -2510,7 +2510,7 @@
         "btc_sma200_gap_pct": 18.8,
         "btc_macd_histogram": 221.155,
         "btc_change_30d": 8.5,
-        "valuation_percentile": 61
+        "valuation_percentile": 62
       },
       {
         "id": "v-20260928-link",
@@ -2741,7 +2741,7 @@
         "btc_sma200_gap_pct": 21,
         "btc_macd_histogram": -64.1528,
         "btc_change_30d": 8.6,
-        "valuation_percentile": 69
+        "valuation_percentile": 70
       },
       {
         "id": "v-20261005-lpt",
@@ -2825,7 +2825,7 @@
         "btc_sma200_gap_pct": 21,
         "btc_macd_histogram": -64.1528,
         "btc_change_30d": 8.6,
-        "valuation_percentile": 62
+        "valuation_percentile": 63
       },
       {
         "id": "v-20261006-link",
@@ -2846,7 +2846,7 @@
         "btc_sma200_gap_pct": 19.8,
         "btc_macd_histogram": -68.4141,
         "btc_change_30d": 7.5,
-        "valuation_percentile": 29
+        "valuation_percentile": 30
       },
       {
         "id": "v-20261006-ondo",
@@ -2972,7 +2972,7 @@
         "btc_sma200_gap_pct": 14.9,
         "btc_macd_histogram": -566.033,
         "btc_change_30d": 5.5,
-        "valuation_percentile": 34
+        "valuation_percentile": 35
       },
       {
         "id": "v-20261013-grt",
@@ -3518,7 +3518,7 @@
         "btc_sma200_gap_pct": 9.6,
         "btc_macd_histogram": -367.672,
         "btc_change_30d": -5.2,
-        "valuation_percentile": 33
+        "valuation_percentile": 34
       },
       {
         "id": "v-20261027-peaq",
@@ -3602,7 +3602,7 @@
         "btc_sma200_gap_pct": 10.6,
         "btc_macd_histogram": -311.445,
         "btc_change_30d": -4.3,
-        "valuation_percentile": 79
+        "valuation_percentile": 78
       },
       {
         "id": "v-20261028-ondo",
@@ -3819,32 +3819,32 @@
       "lab_valid_n": 918,
       "lab_margin_pts": 2,
       "lab_scores": {
-        "tendance_rsi": 27.5,
-        "retour_moyenne_rsi": 4.9,
-        "retour_moyenne_marche": 4.9,
+        "tendance_rsi": 27.2,
+        "retour_moyenne_rsi": 5,
+        "retour_moyenne_marche": 5,
         "tendance_pure": 37.5,
-        "marche_baissier_protege": 6.9,
-        "sentiment_marche": 4.9,
-        "sentiment_marche_rsi": 4.9,
-        "retour_moyenne_prudent": 4.6,
-        "regle_apprise": 22.5
+        "marche_baissier_protege": 7.1,
+        "sentiment_marche": 5,
+        "sentiment_marche_rsi": 5,
+        "retour_moyenne_prudent": 4.7,
+        "regle_apprise": 22.7
       }
     },
     "calibration": {
       "ACHAT": {
-        "n": 490,
-        "correct": 28,
+        "n": 475,
+        "correct": 25,
         "btc": {
           "hausse": {
             "n": 16,
             "correct": 0
           },
           "baisse": {
-            "n": 474,
-            "correct": 28
+            "n": 459,
+            "correct": 25
           }
         },
-        "pct": 6
+        "pct": 5
       },
       "ATTENTE": {
         "n": 0,
@@ -3862,19 +3862,19 @@
         "pct": null
       },
       "VENTE": {
-        "n": 428,
-        "correct": 316,
+        "n": 443,
+        "correct": 319,
         "btc": {
           "hausse": {
             "n": 89,
             "correct": 86
           },
           "baisse": {
-            "n": 339,
-            "correct": 230
+            "n": 354,
+            "correct": 233
           }
         },
-        "pct": 74
+        "pct": 72
       }
     },
     "calibration_source": "période récente du laboratoire (918 cas réels)",
