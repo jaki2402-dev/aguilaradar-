@@ -54,9 +54,9 @@
     "accuracy_by_market_regime": null
   },
   "routine_health": {
-    "last_success_at": "2026-11-03T00:15:00Z",
+    "last_success_at": "2026-12-19T17:20:04Z",
     "consecutive_failures": 0,
-    "last_failure_reason": "Cycle du 03/11/2026 00h15 UTC : 2 tickers sans verdict pending (FLUX, LPT) -> 2 verdicts émis (ACHAT, règle retour_moyenne_prudent), aucun verdict en retard à résoudre. Étape 0 (news-feed.json) : nouveau développement significatif ajouté à news.json (quatre nouvelles attaques de plateformes dans les jours suivant le piratage de Binance, dont Mercado Bitcoin 46 M$), item le plus ancien retiré. Régime macro réévalué (incident Binance toujours actif, titre securite < 24h) : maintenu risk-off. Aucun outil mcp__ utilisé."
+    "last_failure_reason": "Émission automatique (GitHub Action emit-verdicts, sans IA) : 3 verdict(s) émis (CTSI, GRT, TIA)."
   },
   "macro_regime": {
     "last_computed_at": "2026-11-03T00:15:00Z",

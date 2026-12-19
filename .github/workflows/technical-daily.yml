@@ -36,6 +36,10 @@ jobs:
           # Facultatif : clé gratuite CoinMarketCap (recoupement des cours et de l'offre). Sans elle,
           # l'étape est simplement sautée.
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+      # Émission des verdicts sans quota Claude (plan gratuit) : recopie la proposition du robot
+      # (proposed_verdict) des favoris dont l'échéance est passée, max 3 par passage.
+      - run: node scripts/emit-verdicts.mjs
+        continue-on-error: true
       - name: Commit si quelque chose a changé
         run: |
           RESOLVED="data/verdicts.json data/engine-history.json data/opportunities.json data/control-group.json"
