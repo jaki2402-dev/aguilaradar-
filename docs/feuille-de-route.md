@@ -85,6 +85,15 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+- **19/12/2026 — remise en route sur plan gratuit.** Vérifié : routines payantes arrêtées début nov. ;
+  robots GitHub (news-feed, snapshot, alertes, resolve-due, technical-daily) vivants. Fait :
+  `scripts/emit-verdicts.mjs` (étape de `technical-daily`, zéro quota, max 3/passage, reprend
+  `proposed_verdict`), 3 verdicts émis à la main (CTSI, GRT, TIA), `portfolio.json` refait depuis
+  l'artefact (14 positions, TAO ajouté en favori), market-context, thèse, news, digest, favoris-context
+  réécrits (sources du 19/12). NON fait : criblage opportunités Top 200 (nécessitait la routine payante,
+  rien d'inventé), or sans cours vérifié, OI/TVL/on-chain sauf TVL INJ. À vérifier : le run
+  `technical-daily` suivant doit émettre de nouveaux verdicts (139 le 20/12 avant run) ; clé CMC à 99 %.
+
 - **30/10/2026** — Piratage de Binance (29/10) jamais apparu sur le site, régime « Neutre » pendant la
   chute. Fil des médias élargi aux événements de marché + robot dédié toutes les 30 min ; bandeau
   « Marché en forte baisse/hausse » en direct ; Assistant : mouvement en direct et événements avant le
