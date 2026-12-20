@@ -73,6 +73,18 @@ export function parseFredCsv(text) {
   return null;
 }
 
+// Repli quand FRED refuse le robot (HTTP 403 observé le 20/12/2026) : flux XML officiel du Trésor
+// américain (taux du 10 ans, courbe quotidienne). Dernier jour publié du mois.
+export function parseTreasuryXml(text) {
+  const entries = String(text || "").split(/<entry>/i).slice(1);
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const date = (entries[i].match(/<d:NEW_DATE[^>]*>(\d{4}-\d{2}-\d{2})/) || [])[1];
+    const pct = Number((entries[i].match(/<d:BC_10YEAR[^>]*>([\d.]+)</) || [])[1]);
+    if (date && Number.isFinite(pct) && pct > 0 && pct < 20) return { pct, date, source: "Trésor américain (home.treasury.gov), courbe quotidienne, 10 ans" };
+  }
+  return null;
+}
+
 // Stablecoins adossés au dollar en circulation (DefiLlama /stablecoincharts/all) : total du dernier
 // jour et évolution sur 7 jours (case « tendance 7 j » vide côté routine).
 export function parseStablecoinChart(body) {
@@ -123,9 +135,15 @@ async function main() {
   try {
     const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
     out.treasury_10y = parseFredCsv(await getText(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=${since}`));
-    if (!out.treasury_10y) out.errors.push("treasury_10y : CSV FRED inexploitable");
+    if (!out.treasury_10y) throw new Error("CSV FRED inexploitable");
   } catch (e) {
-    out.errors.push(`treasury_10y : ${e.message}`);
+    try {
+      const ym = new Date().toISOString().slice(0, 7).replace("-", "");
+      out.treasury_10y = parseTreasuryXml(await getText(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=${ym}`));
+      if (!out.treasury_10y) out.errors.push(`treasury_10y : FRED (${e.message}) puis flux Trésor inexploitable`);
+    } catch (e2) {
+      out.errors.push(`treasury_10y : FRED (${e.message}) puis Trésor (${e2.message})`);
+    }
   }
   try {
     out.stablecoins = parseStablecoinChart(await getJson("https://stablecoins.llama.fi/stablecoincharts/all"));

@@ -54,3 +54,12 @@ describe("scripts/market-gauges.mjs — taux 10 ans (FRED) et stablecoins (DefiL
     expect(parseStablecoinChart([{ date: "1" }])).toBeNull();
   });
 });
+
+describe("parseTreasuryXml (repli quand FRED refuse le robot)", () => {
+  it("lit le dernier jour publié du 10 ans", async () => {
+    const { parseTreasuryXml } = await import("../scripts/market-gauges.mjs");
+    const xml = '<feed><entry><content><m:properties><d:NEW_DATE m:type="Edm.DateTime">2026-12-17T00:00:00</d:NEW_DATE><d:BC_10YEAR m:type="Edm.Double">4.85</d:BC_10YEAR></m:properties></content></entry><entry><content><m:properties><d:NEW_DATE m:type="Edm.DateTime">2026-12-18T00:00:00</d:NEW_DATE><d:BC_10YEAR m:type="Edm.Double">4.88</d:BC_10YEAR></m:properties></content></entry></feed>';
+    expect(parseTreasuryXml(xml)).toMatchObject({ pct: 4.88, date: "2026-12-18" });
+    expect(parseTreasuryXml("<html>erreur</html>")).toBeNull();
+  });
+});
