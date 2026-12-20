@@ -85,6 +85,13 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+- **20/12/2026 — robots gratuits complets.** Ajoutés à `technical-daily` : `opportunities-scan.mjs`
+  (Top 200 EUR, memecoins/stables exclus, max 3/passage ; vérifié en réel : 200 criblés, 10 memecoins exclus,
+  3 entrées), `daily-avis.mjs` (1 avis/jour, chiffres du dépôt seulement). Fraîcheur : `deepCycleHours` 30 et
+  `news.json` retiré de l'indicateur (routine payante arrêtée). Jauges : repli Trésor US si FRED 403.
+  Compteur de favoris dynamique (plus de « 15 » visible). Or : approximation robot, notée comme telle.
+  Limite connue : moteur à 19 % de justesse stricte, signal VENTE quasi uniforme — à surveiller, ne pas présenter comme fiable.
+
 - **19/12/2026 — remise en route sur plan gratuit.** Vérifié : routines payantes arrêtées début nov. ;
   robots GitHub (news-feed, snapshot, alertes, resolve-due, technical-daily) vivants. Fait :
   `scripts/emit-verdicts.mjs` (étape de `technical-daily`, zéro quota, max 3/passage, reprend
