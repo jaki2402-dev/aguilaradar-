@@ -220,7 +220,7 @@ describe("assistant.js — findAssetMention / answerQuestion (bout en bout)", ()
     const answer = await dom.window.answerQuestion("Tu connais Worldcoin ?");
     expect(answer).toContain("Worldcoin");
     expect(answer).toContain("WLD");
-    expect(answer).toContain("ne fait pas partie des 15 favoris");
+    expect(answer).toContain("ne fait pas partie des 16 favoris");
     expect(answer).not.toContain("Je ne trouve pas cet actif");
   });
 
@@ -242,7 +242,7 @@ describe("assistant.js — findAssetMention / answerQuestion (bout en bout)", ()
       return { ok: true, json: async () => [{ name: "Worldcoin", symbol: "wld", current_price: 1.23, market_cap_rank: 45 }] };
     };
     const answer = await dom.window.answerQuestion("Tu connais Worldcoin ?");
-    expect(answer).toContain("ne fait pas partie des 15 favoris"); // la donnée factuelle reste intégrale
+    expect(answer).toContain("ne fait pas partie des 16 favoris"); // la donnée factuelle reste intégrale
     expect(answer).toContain("Mon avis d'investisseur : projet spéculatif");
     expect(sentBody.responseMode).toBe("project"); // forcé, jamais deviné depuis le texte de la question
     expect(sentBody.question).toBe("Tu connais Worldcoin ?");
@@ -257,7 +257,7 @@ describe("assistant.js — findAssetMention / answerQuestion (bout en bout)", ()
       return { ok: true, json: async () => [{ name: "Worldcoin", symbol: "wld", current_price: 1.23, market_cap_rank: 45 }] };
     };
     const answer = await dom.window.answerQuestion("Tu connais Worldcoin ?");
-    expect(answer).toContain("ne fait pas partie des 15 favoris");
+    expect(answer).toContain("ne fait pas partie des 16 favoris");
     expect(answer).not.toContain("undefined");
   });
 
@@ -526,7 +526,7 @@ describe("assistant.js — findAssetMention / answerQuestion (bout en bout)", ()
       };
       const answer = await dom.window.answerQuestion("Tu connais OKB ?");
       expect(answer).toContain("OKB");
-      expect(answer).toContain("ne fait pas partie des 15 favoris");
+      expect(answer).toContain("ne fait pas partie des 16 favoris");
     });
   });
 

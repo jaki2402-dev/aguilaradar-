@@ -157,7 +157,7 @@ const SECTOR_FAMILIES = {
 
 const REFRESH = {
   quantCycleMinutes: 10, // pouls rapide : prix / seuils / alertes, sans raisonnement IA
-  deepCycleHours: 8,     // cycle profond : verdicts, actus, mise à jour du moteur (2h → 4h le 06/09, 4h → 8h
+  deepCycleHours: 30,    // 19/12/2026 : plan gratuit, cycle quotidien (technical-daily) + marge de retard GitHub ; avant : 8 h // cycle profond : verdicts, actus, mise à jour du moteur (2h → 4h le 06/09, 4h → 8h
   // le 03/10/2026 : quota hebdo épuisé, verdicts à horizon ~14 j donc 3 cycles/jour suffisent)
 };
 

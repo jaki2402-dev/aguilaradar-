@@ -39,46 +39,6 @@ describe("app.js — updateFreshnessIndicator (régression 4d520ad, puis régres
     expect(el.textContent).toContain("Criblage opportunités");
   });
 
-  it("reads news.last_updated_at when it is the only source present", () => {
-    dom.window.updateFreshnessIndicator({}, {}, { last_updated_at: "2026-08-17T11:00:00Z" }); // 1h
-    expect(el.classList.contains("freshness-ok")).toBe(true);
-    expect(el.textContent).toContain("Actualités");
-  });
-
-  it("régression du 17/08 — un routine_health frais ne doit plus masquer une veille actualités obsolète sur son propre rythme ~4h", () => {
-    // Cas réel du 17/08 : cycle macro/verdicts frais (tourne toutes les 4h depuis le 06/09,
-    // 2h avant) pendant que la veille actualités n'avait rien écrit depuis 14h. Avant ce
-    // correctif, prendre le timestamp le plus récent des sources affichait "à jour" et
-    // masquait le blocage.
-    dom.window.updateFreshnessIndicator(
-      { routine_health: { last_success_at: "2026-08-17T11:00:00Z" } }, // 1h — frais
-      {},
-      { last_updated_at: "2026-08-16T16:00:00Z" } // 20h — obsolète (> 2 cycles de 8h manqués)
-    );
-    expect(el.classList.contains("freshness-stale")).toBe(true);
-    expect(el.textContent).toContain("Actualités");
-    expect(el.textContent).toContain("⚠");
-  });
-
-  it("prefers news.last_checked_at over last_updated_at — une veille qui n'a rien trouvé de nouveau ne doit pas être signalée bloquée", () => {
-    // Cas réel du 25/08 : le cycle profond refait sa veille actualités à chaque passage mais
-    // n'ajoute une entrée que si c'est réellement nouveau (correctif concision du 17/08) —
-    // last_updated_at peut donc rester ancien plusieurs cycles de suite sans que ce soit un
-    // échec. last_checked_at, lui, avance à chaque veille effectuée, qu'une entrée soit
-    // ajoutée ou non ; c'est donc lui qui doit determiner la fraîcheur affichée.
-    dom.window.updateFreshnessIndicator(
-      {},
-      {},
-      { last_updated_at: "2026-08-17T02:00:00Z", last_checked_at: "2026-08-17T11:00:00Z" } // updated_at 10h (obsolète seul), checked_at 1h
-    );
-    expect(el.classList.contains("freshness-ok")).toBe(true);
-  });
-
-  it("retombe sur last_updated_at si last_checked_at est absent (compatibilité avec les cycles avant le 25/08)", () => {
-    dom.window.updateFreshnessIndicator({}, {}, { last_updated_at: "2026-08-16T16:00:00Z" }); // 20h, pas de last_checked_at
-    expect(el.classList.contains("freshness-stale")).toBe(true);
-  });
-
   it("régression du 17/08 — un routine_health frais ne doit plus masquer un criblage d'opportunités obsolète sur son propre rythme hebdomadaire", () => {
     // Cas réel du 17/08 : opportunities.last_scan_at figé depuis le 07/08 (criblage repris
     // par une routine hebdomadaire dédiée) pendant que routine_health continuait de tourner
@@ -116,22 +76,28 @@ describe("app.js — updateFreshnessIndicator (régression 4d520ad, puis régres
     expect(el.textContent).toBe("Automatisation pas encore activée — routine programmée à configurer.");
   });
 
-  it("routine_health : 'ok' at exactly 10 hours (8h cadence + 2h margin), 'warning' just past it", () => {
-    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-17T02:00:00Z" } }, {}, {});
+  it("routine_health : 'ok' at exactly 32 hours (cycle quotidien + marge 2h : plan gratuit), 'warning' just past it", () => {
+    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-16T04:00:00Z" } }, {}, {});
     expect(el.classList.contains("freshness-ok")).toBe(true);
 
-    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-17T01:59:00Z" } }, {}, {});
+    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-16T03:59:00Z" } }, {}, {});
     expect(el.classList.contains("freshness-warning")).toBe(true);
   });
 
-  it("routine_health : 'warning' at exactly 18 hours (two missed 8h cycles), 'stale' (with a warning glyph) just past it", () => {
-    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-16T18:00:00Z" } }, {}, {});
+  it("routine_health : 'warning' at exactly 62 hours (two missed daily cycles), 'stale' (with a warning glyph) just past it", () => {
+    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-14T22:00:00Z" } }, {}, {});
     expect(el.classList.contains("freshness-warning")).toBe(true);
 
-    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-16T17:59:00Z" } }, {}, {});
+    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-14T21:59:00Z" } }, {}, {});
     expect(el.classList.contains("freshness-stale")).toBe(true);
     expect(el.textContent).toContain("⚠");
     expect(el.textContent).toContain("routine semble bloquée");
+  });
+
+  it("news.json (routine payante arrêtée le 03/11/2026) n'est plus un critère de fraîcheur : le fil des médias le remplace", () => {
+    dom.window.updateFreshnessIndicator({ routine_health: { last_success_at: "2026-08-17T11:00:00Z" } }, {}, { last_updated_at: "2026-06-01T00:00:00Z", last_checked_at: "2026-06-01T00:00:00Z" });
+    expect(el.classList.contains("freshness-ok")).toBe(true);
+    expect(el.textContent).not.toContain("Actualités");
   });
 
   it("opportunities : 'ok' up to 8 days, 'warning' between 8 and 10 days, 'stale' past 10 days", () => {

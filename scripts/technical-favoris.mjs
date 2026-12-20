@@ -760,7 +760,7 @@ async function main() {
   } catch (e) {
     console.error(`alertes techniques : ${e.message}`);
   }
-  console.log(`${Object.keys(out.assets).length}/15 favoris calculés ; rétrospectif sur ${out.backtest ? out.backtest.sample : 0} verdicts`);
+  console.log(`${Object.keys(out.assets).length}/${site.FAVORIS.length} favoris calculés ; rétrospectif sur ${out.backtest ? out.backtest.sample : 0} verdicts`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -287,7 +287,7 @@ async function fetchLiveSearchAnswer(query) {
     const name = coin.name || matches[0].name;
     const ticker = (coin.symbol || matches[0].symbol || "").toUpperCase();
     return (
-      `${name} (${ticker}) ne fait pas partie des 15 favoris ni des opportunités suivies par le moteur — pas de verdict ni de raisonnement dessus, mais voici ses données publiques en direct (CoinGecko) :\n\n` +
+      `${name} (${ticker}) ne fait pas partie des ${FAVORIS.length} favoris ni des opportunités suivies par le moteur — pas de verdict ni de raisonnement dessus, mais voici ses données publiques en direct (CoinGecko) :\n\n` +
       `Prix ${formatPrice(coin.current_price, "EUR")}, ${formatChangePct(coin.price_change_percentage_24h_in_currency)} sur 24h, ${formatChangePct(coin.price_change_percentage_7d_in_currency)} sur 7 jours. Rang capitalisation #${coin.market_cap_rank ?? "—"}.\n\n` +
       `Fiche complète et graphique dans l'onglet Recherche.`
     );
@@ -487,7 +487,7 @@ async function answerAboutAsset(mention, question) {
       .filter((v) => v.asset === mention.cgId)
       .sort((a, b) => new Date(b.issued_at) - new Date(a.issued_at))[0];
     if (!verdict) {
-      return withExtras(`${mention.name} (${mention.ticker}) fait partie des 15 favoris suivis, mais aucun verdict n'a encore été émis.`);
+      return withExtras(`${mention.name} (${mention.ticker}) fait partie des ${FAVORIS.length} favoris suivis, mais aucun verdict n'a encore été émis.`);
     }
     return withAiTake(
       withExtras(

@@ -765,7 +765,8 @@ async function loadAllData() {
 const FRESHNESS_SOURCES = [
   // Dérivé de la cadence réelle : "warning" = un cycle en retard, "stale" = deux cycles manqués.
   { key: "routine", label: "Cycle profond", warnHours: REFRESH.deepCycleHours + 2, staleHours: REFRESH.deepCycleHours * 2 + 2 },
-  { key: "news", label: "Actualités", warnHours: REFRESH.deepCycleHours + 2, staleHours: REFRESH.deepCycleHours * 2 + 2 },
+  // news.json (sélection de la routine payante, arrêtée le 03/11/2026) n'est plus un critère : le fil
+  // des médias (newsFeed, robot gratuit toutes les 30 min) couvre les actualités.
   { key: "opportunities", label: "Criblage opportunités", warnHours: 24 * 8, staleHours: 24 * 10 },
   // GitHub Action quotidienne (portfolio-snapshot) : resté figé 20 jours sans que rien ne le
   // signale avant le 04/10/2026. Un jour sauté (prix manquant) = "en retard", deux = bloqué.
@@ -794,7 +795,6 @@ function updateFreshnessIndicator(engineHistory, opportunities, news, portfolioH
     newsFeed: newsFeed && newsFeed.updated_at,
     portfolioHistory: snapshots.map((s) => s.computed_at).filter(Boolean).sort().pop(),
     routine: engineHistory && engineHistory.routine_health && engineHistory.routine_health.last_success_at,
-    news: news && (news.last_checked_at || news.last_updated_at),
     opportunities: opportunities && opportunities.last_scan_at,
   };
 

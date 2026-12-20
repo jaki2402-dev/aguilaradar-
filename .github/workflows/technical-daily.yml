@@ -40,6 +40,11 @@ jobs:
       # (proposed_verdict) des favoris dont l'échéance est passée, max 3 par passage.
       - run: node scripts/emit-verdicts.mjs
         continue-on-error: true
+      # Criblage Top 200 des opportunités et avis du jour, sans quota Claude (plan gratuit).
+      - run: node scripts/opportunities-scan.mjs
+        continue-on-error: true
+      - run: node scripts/daily-avis.mjs
+        continue-on-error: true
       - name: Commit si quelque chose a changé
         run: |
           RESOLVED="data/verdicts.json data/engine-history.json data/opportunities.json data/control-group.json"
