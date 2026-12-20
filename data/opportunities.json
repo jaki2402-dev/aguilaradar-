@@ -1,9 +1,159 @@
 {
-  "last_scan_at": "2026-11-03T04:12:00Z",
-  "scanned_count": 20,
-  "excluded_meme_count": 22,
-  "methodology": "Cycle du 03/11/2026 : criblage CoinGecko (top 20 par capitalisation, variations 7j derivees du sparkline horaire). Repli large du marche (BTC -2,28%/24h, ETH -2,45%, SOL -3,59%, Chainlink -2,12%, Stellar -4,31%, Cardano -2,74% - en ligne avec le marche). Zcash recule tres fortement (-11,18%/24h, -7,0%/7j), nettement plus que le marche general - le sparkline montre une chute brutale et tres recente (quelques heures), pas encore une tendance multi-jours confirmee : pas d'archivage ce cycle, a reverifier en priorite au prochain passage. Hyperliquid recule aussi (-6,24%/24h) mais reste positif sur 7j (+7,0%) apres sa forte hausse recente - simple pullback. Monero resiste bien (+0,96%/24h). 0 nouvelle entree retenue : reste du Top 20 inchange. | 19/12/2026 : criblage Top 200 non relancé (routine payante arrêtée, plan gratuit) ; aucune nouvelle opportunité ni score inventé. Les opportunités existantes et leurs horizons sont conservés tels que résolus par les robots.",
+  "last_scan_at": "2026-12-20T16:34:59Z",
+  "scanned_count": 200,
+  "excluded_meme_count": 10,
+  "methodology": "Criblage automatique du 2026-12-20 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261220-pi",
+      "ticker": "PI",
+      "name": "Pi Network",
+      "cgId": "pi-network",
+      "image": "https://coin-images.coingecko.com/coins/images/54342/large/pi_network.jpg?1739347576",
+      "price_eur": 0.04897276,
+      "market_cap": 562739731,
+      "market_cap_rank": 87,
+      "change_24h_pct": 0.42,
+      "change_7d_pct": -17.17,
+      "change_30d_pct": 1.45,
+      "ath_change_pct": -98.28,
+      "opportunity_score": 6.9,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -17,2 % sur 7 j, à -98,3 % de son plus haut historique, rang 87, liquidité normale. Repère mesuré sur les cours du 2026-12-20 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-20T16:34:59Z",
+      "price_at_flag": 0.04897276,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-20T16:34:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-21T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-23T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-27T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-03T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-18T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261220-dcr",
+      "ticker": "DCR",
+      "name": "Decred",
+      "cgId": "decred",
+      "image": "https://coin-images.coingecko.com/coins/images/329/large/dcr.png?1762890696",
+      "price_eur": 6.97,
+      "market_cap": 123624501,
+      "market_cap_rank": 186,
+      "change_24h_pct": -3.23,
+      "change_7d_pct": -22.15,
+      "change_30d_pct": -27.76,
+      "ath_change_pct": -96.62,
+      "opportunity_score": 6.7,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -22,2 % sur 7 j, à -96,6 % de son plus haut historique, rang 186, liquidité normale. Repère mesuré sur les cours du 2026-12-20 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-20T16:34:59Z",
+      "price_at_flag": 6.97,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-20T16:34:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-21T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-23T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-27T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-03T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-18T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261220-mnt",
+      "ticker": "MNT",
+      "name": "Mantle",
+      "cgId": "mantle",
+      "image": "https://coin-images.coingecko.com/coins/images/30980/large/MNT_Token_Logo.png?1765516974",
+      "price_eur": 0.187572,
+      "market_cap": 621263690,
+      "market_cap_rank": 80,
+      "change_24h_pct": -1.52,
+      "change_7d_pct": -12.68,
+      "change_30d_pct": -49.15,
+      "ath_change_pct": -92.35,
+      "opportunity_score": 6.1,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -12,7 % sur 7 j, à -92,4 % de son plus haut historique, rang 80, liquidité normale. Repère mesuré sur les cours du 2026-12-20 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-20T16:34:59Z",
+      "price_at_flag": 0.187572,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-20T16:34:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-21T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-23T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-27T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-03T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-18T16:34:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20260818-xmr",
       "ticker": "XMR",
@@ -4396,5 +4546,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-19T19:10:00Z"
+  "last_checked_at": "2026-12-20T16:34:59Z"
 }
