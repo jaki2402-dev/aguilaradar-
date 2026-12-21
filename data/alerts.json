@@ -2714,5 +2714,23 @@
     "sentiment": "négatif",
     "message": "PEAQ : -6,29 % depuis l'émission du verdict VENTE du 20/12 (0,017315 $ → 0,016226 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261221-ondo-rsi-survente",
+    "ticker_ou_theme": "ONDO",
+    "type": "signal_technique",
+    "signal_kind": "rsi_survente",
+    "triggered_at": "2026-12-21T00:40:32Z",
+    "sentiment": "neutre",
+    "message": "ONDO entre en zone de survente (RSI 14 j à 30) : forte baisse récente, un rebond est possible sans être garanti. Tendance de fond : −48 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "avis-jour-2026-12-21",
+    "ticker_ou_theme": "PORTEFEUILLE",
+    "type": "avis_du_jour",
+    "triggered_at": "2026-12-21T00:45:44Z",
+    "message": "Portefeuille à 5 231 € (-49,4 % vs capital investi), -2,7 % sur 24 h ; peur/cupidité à 13. Signal du robot : 16/16 en VENTE — très homogène, à croiser avec la thèse hebdo avant d'agir.",
+    "sentiment": "négatif"
   }
 ]
