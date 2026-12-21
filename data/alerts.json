@@ -2782,5 +2782,25 @@
     "sentiment": "négatif",
     "message": "CTSI : -5,70 % depuis l'émission du verdict VENTE du 19/12 (0,017133 $ → 0,016157 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261221-tia-seuil",
+    "ticker_ou_theme": "TIA",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-21T19:55:43Z",
+    "verdict_id": "v-20261219-tia",
+    "sentiment": "négatif",
+    "message": "TIA : -8,26 % depuis l'émission du verdict VENTE du 19/12 (0,25073 $ → 0,23003 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261221-arb-seuil",
+    "ticker_ou_theme": "ARB",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-21T19:55:43Z",
+    "verdict_id": "v-20261221-arb",
+    "sentiment": "négatif",
+    "message": "ARB : -5,87 % depuis l'émission du verdict VENTE du 21/12 (0,11002 $ → 0,10356 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
   }
 ]
