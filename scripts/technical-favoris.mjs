@@ -207,6 +207,39 @@ export const CANDIDATE_RULES = {
     standalone: true,
     call: (v, ind) => (ind.rsi14 >= 70 ? "ATTENTE" : "ACHAT"),
   },
+  // Ajoutées le 21/12/2026 (demande de l'utilisateur : un moteur plus fiable). Écarts et seuils choisis
+  // AVANT de voir leur score ; le laboratoire les note sur la période récente qu'elles n'ont pas apprise.
+  // Idée : près de la moyenne 200 j la tendance est ambiguë (ATTENTE) ; loin dessous / dessus elle est nette ;
+  // et une tendance confirmée par le bitcoin est plus fiable qu'une tendance isolée.
+  tendance_force: {
+    name: "Tendance nette",
+    label: "ACHAT si le cours est à plus de 10 % au-dessus de sa moyenne 200 j, VENTE à plus de 10 % en dessous, sinon ATTENTE",
+    registered_at: "2026-12-21T09:00:00Z",
+    standalone: true,
+    call: (v, ind) => (ind.sma200_gap_pct >= 10 ? "ACHAT" : ind.sma200_gap_pct <= -10 ? "VENTE" : "ATTENTE"),
+  },
+  tendance_btc: {
+    name: "Tendance confirmée par le bitcoin",
+    label: "ACHAT si l'actif ET le bitcoin sont au-dessus de leur moyenne 200 j, VENTE si les deux sont en dessous, sinon ATTENTE",
+    registered_at: "2026-12-21T09:00:00Z",
+    standalone: true,
+    call: (v, ind, m) => {
+      const b = m && Number.isFinite(m.sma200_gap_pct) ? m.sma200_gap_pct : null;
+      if (b === null) return ind.sma200_gap_pct >= 0 ? "ACHAT" : "VENTE";
+      return ind.sma200_gap_pct >= 0 && b >= 0 ? "ACHAT" : ind.sma200_gap_pct < 0 && b < 0 ? "VENTE" : "ATTENTE";
+    },
+  },
+  tendance_btc_nette: {
+    name: "Tendance nette confirmée par le bitcoin",
+    label: "ACHAT si actif > +10 % et bitcoin au-dessus de sa moyenne 200 j, VENTE si actif < -10 % et bitcoin en dessous, sinon ATTENTE",
+    registered_at: "2026-12-21T09:00:00Z",
+    standalone: true,
+    call: (v, ind, m) => {
+      const b = m && Number.isFinite(m.sma200_gap_pct) ? m.sma200_gap_pct : null;
+      if (b === null) return ind.sma200_gap_pct >= 10 ? "ACHAT" : ind.sma200_gap_pct <= -10 ? "VENTE" : "ATTENTE";
+      return ind.sma200_gap_pct >= 10 && b >= 0 ? "ACHAT" : ind.sma200_gap_pct <= -10 && b < 0 ? "VENTE" : "ATTENTE";
+    },
+  },
 };
 CANDIDATE_RULES.tendance_rsi.standalone = true;
 
