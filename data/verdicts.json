@@ -6586,5 +6586,175 @@
       "sma200_gap_pct": -32.6,
       "macd": "haussier"
     }
+  },
+  {
+    "id": "v-20261221-eth",
+    "issued_at": "2026-12-21T02:28:47Z",
+    "asset": "ethereum",
+    "ticker": "ETH",
+    "verdict": "VENTE",
+    "horizon_days": 14,
+    "confidence_pct": 83,
+    "signals_used": [
+      "RSI 14 j à 60,4",
+      "Cours 24,4 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : 4,9 % ; 30 j : -4,9 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle tendance_pure, proposition du robot VENTE, confiance mesurée 83 % sur 512 cas. Tendance de fond baissière (-24 % vs moyenne 200 j), élan positif ; RSI 60 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle tendance_pure : VENTE, RSI 60, -24 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 1540.71,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T02:28:47Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "tendance_pure",
+    "proposed_at_issue": {
+      "rule": "tendance_pure",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 83,
+      "sample_n": 512,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 114,
+      "basis": "Suivi de tendance : VENTE",
+      "vigilance": [
+        "Évolution 30 j haut : la règle s'y est trompée 86.9 % du temps (328 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-21T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 60.4,
+      "sma200_gap_pct": -24.4,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261221-fet",
+    "issued_at": "2026-12-21T02:28:47Z",
+    "asset": "fetch-ai",
+    "ticker": "FET",
+    "verdict": "VENTE",
+    "horizon_days": 14,
+    "confidence_pct": 83,
+    "signals_used": [
+      "RSI 14 j à 32,3",
+      "Cours 50,2 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : -6,5 % ; 30 j : -29,6 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle tendance_pure, proposition du robot VENTE, confiance mesurée 83 % sur 512 cas. Tendance de fond baissière (-50 % vs moyenne 200 j), élan positif ; RSI 32 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle tendance_pure : VENTE, RSI 32, -50 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.0804083,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T02:28:47Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "tendance_pure",
+    "proposed_at_issue": {
+      "rule": "tendance_pure",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 83,
+      "sample_n": 512,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 114,
+      "basis": "Suivi de tendance : VENTE",
+      "vigilance": []
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-21T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 32.3,
+      "sma200_gap_pct": -50.2,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261221-lpt",
+    "issued_at": "2026-12-21T02:28:47Z",
+    "asset": "livepeer",
+    "ticker": "LPT",
+    "verdict": "VENTE",
+    "horizon_days": 14,
+    "confidence_pct": 83,
+    "signals_used": [
+      "RSI 14 j à 23,8",
+      "Cours 47,8 % sous la moyenne 200 jours",
+      "MACD négatif",
+      "Mouvement 7 j : -10,6 % ; 30 j : -27,8 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle tendance_pure, proposition du robot VENTE, confiance mesurée 83 % sur 512 cas. Tendance de fond baissière (-48 % vs moyenne 200 j), élan négatif ; RSI 24 : survente. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle tendance_pure : VENTE, RSI 24, -48 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.736491,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T02:28:47Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "baissier",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "tendance_pure",
+    "proposed_at_issue": {
+      "rule": "tendance_pure",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 83,
+      "sample_n": 512,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 114,
+      "basis": "Suivi de tendance : VENTE",
+      "vigilance": []
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-21T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 23.8,
+      "sma200_gap_pct": -47.8,
+      "macd": "baissier"
+    }
   }
 ]

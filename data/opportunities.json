@@ -1,9 +1,159 @@
 {
-  "last_scan_at": "2026-12-20T16:34:59Z",
+  "last_scan_at": "2026-12-21T02:28:48Z",
   "scanned_count": 200,
   "excluded_meme_count": 10,
-  "methodology": "Criblage automatique du 2026-12-20 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "methodology": "Criblage automatique du 2026-12-21 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261221-cap",
+      "ticker": "CAP",
+      "name": "Cap",
+      "cgId": "cap-4",
+      "image": "https://coin-images.coingecko.com/coins/images/102174107/large/cap.jpg?1782391237",
+      "price_eur": 0.085741,
+      "market_cap": 133761409,
+      "market_cap_rank": 179,
+      "change_24h_pct": -0.75,
+      "change_7d_pct": -28.15,
+      "change_30d_pct": -0.84,
+      "ath_change_pct": -36.95,
+      "opportunity_score": 6.1,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -28,2 % sur 7 j, à -37 % de son plus haut historique, rang 179, liquidité normale. Repère mesuré sur les cours du 2026-12-21 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-21T02:28:48Z",
+      "price_at_flag": 0.085741,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-21T02:28:48Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-22T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-24T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-28T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-04T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261221-kas",
+      "ticker": "KAS",
+      "name": "Kaspa",
+      "cgId": "kaspa",
+      "image": "https://coin-images.coingecko.com/coins/images/25751/large/kaspa-icon-exchanges.png?1696524837",
+      "price_eur": 0.01993617,
+      "market_cap": 555696643,
+      "market_cap_rank": 87,
+      "change_24h_pct": -3.82,
+      "change_7d_pct": -12.17,
+      "change_30d_pct": -18.5,
+      "ath_change_pct": -89.59,
+      "opportunity_score": 6,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -12,2 % sur 7 j, à -89,6 % de son plus haut historique, rang 87, liquidité normale. Repère mesuré sur les cours du 2026-12-21 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-21T02:28:48Z",
+      "price_at_flag": 0.01993617,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-21T02:28:48Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-22T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-24T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-28T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-04T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261221-pieverse",
+      "ticker": "PIEVERSE",
+      "name": "Pieverse",
+      "cgId": "pieverse",
+      "image": "https://coin-images.coingecko.com/coins/images/68773/large/pieverse.png?1756546685",
+      "price_eur": 3.47,
+      "market_cap": 952511435,
+      "market_cap_rank": 62,
+      "change_24h_pct": 2.74,
+      "change_7d_pct": -22.57,
+      "change_30d_pct": 25.05,
+      "ath_change_pct": -28.61,
+      "opportunity_score": 5.8,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -22,6 % sur 7 j, à -28,6 % de son plus haut historique, rang 62, liquidité normale. Repère mesuré sur les cours du 2026-12-21 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-21T02:28:48Z",
+      "price_at_flag": 3.47,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-21T02:28:48Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-22T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-24T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-28T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-04T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T02:28:48Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261220-pi",
       "ticker": "PI",
@@ -4546,5 +4696,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-20T16:34:59Z"
+  "last_checked_at": "2026-12-21T02:28:48Z"
 }
