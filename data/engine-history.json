@@ -1,8 +1,8 @@
 {
   "current_version": "v1",
   "global_stats": {
-    "last_computed_at": "2026-12-21T02:40:53Z",
-    "total_verdicts_issued": 151,
+    "last_computed_at": "2026-12-22T01:52:35Z",
+    "total_verdicts_issued": 152,
     "total_verdicts_resolved": 136,
     "accuracy_strict_pct": 19.12,
     "coverage_pct": 47.06,
@@ -187,6 +187,17 @@
       "what": "Sur les 30 derniers verdicts vérifiés (indicateurs connus le jour de l'émission) : tendance_rsi 16.7 %, retour_moyenne_rsi 0 %, retour_moyenne_marche 0 %, tendance_pure 16.7 %, marche_baissier_protege 0 %, sentiment_marche 0 %, sentiment_marche_rsi 0 %, retour_moyenne_prudent 0 %, regle_apprise 0 %.",
       "why": "La règle « tendance_pure » fait mieux que « tendance_rsi » d'au moins 5 points sur au moins 20 verdicts : seuil de changement automatique atteint.",
       "action": "Règle du moteur : tendance_rsi → tendance_pure (docs/routines/cycle-2h-verdict.md §2 : le cycle applique proposed_verdict, qui suit la règle choisie).",
+      "validation_score_before_pct": 16.7,
+      "validation_score_after_pct": null,
+      "status": "accepted"
+    },
+    {
+      "id": "corr-auto-20261222-regime_recent",
+      "logged_at": "2026-12-22T00:12:50Z",
+      "trigger": "Auto-sélection quotidienne de la règle du moteur (GitHub Action technical-daily)",
+      "what": "Sur les 30 derniers verdicts vérifiés (indicateurs connus le jour de l'émission) : tendance_rsi 16.7 %, retour_moyenne_rsi 0 %, retour_moyenne_marche 0 %, tendance_pure 16.7 %, marche_baissier_protege 0 %, sentiment_marche 0 %, sentiment_marche_rsi 0 %, retour_moyenne_prudent 0 %, regime_recent 16.7 %, tendance_force 6.7 %, tendance_btc 0 %, tendance_btc_nette 0 %, regle_apprise 0 %.",
+      "why": "La règle « regime_recent » fait mieux que « tendance_pure » d'au moins 5 points sur au moins 20 verdicts : seuil de changement automatique atteint.",
+      "action": "Règle du moteur : tendance_pure → regime_recent (docs/routines/cycle-2h-verdict.md §2 : le cycle applique proposed_verdict, qui suit la règle choisie).",
       "validation_score_before_pct": 16.7,
       "validation_score_after_pct": null,
       "status": "accepted"
