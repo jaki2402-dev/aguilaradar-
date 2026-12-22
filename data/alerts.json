@@ -2840,5 +2840,13 @@
     "sentiment": "négatif",
     "message": "ETH : -5,37 % depuis l'émission du verdict VENTE du 21/12 (1 540,71 $ → 1 457,91 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "avis-jour-2026-12-22-synthese",
+    "ticker_ou_theme": "PORTEFEUILLE",
+    "type": "avis_du_jour",
+    "triggered_at": "2026-12-22T22:04:00Z",
+    "message": "REBOND +6 % (BTC ≈ 47 600-48 000 $, ETH ≈ 1 550 $). Cause : short squeeze, des positions vendeuses fermées de force ; aucun nouvel argent confirmé. Les ETF bitcoin restent en sorties (-902 M$ la semaine au 18/12) et aucun catalyseur durable n'est trouvé. À FAIRE : 1) ne rien acheter sur ce rebond ; 2) ne rien vendre non plus ; 3) renforcer BTC/ETH seulement après 3 jours d'entrées ETF nettes ; 4) ONDO et AIOZ ont chuté de 10 à 14 % hier, cause non vérifiée : ne pas y toucher. Repère : BTC doit tenir 47 000 $ ; une cassure nette de 48 000 $ avec volume changerait la lecture.",
+    "sentiment": "neutre"
   }
 ]
