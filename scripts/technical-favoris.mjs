@@ -666,6 +666,8 @@ async function main() {
     const btc = assets.find((x) => x.cgId === "bitcoin");
     if (!btc) throw new Error("bitcoin indisponible");
     const samples = buildSamples(assets, btc, fngByDay, deps);
+    // Export des cas réels (recherche hors ligne du moteur) : seulement si CASES_OUT est défini.
+    if (process.env.CASES_OUT) writeFileSync(process.env.CASES_OUT, JSON.stringify(samples.map((x) => [x.ticker, x.day, x.actual, x.f])));
     const { cutDay, train, valid } = splitByTime(samples);
     const tree = learnTree(train);
     const learned = { standalone: true, name: "Règle apprise", label: `Apprise chaque soir sur la période ancienne : ${describeTree(tree).join(" ; ")}`, call: (v, ind, market, f) => (f ? treeCall(tree, f) : "ATTENTE") };
