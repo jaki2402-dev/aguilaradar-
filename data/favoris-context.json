@@ -1,5 +1,5 @@
 {
-  "last_computed_at": "2026-12-22T12:51:00Z",
+  "last_computed_at": "2026-12-22T21:53:00Z",
   "assets": {
     "BTC": {
       "last_computed_at": "2026-12-19T19:00:00Z",
@@ -16,10 +16,10 @@
         "resume": "BTC reste sous pression macro : taux en hausse et ETF en sorties nettes en décembre, avec un premier rebond d'entrées le 18/12."
       },
       "open_interest": {
-        "value_usd": null,
+        "value_usd": 287670000000,
         "funding_rate_pct": null,
-        "source": "Non récupéré",
-        "note": "Donnée non trouvée le 19/12/2026 (aucune source fiable gratuite recoupée)."
+        "source": "CoinMarketCap get_global_crypto_derivatives_metrics (22/12/2026)",
+        "note": "Chiffre GLOBAL du marché crypto, pas propre au bitcoin : intérêt ouvert 287,67 Md$ (+4,05 % sur 24 h, -5,16 % sur 14 j). Taux de financement moyen global brut 0,0076265 (unité non indiquée par la source, donc non converti en %). Liquidations BTC 24 h : 64,4 M$ (40,2 M$ de shorts, 24,2 M$ de longs). Source unique."
       },
       "defi_tvl": {
         "value_usd": null,
