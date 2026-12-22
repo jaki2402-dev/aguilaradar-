@@ -2802,5 +2802,13 @@
     "sentiment": "négatif",
     "message": "ARB : -5,87 % depuis l'émission du verdict VENTE du 21/12 (0,11002 $ → 0,10356 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "avis-jour-2026-12-22",
+    "ticker_ou_theme": "PORTEFEUILLE",
+    "type": "avis_du_jour",
+    "triggered_at": "2026-12-22T00:09:33Z",
+    "message": "Portefeuille à 5 018 € (-51,5 % vs capital investi), -4,1 % sur 24 h ; peur/cupidité à 14. Signal du robot : 16/16 en VENTE — très homogène, à croiser avec la thèse hebdo avant d'agir.",
+    "sentiment": "négatif"
   }
 ]

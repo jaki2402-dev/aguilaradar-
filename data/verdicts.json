@@ -6756,5 +6756,61 @@
       "sma200_gap_pct": -47.8,
       "macd": "baissier"
     }
+  },
+  {
+    "id": "v-20261222-flux",
+    "issued_at": "2026-12-22T00:09:33Z",
+    "asset": "zelcash",
+    "ticker": "FLUX",
+    "verdict": "VENTE",
+    "horizon_days": 14,
+    "confidence_pct": 79,
+    "signals_used": [
+      "RSI 14 j à 43,3",
+      "Cours 27,7 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : -3,4 % ; 30 j : -19,3 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle tendance_pure, proposition du robot VENTE, confiance mesurée 79 % sur 528 cas. Tendance de fond baissière (-28 % vs moyenne 200 j), élan positif ; RSI 43 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle tendance_pure : VENTE, RSI 43, -28 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.0374321,
+    "currency": "USD",
+    "resolves_at": "2027-01-05T00:09:33Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "tendance_pure",
+    "proposed_at_issue": {
+      "rule": "tendance_pure",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 79,
+      "sample_n": 528,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 123,
+      "basis": "Suivi de tendance : VENTE",
+      "vigilance": []
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-22T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 43.3,
+      "sma200_gap_pct": -27.7,
+      "macd": "haussier"
+    }
   }
 ]
