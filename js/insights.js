@@ -534,12 +534,32 @@ function renderEngineLab(lab) {
   const predictive = (lab.features || []).filter((f) => f.predictive);
   const ranked = Object.entries(lab.rules).sort((a, b) => (b[1].valid ?? -1) - (a[1].valid ?? -1));
   const c = lab.corrections;
+  // Référence naïve : répondre toujours la issue la plus fréquente de la période récente. Une règle
+  // qui ne la bat pas n'apporte rien — le chiffre brut seul (ex. 65,7 %) est trompeur quand une
+  // issue domine (marché baissier). Calculé depuis actual_valid, aucune donnée inventée.
+  let baselineLine = null;
+  let baseline = null;
+  if (lab.actual_valid) {
+    const tot = Object.values(lab.actual_valid).reduce((a, b) => a + b, 0);
+    const [topName, topN] = Object.entries(lab.actual_valid).sort((a, b) => b[1] - a[1])[0] || [];
+    if (tot > 0 && topName) {
+      baseline = Math.round((topN / tot) * 1000) / 10;
+      const sel = lab.rules[lab.selected];
+      const beats = sel && Number.isFinite(sel.valid) && sel.valid > baseline;
+      baselineLine = `Référence sans intelligence : répondre toujours ${topName} donnerait ${pct(baseline)} sur la période récente. ${beats ? "La règle en place fait mieux." : "La règle en place ne la bat pas : elle n'apporte pas encore d'avantage prouvé, et les verdicts réels (peu nombreux) sont plus bas encore."}`;
+    }
+  }
   const lead = [
     `${lab.samples.total.toLocaleString("fr-FR")} cas réels (du ${day(lab.period.from)} au ${day(lab.period.to)}) : apprentissage avant le ${day(lab.period.cut)}, notation après.`,
     predictive.length
       ? `Indicateurs réellement prédictifs (même sens sur les deux périodes) : ${predictive.map((f) => `${f.name} — ${f.direction} (${f.up_diff_train > 0 ? "+" : ""}${String(f.up_diff_train).replace(".", ",")} et ${f.up_diff_valid > 0 ? "+" : ""}${String(f.up_diff_valid).replace(".", ",")} points de hausses)`).join(" ; ")}.`
       : "Aucun indicateur n'a gardé le même effet sur les deux périodes : aucune prévision n'est fondée sur un seul indicateur.",
-    c && c.test ? `Correction par l'analyse des erreurs : ${c.used ? "retenue" : "écartée"} — apprise sur l'ancienne période, elle donnerait ${pct(c.test.corrected_valid)} sur la récente contre ${pct(c.test.raw_valid)} sans elle.` : null,
+    c && c.test
+      ? c.test.corrected_valid === c.test.raw_valid
+        ? `Correction par l'analyse des erreurs : écartée — aucun gain (${pct(c.test.raw_valid)} avec ou sans elle).`
+        : `Correction par l'analyse des erreurs : ${c.used ? "retenue" : "écartée"} — apprise sur l'ancienne période, elle donnerait ${pct(c.test.corrected_valid)} sur la récente contre ${pct(c.test.raw_valid)} sans elle.`
+      : null,
+    baselineLine,
   ].filter(Boolean);
   el.innerHTML = `${lead.map((t) => `<p class="text-resume">${highlightKeyInfo(t)}</p>`).join("")}
     <div class="tech-table-wrap"><table class="tech-table">

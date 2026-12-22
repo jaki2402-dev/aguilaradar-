@@ -211,6 +211,14 @@ describe("onglet Moteur : laboratoire (données réelles du 11/10)", () => {
     expect(rows).toContain("Retour à la moyenne (RSI) ✓ | 22,5 % | 52,6 % | 70 %");
   });
 
+  it("référence naïve affichée, et correction sans gain dite sans gain", () => {
+    const lab = { ...LAB, actual_valid: { ACHAT: 56, ATTENTE: 223, VENTE: 696 }, selected: "x", rules: { x: { name: "X", train: 30, valid: 65.7, real_recent: 16.7 } }, corrections: { used: false, test: { raw_valid: 65.7, corrected_valid: 65.7 } } };
+    const lead = [...render(lab).querySelectorAll(".text-resume")].map((p) => p.textContent.replace(/\s+/g, " "));
+    expect(lead.join(" ")).toContain("aucun gain (65,7 % avec ou sans elle)");
+    expect(lead.join(" ")).toContain("toujours VENTE donnerait 71,4 %");
+    expect(lead.join(" ")).toContain("ne la bat pas");
+  });
+
   it("sans fichier : message honnête", () => {
     expect(render(null).textContent).toContain("pas encore disponible");
   });
