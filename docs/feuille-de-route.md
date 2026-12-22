@@ -85,6 +85,14 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+- **22/12/2026 — moteur long terme + auto-correction par régime.** `scripts/long-term.mjs` (data/long-term.json,
+  carte Portefeuille) : qualité > prix > taille, verdict stable 14 j, évalué 3/6/12 mois. Règle `regime_recent`
+  (suit l'issue majoritaire des 14 derniers jours CONNUS, causale) : marche avant sur 1 551 cas = 54,7 % contre
+  37,1 % tendance seule ; `toujours VENTE` = 56,1 % → pas d'avantage sur la baisse persistante, avantage = elle
+  s'adapte (sept. : 46 % contre 19 %). Modèles appris en fenêtre glissante (logistique, boosting) : 35-45 %, écartés.
+  Données : seulement 160 jours (juil.-déc. 2026), régimes qui basculent ; chiffres non généralisables.
+  `data/engine-lab-cases.json` (cas réels exportés chaque nuit) sert à tester hors ligne.
+
 - **20/12/2026 — robots gratuits complets.** Ajoutés à `technical-daily` : `opportunities-scan.mjs`
   (Top 200 EUR, memecoins/stables exclus, max 3/passage ; vérifié en réel : 200 criblés, 10 memecoins exclus,
   3 entrées), `daily-avis.mjs` (1 avis/jour, chiffres du dépôt seulement). Fraîcheur : `deepCycleHours` 30 et
