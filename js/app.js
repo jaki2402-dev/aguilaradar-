@@ -849,6 +849,16 @@ async function refreshAll(indicatorEl) {
     // (latestFavorisPrices) pour calculer la tendance provisoire au moment ou ils se dessinent.
     await refreshPrices();
     await loadAllData();
+    // Blocs qui ont leur propre chargement (hors loadAllData) : sans ceci le bouton ne les
+    // rafraîchissait pas (ex. carte « Long terme »). Chacun isolé : un échec n'arrête pas les autres.
+    const extras = [
+      typeof loadLongTerm === "function" ? loadLongTerm() : null,
+      typeof fetchFavorisSupply === "function" ? fetchFavorisSupply().then((sp) => { latestFavorisSupply = sp; }) : null,
+      typeof initPushSection === "function" ? initPushSection() : null,
+    ].filter(Boolean);
+    await Promise.allSettled(extras);
+    const stamp = document.getElementById("last-price-update");
+    if (stamp) stamp.textContent = "Tout actualisé à " + new Date().toLocaleTimeString("fr-FR");
   } finally {
     if (indicatorEl) {
       setTimeout(() => indicatorEl.classList.remove("spinning"), 300);
