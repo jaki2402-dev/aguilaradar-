@@ -85,6 +85,8 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+- 2026-12-22 (suite) : textes digest/macro/thèses/actus rafraîchis au 22/12 (prix CoinGecko, flux ETF semaine au 18/12 ; flux 19-22/12 non trouvés). Push app fermée : cause probable = abonnement jamais écrit dans le KV du Worker (créé avant `POST /subscribe`) ou lié à l'ancienne clé VAPID ; `js/notify.js` renvoie maintenant l'abonnement à chaque ouverture et le recrée si la clé diffère. NON vérifié de bout en bout (KV illisible d'ici) : l'utilisateur doit ouvrir l'app installée une fois, puis on observe le prochain push. `control-group.json` (58 j) non traité.
+
 - **22/12/2026 — moteur long terme + auto-correction par régime.** `scripts/long-term.mjs` (data/long-term.json,
   carte Portefeuille) : qualité > prix > taille, verdict stable 14 j, évalué 3/6/12 mois. Règle `regime_recent`
   (suit l'issue majoritaire des 14 derniers jours CONNUS, causale) : marche avant sur 1 551 cas = 54,7 % contre

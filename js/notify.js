@@ -261,7 +261,7 @@ function renderPushSection(subscription) {
   if (!subscription) {
     el.innerHTML = `
       <button type="button" id="push-enable-btn" class="notif-enable-btn">Activer aussi app fermée</button>
-      <p class="hint" style="margin-top:8px;">Reçois le résumé périodique même quand AguilaRadar est complètement fermé. Étape unique après activation : copier un code et me l'envoyer dans la conversation.</p>`;
+      <p class="hint" style="margin-top:8px;">Reçois le résumé périodique même quand AguilaRadar est complètement fermé. Activation automatique : rien à copier.</p>`;
     const btn = document.getElementById("push-enable-btn");
     if (btn) {
       btn.addEventListener("click", async () => {
@@ -287,7 +287,7 @@ function renderPushSection(subscription) {
 
   const subText = JSON.stringify(subscription.toJSON());
   el.innerHTML = `
-    <div class="notif-status"><span class="badge badge-success">APP FERMÉE ACTIVÉE</span><span class="hint">Dernière étape (une seule fois) : copie ce code et envoie-le moi dans la conversation pour terminer la liaison. Déjà fait ? Rien d'autre à faire.</span></div>
+    <div class="notif-status"><span class="badge badge-success">APP FERMÉE ACTIVÉE</span><span class="hint">L'abonnement est transmis automatiquement à chaque ouverture de l'app.</span></div>
     <textarea id="push-sub-text" class="push-sub-text" readonly rows="3">${subText}</textarea>
     <button type="button" id="push-copy-btn" class="notif-enable-btn">Copier le code</button>
     <button type="button" id="push-reset-btn" class="notif-enable-btn notif-reset-btn">Régénérer le code</button>
@@ -341,7 +341,25 @@ async function initPushSection() {
     if (el) el.innerHTML = "";
     return;
   }
-  const sub = await getExistingPushSubscription();
+  let sub = await getExistingPushSubscription();
+  // Abonnement lié à une ancienne clé publique (changée le 23/09) : le Worker ne pourrait jamais
+  // y livrer de push. On le recrée avec la clé actuelle, sans action de l'utilisateur.
+  try {
+    if (sub && sub.options && sub.options.applicationServerKey) {
+      const cur = new Uint8Array(sub.options.applicationServerKey);
+      const want = urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY);
+      const same = cur.length === want.length && cur.every((b, i) => b === want[i]);
+      if (!same) {
+        await sub.unsubscribe();
+        sub = await subscribeToPush();
+      }
+    }
+  } catch (e) {
+    console.error("Renouvellement de l'abonnement push impossible :", e);
+  }
+  // Renvoie l'abonnement au Worker à chaque ouverture (idempotent) : sans cela, un abonnement créé
+  // avant l'existence de POST /subscribe n'arrive jamais dans le KV et aucun push ne part.
+  if (sub) await postSubscriptionToWorker(sub);
   renderPushSection(sub);
 }
 
