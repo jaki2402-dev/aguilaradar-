@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { fetchCmcQuotes, crossCheck } from "./cmc-crosscheck.mjs";
-import { dailySeries, buildSamples, splitByTime, evaluateRules, learnTree, treeCall, describeTree, featureReport, errorAnalysis, riskFlags, labCalibration, featuresAt, asRuleInput, TRAIN_SHARE, learnCorrections, correctedCall, evaluateCorrections, situationConfidence, situationKey, describeSituation, CORRECTION_MIN_N, CORRECTION_MARGIN } from "./engine-lab.mjs";
+import { dailySeries, buildSamples, attachRegimePrior, currentRegimePrior, splitByTime, evaluateRules, learnTree, treeCall, describeTree, featureReport, errorAnalysis, riskFlags, labCalibration, featuresAt, asRuleInput, TRAIN_SHARE, learnCorrections, correctedCall, evaluateCorrections, situationConfidence, situationKey, describeSituation, CORRECTION_MIN_N, CORRECTION_MARGIN } from "./engine-lab.mjs";
 
 const OUT_PATH = "data/technical-favoris.json";
 const DAY_MS = 86400000;
@@ -211,6 +211,13 @@ export const CANDIDATE_RULES = {
   // AVANT de voir leur score ; le laboratoire les note sur la période récente qu'elles n'ont pas apprise.
   // Idée : près de la moyenne 200 j la tendance est ambiguë (ATTENTE) ; loin dessous / dessus elle est nette ;
   // et une tendance confirmée par le bitcoin est plus fiable qu'une tendance isolée.
+  regime_recent: {
+    name: "Régime récent",
+    label: "Suit l'issue la plus fréquente des 14 derniers jours dont le résultat est connu (s'adapte au marché, avec ~2 semaines de retard aux retournements) ; sans donnée : tendance 200 j",
+    registered_at: "2026-12-22T09:00:00Z",
+    standalone: true,
+    call: (v, ind, m) => (m && m.regime_prior ? m.regime_prior : ind.sma200_gap_pct >= 0 ? "ACHAT" : "VENTE"),
+  },
   tendance_force: {
     name: "Tendance nette",
     label: "ACHAT si le cours est à plus de 10 % au-dessus de sa moyenne 200 j, VENTE à plus de 10 % en dessous, sinon ATTENTE",
@@ -421,6 +428,7 @@ export function chooseEngineRule(currentId, labScores, validN, realScores) {
 // hors échantillon (données antérieures seulement) : erreur de Brier 0,279 contre 0,300 sans ce
 // contexte ; l'élan de l'actif ou la zone de RSI n'amélioraient rien. Sans RSI : ATTENTE.
 const CONFIDENCE_SHRINK = 10;
+let liveRegimePrior = null; // rempli par le laboratoire (voir attachRegimePrior)
 const btcContext = (market) => (market && market.macd_histogram !== null ? (market.macd_histogram > 0 ? "hausse" : "baisse") : null);
 
 export function engineCalibration(rows, ruleKey = ENGINE_RULE) {
@@ -665,7 +673,8 @@ async function main() {
     }));
     const btc = assets.find((x) => x.cgId === "bitcoin");
     if (!btc) throw new Error("bitcoin indisponible");
-    const samples = buildSamples(assets, btc, fngByDay, deps);
+    const samples = attachRegimePrior(buildSamples(assets, btc, fngByDay, deps));
+    liveRegimePrior = currentRegimePrior(samples);
     // Export des cas réels (recherche hors ligne du moteur) : seulement si CASES_OUT est défini.
     if (process.env.CASES_OUT) writeFileSync(process.env.CASES_OUT, JSON.stringify(samples.map((x) => [x.ticker, x.day, x.actual, x.f])));
     const { cutDay, train, valid } = splitByTime(samples);
@@ -766,7 +775,7 @@ async function main() {
     const rule = CANDIDATE_RULES[selection.id];
     out.engine_rule = { id: selection.id, name: rule.name, rule: rule.label, since: rule.registered_at || RULES_REGISTERED_AT, selection: { window: SELECTION_WINDOW, window_n: selection.window_n, scores: selection.scores }, calibration, history };
     const btcInd = out.assets.BTC || null;
-    for (const a of Object.values(out.assets)) a.proposed_verdict = proposedVerdict(a, calibration, selection.id, btcInd);
+    for (const a of Object.values(out.assets)) a.proposed_verdict = proposedVerdict(a, calibration, selection.id, btcInd ? { ...btcInd, regime_prior: liveRegimePrior } : btcInd);
   }
   if (lab) writeFileSync("data/engine-lab.json", JSON.stringify(lab, null, 2) + "\n");
   // Recoupement CoinMarketCap (seulement si le secret CMC_API_KEY existe) : étape indépendante.

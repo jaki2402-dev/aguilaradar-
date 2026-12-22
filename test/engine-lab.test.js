@@ -162,3 +162,26 @@ describe("correction par l'analyse des erreurs", async () => {
     expect(conf.pct).toBe(80);
   });
 });
+
+describe("régime récent (causal)", () => {
+  it("n'utilise que des issues déjà connues : jamais un cas plus récent que jour - horizon", async () => {
+    const { attachRegimePrior, currentRegimePrior } = await import("../scripts/engine-lab.mjs");
+    const mk = (day, actual) => ({ ticker: "X", day, actual, f: {} });
+    const s = [];
+    for (let d = 100; d < 130; d++) s.push(mk(d, d < 116 ? "ACHAT" : "VENTE"));
+    attachRegimePrior(s, 5, 14);
+    const at = (d) => s.find((x) => x.day === d).f.regime_prior;
+    expect(at(100)).toBeNull(); // rien de connu au premier jour
+    expect(at(120)).toBe("ACHAT"); // fenêtre 102-106 : toutes ACHAT
+    // Jour 129 : seuls les jours ≤ 115 sont « connus » (129 - 14) → tous ACHAT ; les VENTE des jours 116+
+    // existent mais leur issue n'est pas encore connue : le retard aux retournements est voulu et assumé.
+    expect(at(129)).toBe("ACHAT");
+  });
+  it("régime courant = issue majoritaire des derniers jours disponibles", async () => {
+    const { currentRegimePrior } = await import("../scripts/engine-lab.mjs");
+    const s = [];
+    for (let d = 1; d <= 30; d++) s.push({ ticker: "X", day: d, actual: d > 20 ? "VENTE" : "ACHAT", f: {} });
+    expect(currentRegimePrior(s, 14)).toBe("VENTE");
+    expect(currentRegimePrior([], 14)).toBeNull();
+  });
+});
