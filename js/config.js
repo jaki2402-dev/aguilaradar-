@@ -263,6 +263,7 @@ const DATA_URLS = {
   portfolio: "data/portfolio.json",
   portfolioThesis: "data/portfolio-thesis.json",
   portfolioHistory: "data/portfolio-history.json",
+  longTerm: "data/long-term.json",
   marketGauges: "data/market-gauges.json",
   cryptoGlobal: "data/crypto-global.json",
   cmcFavoris: "data/cmc-favoris.json",

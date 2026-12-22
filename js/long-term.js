@@ -1,0 +1,36 @@
+// Carte « Stratégie long terme » (onglet Portefeuille) : affiche data/long-term.json, écrit par
+// scripts/long-term.mjs. Le site ne calcule rien. Fichier absent ou illisible → carte masquée,
+// jamais d'erreur visible. Fetch isolé (son propre try/catch, hors Promise.all partagé).
+const LT_BADGE = { ACCUMULER: "lt-acc", CONSERVER: "lt-hold", "ALLÉGER": "lt-trim" };
+
+function renderLongTerm(data) {
+  const el = document.getElementById("long-term-body");
+  if (!el) return;
+  if (!data || !Array.isArray(data.positions) || data.positions.length === 0) { el.innerHTML = ""; return; }
+  const rows = data.positions.map((p) => {
+    const why = (p.reasons || []).slice(0, 2).map(escapeHtml).join(" · ");
+    const wait = p.held_back ? ' <span class="muted">(patience : changement différé)</span>' : "";
+    const tr = p.tranche ? `<div class="muted">Tranche : ${escapeHtml(p.tranche)}</div>` : "";
+    return `<tr><td><strong>${escapeHtml(p.ticker)}</strong><div class="muted">${escapeHtml(p.role)} · ${escapeHtml(String(p.weight_pct))} %</div></td>
+      <td><span class="lt-badge ${LT_BADGE[p.verdict] || ""}">${escapeHtml(p.verdict)}</span>${wait}</td>
+      <td>${why}${tr}</td></tr>`;
+  }).join("");
+  const ev = (data.evidence || []).map((e) => `<li>${escapeHtml(e.claim)} <span class="muted">— ${escapeHtml(e.source)}</span></li>`).join("");
+  const m = data.market || {};
+  el.innerHTML = `<div class="card long-term-card">
+    <h3>Stratégie long terme <span class="tag">patience · pas du trading</span></h3>
+    <p class="muted">${escapeHtml(data.method || "")}</p>
+    <p>${m.fear_greed != null ? `Peur/cupidité : <strong>${escapeHtml(String(m.fear_greed))}</strong>. ` : ""}${escapeHtml(m.note || "")}</p>
+    <div class="table-scroll"><table class="lt-table"><thead><tr><th>Actif</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <details><summary>Ce que disent les données sur les perdants et les baleines</summary><ul>${ev}</ul></details>
+    <p class="muted">Mis à jour le ${escapeHtml(String(data.updated_at || "").slice(0, 10))}.</p></div>`;
+}
+
+async function loadLongTerm() {
+  try {
+    const res = await fetch(DATA_URLS.longTerm, { cache: "no-store" });
+    if (!res.ok) return;
+    renderLongTerm(await res.json());
+  } catch (_) { /* carte masquée */ }
+}
+if (typeof document !== "undefined" && document.getElementById("long-term-body")) loadLongTerm();

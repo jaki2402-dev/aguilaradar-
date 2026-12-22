@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.json" />
-<link rel="stylesheet" href="css/style.css?v=20261030a" />
+<link rel="stylesheet" href="css/style.css?v=20261221a" />
 </head>
 <body>
 
@@ -252,6 +252,7 @@
         <h2>Mon portefeuille <span class="tag">Portefeuille fictif — simulation</span></h2>
       </div>
       <p class="section-sub">Quantités et capital investi saisis manuellement (data/portfolio.json) — valeur, latent et P&amp;L recalculés en direct depuis les prix live, jamais stockés. Le conseil par actif reprend le dernier verdict du moteur pour cet actif, pas un avis distinct.</p>
+      <div id="long-term-body" style="margin-bottom: 16px;"></div>
       <div id="portfolio-totals"></div>
       <div id="portfolio-charts" style="margin-top: 16px;"></div>
       <div id="portfolio-body" style="margin-top: 20px;"></div>
@@ -565,7 +566,7 @@
      cache: "no-store", donc toujours frais) - bug réel constaté le 18/08 : la correction de
      l'Assistant était bien en ligne, mais assistant.js restait servi en cache. Bump la date à
      CHAQUE modification d'un fichier js/*.js ou css/*.css, pas seulement pour ce correctif-ci. -->
-<script src="js/config.js?v=20261220a"></script>
+<script src="js/config.js?v=20261221a"></script>
 <script src="js/data-integrity.js?v=20261011e"></script>
 <script src="js/prices.js?v=20260914i"></script>
 <script src="js/charts.js?v=20260824i"></script>
@@ -588,6 +589,7 @@
 <script src="js/layout.js?v=20260824i"></script>
 <script src="js/search.js?v=20260831d"></script>
 <script src="js/app.js?v=20261220a"></script>
+<script src="js/long-term.js?v=20261221a"></script>
 <script src="js/notify.js?v=20261023a"></script>
 <script src="js/assistant.js?v=20261220a"></script>
 <script src="js/auth.js?v=20260824i"></script>

@@ -1,0 +1,622 @@
+{
+  "updated_at": "2026-12-21T13:18:46Z",
+  "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
+  "market": {
+    "fear_greed": 13,
+    "note": "Peur extrême : historiquement les acheteurs patients s'y renforcent par tranches, jamais en une fois."
+  },
+  "portfolio": {
+    "core_weight_pct": 50.4,
+    "satellite_cap_pct": 8,
+    "verdict_counts": {
+      "ACCUMULER": 6,
+      "CONSERVER": 5,
+      "ALLÉGER": 3
+    }
+  },
+  "evidence": [
+    {
+      "claim": "Environ 73 à 81 % des nouveaux investisseurs particuliers en bitcoin ont perdu de l'argent entre 2015 et 2022, car ils achetaient surtout quand le prix était déjà haut ; pendant ce temps les très gros porteurs vendaient (étude de la BRI, 2022). Le chiffre « 99 % » n'est PAS établi.",
+      "source": "BRI, « Crypto trading and Bitcoin prices » (2022), relayé par Bloomberg/The Register"
+    },
+    {
+      "claim": "Les très gros porteurs (≥ 10 000 BTC) ont accumulé pendant des replis alors que les petits porteurs vendaient (Glassnode, début 2026) ; des analystes de Santiment notent que cela a « souvent » précédé des hausses durables. C'est une tendance observée, pas une garantie.",
+      "source": "CoinDesk/Yahoo Finance (Glassnode), BeInCrypto (Santiment)"
+    },
+    {
+      "claim": "Près des deux tiers des 100 premiers altcoins de 2021 ont perdu plus de 90 % ; 83 % des cryptos au sommet de 2018 étaient encore à -90 % : « acheter ce qui a beaucoup baissé » ne protège pas, d'où le filtre de qualité avant tout renfort.",
+      "source": "Fortune/CoinMarketCap (06/11/2026), Cointelegraph/Messari"
+    }
+  ],
+  "positions": [
+    {
+      "ticker": "BTC",
+      "cgId": "bitcoin",
+      "role": "cœur",
+      "weight_pct": 23.4,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -51.5 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 10/10 (+2)",
+        "-31.7 % sous la moyenne 200 j (+1)",
+        "peur/cupidité 13 (+2)",
+        "cœur du portefeuille : zone d'achat progressif"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "cœur du portefeuille",
+      "conviction": 6,
+      "zone_score": 8,
+      "measures": {
+        "drawdown_365d_pct": -51.5,
+        "sma200_gap_pct": -31.7,
+        "valuation_score": 10,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 47042.9,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "ETH",
+      "cgId": "ethereum",
+      "role": "cœur",
+      "weight_pct": 27,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -53.4 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 7/10 (+1)",
+        "peur/cupidité 13 (+2)",
+        "cœur du portefeuille : zone d'achat progressif"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "cœur du portefeuille",
+      "conviction": 5,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -53.4,
+        "sma200_gap_pct": -23.4,
+        "valuation_score": 7,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 1563.25,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "FET",
+      "cgId": "fetch-ai",
+      "role": "satellite",
+      "weight_pct": 7.7,
+      "verdict": "CONSERVER",
+      "reasons": [
+        "pas de nouvel argent : thèse non validée (3/10)"
+      ],
+      "quality": "thèse non validée",
+      "conviction": 3,
+      "zone_score": 9,
+      "measures": {
+        "drawdown_365d_pct": -69.4,
+        "sma200_gap_pct": -44.4,
+        "valuation_score": 10,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.0901858,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "TIA",
+      "cgId": "celestia",
+      "role": "satellite",
+      "weight_pct": 6.1,
+      "verdict": "CONSERVER",
+      "reasons": [
+        "pas de nouvel argent : thèse non validée (3/10)"
+      ],
+      "quality": "thèse non validée",
+      "conviction": 3,
+      "zone_score": 8,
+      "measures": {
+        "drawdown_365d_pct": -62.8,
+        "sma200_gap_pct": -33.4,
+        "valuation_score": 6,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.256103,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "LINK",
+      "cgId": "chainlink",
+      "role": "satellite",
+      "weight_pct": 8.8,
+      "verdict": "CONSERVER",
+      "reasons": [
+        "poids 8.8 % déjà au plafond de 8 %"
+      ],
+      "quality": "thèse validée",
+      "conviction": 6,
+      "zone_score": 5,
+      "measures": {
+        "drawdown_365d_pct": -48.8,
+        "sma200_gap_pct": -19.9,
+        "valuation_score": 2,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 7.90212,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "GRT",
+      "cgId": "the-graph",
+      "role": "satellite",
+      "weight_pct": 3.6,
+      "verdict": "CONSERVER",
+      "reasons": [
+        "pas de nouvel argent : thèse non validée (3/10)"
+      ],
+      "quality": "thèse non validée",
+      "conviction": 3,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -66,
+        "sma200_gap_pct": -21.2,
+        "valuation_score": 0,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.0148371,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "PEAQ",
+      "cgId": "peaq-2",
+      "role": "satellite",
+      "weight_pct": 2.5,
+      "verdict": "CONSERVER",
+      "reasons": [
+        "pas de nouvel argent : thèse non validée (3/10)"
+      ],
+      "quality": "thèse non validée",
+      "conviction": 3,
+      "zone_score": 8,
+      "measures": {
+        "drawdown_365d_pct": -62.3,
+        "sma200_gap_pct": -31.3,
+        "valuation_score": 4,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.0173146,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "INJ",
+      "cgId": "injective-protocol",
+      "role": "satellite",
+      "weight_pct": 3,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -42.3 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 5/10 (+1)",
+        "peur/cupidité 13 (+2)",
+        "poids 3 % sous le plafond de 8 %"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "thèse validée",
+      "conviction": 5,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -42.3,
+        "sma200_gap_pct": -13.5,
+        "valuation_score": 5,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 5.15276,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "CTSI",
+      "cgId": "cartesi",
+      "role": "satellite",
+      "weight_pct": 3.2,
+      "verdict": "ALLÉGER",
+      "reasons": [
+        "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
+        "redéployer progressivement vers le cœur, sans vendre d'un coup"
+      ],
+      "quality": "thèse faible",
+      "conviction": 2,
+      "zone_score": 5,
+      "measures": {
+        "drawdown_365d_pct": -59.2,
+        "sma200_gap_pct": -29.4,
+        "valuation_score": 0,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.0172316,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "JUP",
+      "cgId": "jupiter-exchange-solana",
+      "role": "satellite",
+      "weight_pct": 2.2,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -46.1 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 7/10 (+1)",
+        "peur/cupidité 13 (+2)",
+        "poids 2.2 % sous le plafond de 8 %"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "thèse validée",
+      "conviction": 4,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -46.1,
+        "sma200_gap_pct": -13.3,
+        "valuation_score": 7,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.202101,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "ONDO",
+      "cgId": "ondo-finance",
+      "role": "satellite",
+      "weight_pct": 2.1,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -62 % depuis le plus haut 1 an (+4)",
+        "valorisation relative 7/10 (+1)",
+        "-38.2 % sous la moyenne 200 j (+1)",
+        "peur/cupidité 13 (+2)",
+        "poids 2.1 % sous le plafond de 8 %"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "thèse validée",
+      "conviction": 5,
+      "zone_score": 8,
+      "measures": {
+        "drawdown_365d_pct": -62,
+        "sma200_gap_pct": -38.2,
+        "valuation_score": 7,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.223199,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "AIOZ",
+      "cgId": "aioz-network",
+      "role": "satellite",
+      "weight_pct": 1.6,
+      "verdict": "ALLÉGER",
+      "reasons": [
+        "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
+        "redéployer progressivement vers le cœur, sans vendre d'un coup"
+      ],
+      "quality": "thèse faible",
+      "conviction": 2,
+      "zone_score": 8,
+      "measures": {
+        "drawdown_365d_pct": -60.5,
+        "sma200_gap_pct": -21.5,
+        "valuation_score": 8,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.0554023,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "FLUX",
+      "cgId": "zelcash",
+      "role": "satellite",
+      "weight_pct": 2.8,
+      "verdict": "ALLÉGER",
+      "reasons": [
+        "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
+        "redéployer progressivement vers le cœur, sans vendre d'un coup"
+      ],
+      "quality": "thèse faible",
+      "conviction": 2,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -66.3,
+        "sma200_gap_pct": -23.8,
+        "valuation_score": 1,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 0.039608,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "ticker": "TAO",
+      "cgId": "bittensor",
+      "role": "satellite",
+      "weight_pct": 6,
+      "verdict": "ACCUMULER",
+      "reasons": [
+        "repli de -48.4 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 4/10 (+1)",
+        "peur/cupidité 13 (+2)",
+        "poids 6 % sous le plafond de 8 %"
+      ],
+      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "quality": "thèse validée",
+      "conviction": 5,
+      "zone_score": 6,
+      "measures": {
+        "drawdown_365d_pct": -48.4,
+        "sma200_gap_pct": -19.5,
+        "valuation_score": 4,
+        "fear_greed": 13
+      },
+      "issued_at": "2026-12-21T13:18:46Z",
+      "price_at_issue": 178.548,
+      "btc_at_issue": 47042.9,
+      "held_back": false,
+      "horizons": {
+        "m3": {
+          "check_at": "2027-03-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-19T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m12": {
+          "check_at": "2027-12-21T13:18:46Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    }
+  ]
+}

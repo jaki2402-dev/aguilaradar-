@@ -1,0 +1,65 @@
+import { describe, it, expect } from "vitest";
+import { zoneScore, quality, decide, build } from "../scripts/long-term.mjs";
+
+const T = (o = {}) => ({ price_usd: 10, drawdown_from_365d_high_pct: -50, sma200_gap_pct: -35, valuation: { score: 8 }, ...o });
+const NOW = "2026-12-21T10:00:00Z";
+
+describe("moteur long terme", () => {
+  it("zone : repli profond + peur extrême = attractif ; euphorie = pénalisée ; donnée absente = règle non appliquée", () => {
+    expect(zoneScore(T(), 13).score).toBeGreaterThanOrEqual(7);
+    expect(zoneScore(T(), 80).score).toBeLessThan(zoneScore(T(), 13).score);
+    expect(zoneScore({}, null).score).toBe(0);
+  });
+  it("qualité : cœur passe, satellite exige thèse validée ET conviction ≥ 4, thèse absente = non validée", () => {
+    expect(quality("BTC", { recommendation: "Conserver", conviction: 6 }).ok).toBe(true);
+    expect(quality("LINK", { recommendation: "Conserver", conviction: 6 }).ok).toBe(true);
+    expect(quality("FET", { recommendation: "Attendre", conviction: 3 }).ok).toBe(false);
+    expect(quality("FLUX", { recommendation: "Attendre", conviction: 2 }).weak).toBe(true);
+    expect(quality("XYZ", undefined).ok).toBe(false);
+    expect(quality("BTC", { recommendation: "Réduire", conviction: 6 }).broken).toBe(true);
+  });
+  it("jamais de renfort sur une thèse non validée, même très bas ; tranche jamais en une fois", () => {
+    const zone = { score: 9, parts: [] };
+    expect(decide({ ticker: "FET", weightPct: 3, q: quality("FET", { recommendation: "Attendre", conviction: 3 }), zone }).verdict).toBe("CONSERVER");
+    const acc = decide({ ticker: "BTC", weightPct: 30, q: quality("BTC", { recommendation: "Conserver", conviction: 6 }), zone });
+    expect(acc.verdict).toBe("ACCUMULER");
+    expect(acc.tranche).toContain("jamais tout d'un coup");
+  });
+  it("plafond de poids et thèse faible → ALLÉGER ; satellite au plafond → CONSERVER", () => {
+    const zone = { score: 9, parts: [] };
+    const ok = quality("LINK", { recommendation: "Conserver", conviction: 6 });
+    expect(decide({ ticker: "LINK", weightPct: 8.8, q: ok, zone }).verdict).toBe("CONSERVER");
+    expect(decide({ ticker: "LINK", weightPct: 13, q: ok, zone }).verdict).toBe("ALLÉGER");
+    expect(decide({ ticker: "FLUX", weightPct: 2, q: quality("FLUX", { recommendation: "Attendre", conviction: 2 }), zone }).verdict).toBe("ALLÉGER");
+  });
+  const base = () => ({
+    favoris: [{ ticker: "BTC", cgId: "bitcoin" }], portfolio: { positions: [{ cgId: "bitcoin", qty: 1 }] },
+    technical: { assets: { BTC: T({ price_usd: 100 }) } }, thesis: { positions: { bitcoin: { recommendation: "Conserver", conviction: 6 } } },
+    gauges: { fear_greed: { value: 13 } }, nowIso: NOW,
+  });
+  it("patience : un changement de verdict avant 14 jours est différé, après 14 jours appliqué", () => {
+    const first = build({ ...base(), previous: null });
+    expect(first.positions[0].verdict).toBe("ACCUMULER");
+    const thesisDown = { positions: { bitcoin: { recommendation: "Réduire", conviction: 6 } } };
+    const early = build({ ...base(), thesis: thesisDown, previous: first, nowIso: "2026-12-25T10:00:00Z" });
+    expect(early.positions[0].verdict).toBe("ACCUMULER");
+    expect(early.positions[0].held_back).toBe(true);
+    const late = build({ ...base(), thesis: thesisDown, previous: first, nowIso: "2027-01-10T10:00:00Z" });
+    expect(late.positions[0].verdict).toBe("ALLÉGER");
+  });
+  it("évaluation à 3 mois : ACCUMULER validé seulement si le cours a monté, comparé au bitcoin ; jamais avant l'échéance", () => {
+    const first = build({ ...base(), previous: null });
+    const early = build({ ...base(), previous: first, nowIso: "2027-02-01T10:00:00Z" });
+    expect(early.positions[0].horizons.m3.status).toBe("pending");
+    const b = base(); b.technical.assets.BTC = T({ price_usd: 130 });
+    const done = build({ ...b, previous: first, nowIso: "2027-03-30T10:00:00Z" });
+    expect(done.positions[0].horizons.m3.status).toBe("resolved");
+    expect(done.positions[0].horizons.m3.outcome.move_pct).toBe(30);
+    expect(done.positions[0].horizons.m3.outcome.validated).toBe(true);
+    expect(done.positions[0].horizons.m12.status).toBe("pending");
+  });
+  it("les preuves ne présentent pas le « 99 % » comme établi", () => {
+    const out = build({ ...base(), previous: null });
+    expect(out.evidence.some((e) => e.claim.includes("« 99 % » n'est PAS établi"))).toBe(true);
+  });
+});
