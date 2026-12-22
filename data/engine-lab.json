@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T00:05:27Z",
+  "updated_at": "2026-12-22T00:12:50Z",
   "method": "Cas réels : chaque favori, chaque jour avec 200 jours d'historique ; issue = cours 7 ou 14 jours plus tard (horizon de l'actif), seuil ±5 %, comme les verdicts. 60 % des jours les plus anciens pour apprendre, les plus récents pour noter.",
   "period": {
     "from": "2026-07-09",
@@ -65,6 +65,12 @@
       "name": "Retour à la moyenne prudent",
       "real_recent": 0
     },
+    "regime_recent": {
+      "train": 37.4,
+      "valid": 65.8,
+      "name": "Régime récent",
+      "real_recent": 16.7
+    },
     "tendance_force": {
       "train": 27.8,
       "valid": 32.6,
@@ -126,7 +132,7 @@
       "si Peur / cupidité ≥ 30 et Bitcoin vs sa moyenne 200 j ≥ 13,6 → ATTENTE"
     ]
   },
-  "selected": "tendance_pure",
+  "selected": "regime_recent",
   "features": [
     {
       "key": "valuation_percentile",
@@ -495,114 +501,114 @@
   ],
   "errors": {
     "n": 975,
-    "error_pct": 60.6,
+    "error_pct": 34.2,
     "worst": [
       {
-        "key": "sma200_gap_pct",
-        "name": "Écart à la moyenne 200 j",
-        "zone": "haut",
-        "bound": 8,
-        "n": 326,
-        "error_pct": 95.7
+        "key": "btc_macd",
+        "name": "Élan du bitcoin",
+        "zone": "bas",
+        "bound": -524.81,
+        "n": 313,
+        "error_pct": 53
       },
       {
-        "key": "drawdown_pct",
-        "name": "Repli depuis le plus haut",
+        "key": "rel_strength_30d",
+        "name": "Force relative vs BTC (30 j)",
         "zone": "haut",
-        "bound": -33.3,
+        "bound": 1.5,
         "n": 327,
-        "error_pct": 92.7
+        "error_pct": 49.2
       },
       {
-        "key": "change_30d",
-        "name": "Évolution 30 j",
+        "key": "volatility_30d_pct",
+        "name": "Volatilité 30 j",
         "zone": "haut",
-        "bound": -16.5,
-        "n": 325,
-        "error_pct": 85.5
+        "bound": 94,
+        "n": 334,
+        "error_pct": 46.1
       }
     ],
     "best": [
       {
-        "key": "sma200_gap_pct",
-        "name": "Écart à la moyenne 200 j",
-        "zone": "bas",
-        "bound": -15,
-        "n": 325,
-        "error_pct": 37.5
+        "key": "btc_macd",
+        "name": "Élan du bitcoin",
+        "zone": "haut",
+        "bound": -311.44,
+        "n": 333,
+        "error_pct": 21.6
       },
       {
-        "key": "drawdown_pct",
-        "name": "Repli depuis le plus haut",
+        "key": "volatility_30d_pct",
+        "name": "Volatilité 30 j",
         "zone": "bas",
-        "bound": -50.5,
-        "n": 325,
-        "error_pct": 38.5
+        "bound": 72,
+        "n": 317,
+        "error_pct": 23
       },
       {
-        "key": "btc_gap",
-        "name": "Bitcoin vs sa moyenne 200 j",
-        "zone": "bas",
-        "bound": -15.4,
-        "n": 319,
-        "error_pct": 43.3
+        "key": "valuation_percentile",
+        "name": "Valorisation (centile 1 an)",
+        "zone": "haut",
+        "bound": 68,
+        "n": 332,
+        "error_pct": 23.8
       }
     ]
   },
   "calibration": {
     "ACHAT": {
-      "n": 447,
-      "correct": 19,
+      "n": 80,
+      "correct": 7,
       "btc": {
         "hausse": {
-          "n": 16,
+          "n": 0,
           "correct": 0
         },
         "baisse": {
-          "n": 431,
-          "correct": 19
+          "n": 80,
+          "correct": 7
         }
       },
-      "pct": 4
+      "pct": 9
     },
     "ATTENTE": {
-      "n": 0,
-      "correct": 0,
+      "n": 32,
+      "correct": 11,
       "btc": {
         "hausse": {
           "n": 0,
           "correct": 0
         },
         "baisse": {
-          "n": 0,
-          "correct": 0
+          "n": 32,
+          "correct": 11
         }
       },
-      "pct": null
+      "pct": 34
     },
     "VENTE": {
-      "n": 528,
-      "correct": 365,
+      "n": 863,
+      "correct": 624,
       "btc": {
         "hausse": {
-          "n": 123,
-          "correct": 98
+          "n": 139,
+          "correct": 114
         },
         "baisse": {
-          "n": 405,
-          "correct": 267
+          "n": 724,
+          "correct": 510
         }
       },
-      "pct": 69
+      "pct": 72
     }
   },
   "fng_available": true,
   "corrections": {
     "method": "Par situation (élan du bitcoin × peur/cupidité) : si une autre issue a été plus fréquente d'au moins 10 points sur au moins 80 cas, l'appel de la règle est corrigé vers elle. Validation : apprise sur la période ancienne, notée sur la récente.",
     "test": {
-      "raw_valid": 39.4,
-      "corrected_valid": 16.8,
-      "learned_on_train": 3
+      "raw_valid": 65.8,
+      "corrected_valid": 55.7,
+      "learned_on_train": 1
     },
     "used": false,
     "table": []
