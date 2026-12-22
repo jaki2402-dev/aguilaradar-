@@ -699,7 +699,9 @@ async function main() {
       const { ind, market } = asRuleInput(sample.f);
       return rule.call(null, ind, market, sample.f);
     };
-    const calibration = labCalibration(valid, callOf);
+    // Régime récent : sa réussite dépend de la période (73 % de baisses en nov.-déc.). La confiance affichée
+    // se mesure sur TOUS les cas causaux (marche avant), pas seulement la fin baissière — sinon 81 % trompeur.
+    const calibration = labCalibration(choice.id === "regime_recent" ? samples.filter((x) => x.f.regime_prior) : valid, callOf);
     const analysis = errorAnalysis(valid, callOf);
     // Correction par l'analyse des erreurs : utilisée seulement si, apprise sur la période ancienne,
     // elle a amélioré la réussite sur la période récente ; alors réapprise sur la période récente.
