@@ -263,8 +263,13 @@ function renderPortfolioHistoryChart(history) {
   }
   const sorted = snapshots.slice().sort((a, b) => new Date(a.date) - new Date(b.date));
   const values = sorted.map((s) => s.total_value_eur);
-  const w = 100;
-  const h = 40;
+  // Repère en unités uniformes (pas de preserveAspectRatio="none") : les points ne sont plus
+  // étirés en ellipses énormes ; marges internes pour que rien ne soit coupé aux bords.
+  const w = 320;
+  const h = 130;
+  const padX = 8;
+  const padTop = 16;
+  const padBottom = 8;
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min || 1;
@@ -274,16 +279,26 @@ function renderPortfolioHistoryChart(history) {
   const span = new Date(sorted[sorted.length - 1].date).getTime() - t0 || 1;
   const coords = sorted.map((s) => ({
     s,
-    x: ((new Date(s.date).getTime() - t0) / span) * w,
-    y: h - ((s.total_value_eur - min) / range) * h,
+    x: padX + ((new Date(s.date).getTime() - t0) / span) * (w - 2 * padX),
+    y: padTop + (h - padTop - padBottom) - ((s.total_value_eur - min) / range) * (h - padTop - padBottom),
   }));
   const linePoints = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-  const circles = coords
-    .map(({ s, x, y }) => {
-      const dateLabel = new Date(s.date).toLocaleDateString("fr-FR");
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" class="hist-point"><title>${escapeHtml(dateLabel)} : ${escapeHtml(formatPrice(s.total_value_eur, "EUR"))}</title></circle>`;
-    })
+  const baseY = h - padBottom;
+  const lastC = coords[coords.length - 1];
+  const maxC = coords.reduce((m, c) => (c.s.total_value_eur > m.s.total_value_eur ? c : m), coords[0]);
+  const minC = coords.reduce((m, c) => (c.s.total_value_eur < m.s.total_value_eur ? c : m), coords[0]);
+  const lbl = (c, txt, below) => {
+    const anchor = c.x > w * 0.7 ? "end" : c.x < w * 0.3 ? "start" : "middle";
+    return `<text x="${c.x.toFixed(1)}" y="${(c.y + (below ? 14 : -6)).toFixed(1)}" text-anchor="${anchor}" class="hist-label">${escapeHtml(txt)}</text>`;
+  };
+  // Seulement le dernier point (valeur actuelle) + extrêmes annotés : 90+ cercles superposés
+  // illisibles, le détail jour par jour reste dans le survol (<title>) de la ligne invisible.
+  const hits = coords
+    .map(({ s, x, y }) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="hist-hit"><title>${escapeHtml(new Date(s.date).toLocaleDateString("fr-FR"))} : ${escapeHtml(formatPrice(s.total_value_eur, "EUR"))}</title></circle>`)
     .join("");
+  const circles = `${hits}<circle cx="${lastC.x.toFixed(1)}" cy="${lastC.y.toFixed(1)}" r="3.5" class="hist-point" />`
+    + (maxC !== lastC ? lbl(maxC, `max ${formatPrice(maxC.s.total_value_eur, "EUR")}`, true) : "")
+    + (minC !== lastC && minC !== maxC ? lbl(minC, `min ${formatPrice(minC.s.total_value_eur, "EUR")}`, false) : "");
   const first = sorted[0];
   const last = sorted[sorted.length - 1];
   const evolution = first.total_value_eur ? ((last.total_value_eur - first.total_value_eur) / first.total_value_eur) * 100 : null;
@@ -308,8 +323,8 @@ function renderPortfolioHistoryChart(history) {
   return `
     <div class="portfolio-chart-card">
       <span class="hint">Évolution de la valeur totale (${sorted.length} points réels)</span>
-      <svg class="portfolio-history-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-        <polyline points="${linePoints} ${w},${h} 0,${h}" class="hist-area" />
+      <svg class="portfolio-history-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Évolution de la valeur totale du portefeuille">
+        <polyline points="${linePoints} ${lastC.x.toFixed(1)},${baseY} ${coords[0].x.toFixed(1)},${baseY}" class="hist-area" />
         <polyline points="${linePoints}" class="hist-line" />
         ${circles}
       </svg>

@@ -1065,7 +1065,7 @@ describe("portfolio.js — renderPortfolioHistoryChart", () => {
         { date: "2026-09-11", total_value_eur: 1200 },
       ],
     });
-    expect(html).toContain('cx="10.0"'); // jour 1 sur 10, pas le milieu (index 1/2)
+    expect(html).toContain('cx="38.4"'); // jour 1 sur 10 (marge de 8 sur 320), pas le milieu (index 1/2)
   });
 
   it("says when the last point is old instead of passing it off as current", () => {
