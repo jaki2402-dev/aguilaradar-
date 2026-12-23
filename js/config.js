@@ -264,6 +264,7 @@ const DATA_URLS = {
   portfolioThesis: "data/portfolio-thesis.json",
   portfolioHistory: "data/portfolio-history.json",
   longTerm: "data/long-term.json",
+  etfFlows: "data/etf-flows.json",
   marketGauges: "data/market-gauges.json",
   cryptoGlobal: "data/crypto-global.json",
   cmcFavoris: "data/cmc-favoris.json",

@@ -1,0 +1,48 @@
+// Carte « Entrées / sorties ETF » : barres journalières (vert = entrée, rouge = sortie) à partir de
+// data/etf-flows.json (Farside, écrit par scripts/etf-flows.mjs). Aucun calcul de prévision ici.
+function etfBarsSvg(series) {
+  const pts = (series || []).slice(-22);
+  if (pts.length < 2) return "";
+  const w = 320, h = 110, padX = 6, mid = h / 2;
+  const maxAbs = Math.max(...pts.map((p) => Math.abs(p.net_musd)), 1);
+  const slot = (w - 2 * padX) / pts.length;
+  const bw = Math.max(3, slot * 0.7);
+  const bars = pts.map((p, i) => {
+    const hh = (Math.abs(p.net_musd) / maxAbs) * (mid - 6);
+    const x = padX + i * slot + (slot - bw) / 2;
+    const y = p.net_musd >= 0 ? mid - hh : mid;
+    const lab = `${p.date.slice(8, 10)}/${p.date.slice(5, 7)} : ${p.net_musd > 0 ? "+" : ""}${String(p.net_musd).replace(".", ",")} M$`;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hh, 0.8).toFixed(1)}" class="${p.net_musd >= 0 ? "etf-in" : "etf-out"}"><title>${escapeHtml(lab)}</title></rect>`;
+  }).join("");
+  return `<svg class="etf-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Flux nets quotidiens"><line x1="0" y1="${mid}" x2="${w}" y2="${mid}" class="etf-axis" />${bars}</svg>`;
+}
+
+function etfBlock(label, series) {
+  const pts = (series || []).slice(-22);
+  if (pts.length < 2) return "";
+  const sum = pts.reduce((a, p) => a + p.net_musd, 0);
+  const last = pts[pts.length - 1];
+  const f = (v) => `${v > 0 ? "+" : ""}${Math.round(v * 10) / 10}`.replace(".", ",") + " M$";
+  const cls = (v) => (v >= 0 ? "positive" : "negative");
+  return `<div class="etf-block"><div class="etf-head"><strong>${escapeHtml(label)}</strong>
+    <span class="hint">dernier jour (${last.date.slice(8, 10)}/${last.date.slice(5, 7)}) : <span class="${cls(last.net_musd)}">${escapeHtml(f(last.net_musd))}</span> · cumul ${pts.length} séances : <span class="${cls(sum)}">${escapeHtml(f(sum))}</span></span></div>
+    ${etfBarsSvg(pts)}</div>`;
+}
+
+function renderEtfFlows(data) {
+  const el = document.getElementById("etf-flows-body");
+  if (!el) return;
+  if (!data || !Array.isArray(data.btc) || data.btc.length < 2) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="card etf-card"><h3>Entrées / sorties ETF <span class="tag">jour par jour</span></h3>
+    ${etfBlock("Bitcoin (ETF américains)", data.btc)}${etfBlock("Ether (ETF américains)", data.eth)}
+    <p class="muted">${escapeHtml(data.note || "")} Source : ${escapeHtml(data.source || "")} — mis à jour le ${escapeHtml(String(data.updated_at || "").slice(0, 10))}.</p></div>`;
+}
+
+async function loadEtfFlows() {
+  try {
+    const res = await fetch(DATA_URLS.etfFlows, { cache: "no-store" });
+    if (!res.ok) return;
+    renderEtfFlows(await res.json());
+  } catch (_) { /* carte masquée */ }
+}
+if (typeof document !== "undefined" && document.getElementById("etf-flows-body")) loadEtfFlows();

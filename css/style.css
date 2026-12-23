@@ -1492,3 +1492,10 @@ nav.tabs button[data-tab="assistant"].active { background: rgba(242,119,179,0.13
 .lt-trim { background: #ffb454; }
 .lt-table td, .lt-table th { vertical-align: top; text-align: left; padding: 8px 6px; }
 .long-term-card details { margin-top: 10px; }
+
+.etf-card .etf-block { margin: 10px 0 14px; }
+.etf-card .etf-head { display: flex; flex-direction: column; gap: 2px; }
+.etf-chart { width: 100%; height: auto; display: block; margin-top: 6px; }
+.etf-chart .etf-in { fill: #2fd6a1; }
+.etf-chart .etf-out { fill: #ff6b5e; }
+.etf-chart .etf-axis { stroke: var(--text-faint, #7e8ba3); stroke-width: 0.6; opacity: 0.5; }

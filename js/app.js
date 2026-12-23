@@ -853,6 +853,7 @@ async function refreshAll(indicatorEl) {
     // rafraîchissait pas (ex. carte « Long terme »). Chacun isolé : un échec n'arrête pas les autres.
     const extras = [
       typeof loadLongTerm === "function" ? loadLongTerm() : null,
+      typeof loadEtfFlows === "function" ? loadEtfFlows() : null,
       typeof fetchFavorisSupply === "function" ? fetchFavorisSupply().then((sp) => { latestFavorisSupply = sp; }) : null,
       typeof initPushSection === "function" ? initPushSection() : null,
     ].filter(Boolean);
