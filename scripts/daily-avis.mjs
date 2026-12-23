@@ -26,12 +26,25 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, nowIso 
   const head = `PATIENCE : acheter par petites tranches, ne rien vendre dans la panique.`;
   const state = [`Portefeuille ${nb(last.total_value_eur)} € (${last.total_pnl_pct > 0 ? "+" : ""}${nb(last.total_pnl_pct, 1)} % vs investi${day !== null ? `, ${day > 0 ? "+" : ""}${nb(day, 1)} % sur 24 h` : ""})`];
   if (typeof fg === "number") state.push(`peur/cupidité ${nb(fg)}`);
-  if (etf3 !== null) state.push(`ETF BTC 3 séances ${etf3 > 0 ? "+" : ""}${nb(etf3)} M$ (${etfOk ? "règle des 3 entrées remplie" : "règle des 3 jours d'entrées non remplie"})`);
+  if (etf3 !== null) state.push(`ETF BTC 3 séances ${etf3 > 0 ? "+" : ""}${nb(etf3)} M$ (${etfOk ? "entrées confirmées" : "sorties : contexte, pas un blocage"})`);
   const lines = [head, state.join(" · ") + "."];
   if (lt.length) {
     const core = acc.filter((t) => t === "BTC" || t === "ETH");
     const sat = acc.filter((t) => t !== "BTC" && t !== "ETH");
-    if (core.length) lines.push(`${etfOk ? "ACHETER 1/3" : "ATTENDRE tes 3 jours d'entrées ETF, puis 1/3"} : ${core.join(", ")}.`);
+    if (core.length) {
+      // Logique d'investisseur long terme : en peur extrême et très loin du plus haut, on achète
+      // par tranches (jamais tout d'un coup). 2e tranche : dans 30 jours OU si le prix recule de
+      // 15 % de plus (on achète moins cher, pas plus haut). Les flux ETF informent, ne bloquent pas.
+      const lvl = (t) => {
+        const p = lt.find((x) => x.ticker === t);
+        if (!p || !p.price_at_issue) return null;
+        const v = p.price_at_issue * 0.85;
+        const r = v >= 1000 ? Math.round(v / 100) * 100 : Math.round(v);
+        return `${nb(r)} $`;
+      };
+      const parts = core.map((t) => { const l = lvl(t); return l ? `${t} (2e tranche sous ${l} ou dans 30 j)` : t; });
+      lines.push(`ACHETER 1/3 de la mise maintenant : ${parts.join(" ; ")}.`);
+    }
     if (sat.length) lines.push(`ACCUMULER en petites tranches : ${sat.join(", ")}.`);
     if (hold.length) lines.push(`GARDER sans argent neuf : ${hold.join(", ")}.`);
     if (trim.length) lines.push(`ALLÉGER si tu as besoin de liquidités : ${trim.join(", ")}.`);
