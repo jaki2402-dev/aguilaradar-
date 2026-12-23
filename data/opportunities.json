@@ -1,9 +1,109 @@
 {
-  "last_scan_at": "2026-12-22T00:16:57Z",
+  "last_scan_at": "2026-12-23T03:31:50Z",
   "scanned_count": 200,
   "excluded_meme_count": 10,
-  "methodology": "Criblage automatique du 2026-12-22 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 2 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "methodology": "Criblage automatique du 2026-12-23 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 2 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261223-ondo",
+      "ticker": "ONDO",
+      "name": "Ondo",
+      "cgId": "ondo-finance",
+      "image": "https://coin-images.coingecko.com/coins/images/26580/large/ONDO.png?1696525656",
+      "price_eur": 0.14286,
+      "market_cap": 695630958,
+      "market_cap_rank": 73,
+      "change_24h_pct": -1.78,
+      "change_7d_pct": -24.06,
+      "change_30d_pct": -45.35,
+      "ath_change_pct": -92.98,
+      "opportunity_score": 8,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -24,1 % sur 7 j, à -93 % de son plus haut historique, rang 73, liquidité normale. Repère mesuré sur les cours du 2026-12-23 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-23T03:31:50Z",
+      "price_at_flag": 0.14286,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-23T03:31:50Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-24T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-26T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-30T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-06T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-21T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261223-kaia",
+      "ticker": "KAIA",
+      "name": "Kaia",
+      "cgId": "kaia",
+      "image": "https://coin-images.coingecko.com/coins/images/39901/large/KAIA.png?1724734368",
+      "price_eur": 0.02405442,
+      "market_cap": 156185535,
+      "market_cap_rank": 157,
+      "change_24h_pct": 0.01,
+      "change_7d_pct": -8.08,
+      "change_30d_pct": -5.87,
+      "ath_change_pct": -93.79,
+      "opportunity_score": 4.3,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -8,1 % sur 7 j, à -93,8 % de son plus haut historique, rang 157, liquidité normale. Repère mesuré sur les cours du 2026-12-23 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-23T03:31:50Z",
+      "price_at_flag": 0.02405442,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-23T03:31:50Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-24T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-26T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2026-12-30T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-06T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-21T03:31:50Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261222-kcs",
       "ticker": "KCS",
@@ -4836,5 +4936,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-22T00:16:57Z"
+  "last_checked_at": "2026-12-23T03:31:50Z"
 }

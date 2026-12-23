@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-22T04:04:29Z",
+  "updated_at": "2026-12-23T03:31:50Z",
   "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
   "market": {
-    "fear_greed": 12,
+    "fear_greed": 10,
     "note": "Peur extrême : historiquement les acheteurs patients s'y renforcent par tranches, jamais en une fois."
   },
   "portfolio": {
-    "core_weight_pct": 51.3,
+    "core_weight_pct": 51.8,
     "satellite_cap_pct": 8,
     "verdict_counts": {
       "ACCUMULER": 6,
@@ -33,13 +33,13 @@
       "ticker": "BTC",
       "cgId": "bitcoin",
       "role": "cœur",
-      "weight_pct": 23.9,
+      "weight_pct": 24.5,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 53.6 % depuis le plus haut 1 an (+3)",
+        "repli de 50.4 % depuis le plus haut 1 an (+3)",
         "valorisation relative 9/10 (+2)",
-        "34.5 % sous la moyenne 200 j (+1)",
-        "peur/cupidité 12 (+2)",
+        "30.1 % sous la moyenne 200 j (+1)",
+        "peur/cupidité 10 (+2)",
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -47,10 +47,10 @@
       "conviction": 6,
       "zone_score": 8,
       "measures": {
-        "drawdown_365d_pct": -53.6,
-        "sma200_gap_pct": -34.5,
+        "drawdown_365d_pct": -50.4,
+        "sma200_gap_pct": -30.1,
         "valuation_score": 9,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 47042.9,
@@ -78,12 +78,12 @@
       "ticker": "ETH",
       "cgId": "ethereum",
       "role": "cœur",
-      "weight_pct": 27.4,
+      "weight_pct": 27.3,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 55.7 % depuis le plus haut 1 an (+3)",
+        "repli de 53.9 % depuis le plus haut 1 an (+3)",
         "valorisation relative 7/10 (+1)",
-        "peur/cupidité 12 (+2)",
+        "peur/cupidité 10 (+2)",
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -91,10 +91,10 @@
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -55.7,
-        "sma200_gap_pct": -27.1,
+        "drawdown_365d_pct": -53.9,
+        "sma200_gap_pct": -24.1,
         "valuation_score": 7,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 1563.25,
@@ -131,10 +131,10 @@
       "conviction": 3,
       "zone_score": 9,
       "measures": {
-        "drawdown_365d_pct": -73.2,
-        "sma200_gap_pct": -50.8,
+        "drawdown_365d_pct": -72.2,
+        "sma200_gap_pct": -48.8,
         "valuation_score": 10,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0901858,
@@ -171,10 +171,10 @@
       "conviction": 3,
       "zone_score": 8,
       "measures": {
-        "drawdown_365d_pct": -66.4,
-        "sma200_gap_pct": -39.8,
+        "drawdown_365d_pct": -65.1,
+        "sma200_gap_pct": -37.4,
         "valuation_score": 6,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.256103,
@@ -202,19 +202,19 @@
       "ticker": "LINK",
       "cgId": "chainlink",
       "role": "satellite",
-      "weight_pct": 9.1,
+      "weight_pct": 8.9,
       "verdict": "CONSERVER",
       "reasons": [
-        "poids 9.1 % déjà au plafond de 8 %"
+        "poids 8.9 % déjà au plafond de 8 %"
       ],
       "quality": "thèse validée",
       "conviction": 6,
       "zone_score": 5,
       "measures": {
-        "drawdown_365d_pct": -50.2,
-        "sma200_gap_pct": -22,
+        "drawdown_365d_pct": -49,
+        "sma200_gap_pct": -20.2,
         "valuation_score": 2,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 7.90212,
@@ -251,10 +251,10 @@
       "conviction": 3,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -68.5,
-        "sma200_gap_pct": -26.6,
+        "drawdown_365d_pct": -67.8,
+        "sma200_gap_pct": -24.9,
         "valuation_score": 0,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0148371,
@@ -291,10 +291,10 @@
       "conviction": 3,
       "zone_score": 8,
       "measures": {
-        "drawdown_365d_pct": -65.6,
-        "sma200_gap_pct": -37.2,
-        "valuation_score": 4,
-        "fear_greed": 12
+        "drawdown_365d_pct": -64.2,
+        "sma200_gap_pct": -34.5,
+        "valuation_score": 3,
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0173146,
@@ -322,23 +322,23 @@
       "ticker": "INJ",
       "cgId": "injective-protocol",
       "role": "satellite",
-      "weight_pct": 3.1,
+      "weight_pct": 3,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 45.1 % depuis le plus haut 1 an (+3)",
-        "valorisation relative 4/10 (+1)",
-        "peur/cupidité 12 (+2)",
-        "poids 3.1 % sous le plafond de 8 %"
+        "repli de 43.6 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 5/10 (+1)",
+        "peur/cupidité 10 (+2)",
+        "poids 3 % sous le plafond de 8 %"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -45.1,
-        "sma200_gap_pct": -17.5,
-        "valuation_score": 4,
-        "fear_greed": 12
+        "drawdown_365d_pct": -43.6,
+        "sma200_gap_pct": -15.2,
+        "valuation_score": 5,
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 5.15276,
@@ -366,7 +366,7 @@
       "ticker": "CTSI",
       "cgId": "cartesi",
       "role": "satellite",
-      "weight_pct": 3.1,
+      "weight_pct": 3.2,
       "verdict": "ALLÉGER",
       "reasons": [
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
@@ -376,10 +376,10 @@
       "conviction": 2,
       "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -62.3,
-        "sma200_gap_pct": -34.5,
+        "drawdown_365d_pct": -60,
+        "sma200_gap_pct": -30.4,
         "valuation_score": 0,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0172316,
@@ -410,9 +410,9 @@
       "weight_pct": 2.2,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 50.1 % depuis le plus haut 1 an (+3)",
+        "repli de 47.1 % depuis le plus haut 1 an (+3)",
         "valorisation relative 7/10 (+1)",
-        "peur/cupidité 12 (+2)",
+        "peur/cupidité 10 (+2)",
         "poids 2.2 % sous le plafond de 8 %"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -420,10 +420,10 @@
       "conviction": 4,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -50.1,
-        "sma200_gap_pct": -19.9,
+        "drawdown_365d_pct": -47.1,
+        "sma200_gap_pct": -15.1,
         "valuation_score": 7,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.202101,
@@ -454,10 +454,10 @@
       "weight_pct": 1.5,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 74.9 % depuis le plus haut 1 an (+4)",
+        "repli de 73.3 % depuis le plus haut 1 an (+4)",
         "valorisation relative 9/10 (+2)",
-        "58.9 % sous la moyenne 200 j (+1)",
-        "peur/cupidité 12 (+2)",
+        "56.1 % sous la moyenne 200 j (+1)",
+        "peur/cupidité 10 (+2)",
         "poids 1.5 % sous le plafond de 8 %"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -465,10 +465,10 @@
       "conviction": 5,
       "zone_score": 9,
       "measures": {
-        "drawdown_365d_pct": -74.9,
-        "sma200_gap_pct": -58.9,
+        "drawdown_365d_pct": -73.3,
+        "sma200_gap_pct": -56.1,
         "valuation_score": 9,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.223199,
@@ -496,7 +496,7 @@
       "ticker": "AIOZ",
       "cgId": "aioz-network",
       "role": "satellite",
-      "weight_pct": 1.9,
+      "weight_pct": 1.8,
       "verdict": "ALLÉGER",
       "reasons": [
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
@@ -504,12 +504,12 @@
       ],
       "quality": "thèse faible",
       "conviction": 2,
-      "zone_score": 6,
+      "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -55.9,
-        "sma200_gap_pct": -12.3,
-        "valuation_score": 7,
-        "fear_greed": 12
+        "drawdown_365d_pct": -55.5,
+        "sma200_gap_pct": -11.5,
+        "valuation_score": 8,
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0554023,
@@ -547,10 +547,10 @@
       "conviction": 2,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -68,
-        "sma200_gap_pct": -27.4,
+        "drawdown_365d_pct": -66.5,
+        "sma200_gap_pct": -23.9,
         "valuation_score": 1,
-        "fear_greed": 12
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.039608,
@@ -578,23 +578,23 @@
       "ticker": "TAO",
       "cgId": "bittensor",
       "role": "satellite",
-      "weight_pct": 6,
+      "weight_pct": 5.8,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 51.8 % depuis le plus haut 1 an (+3)",
-        "valorisation relative 3/10 (+1)",
-        "peur/cupidité 12 (+2)",
-        "poids 6 % sous le plafond de 8 %"
+        "repli de 51.5 % depuis le plus haut 1 an (+3)",
+        "valorisation relative 4/10 (+1)",
+        "peur/cupidité 10 (+2)",
+        "poids 5.8 % sous le plafond de 8 %"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -51.8,
-        "sma200_gap_pct": -24.7,
-        "valuation_score": 3,
-        "fear_greed": 12
+        "drawdown_365d_pct": -51.5,
+        "sma200_gap_pct": -24.3,
+        "valuation_score": 4,
+        "fear_greed": 10
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 178.548,
