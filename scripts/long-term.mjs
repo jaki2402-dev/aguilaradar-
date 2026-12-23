@@ -14,6 +14,10 @@ import { fileURLToPath } from "node:url";
 
 export const CORE = ["BTC", "ETH"];
 export const SATELLITE_CAP_PCT = 8;
+// Plafond de l'ENSEMBLE des altcoins (choix de prudence, pas une vérité mesurée) : tant que les
+// satellites pèsent plus, aucun argent neuf ne va dans un satellite — il va au cœur (BTC/ETH).
+export const TOTAL_SATELLITE_CAP_PCT = 30;
+const RULE_VERSION = 2;
 export const MIN_DAYS_BETWEEN_CHANGES = 14;
 const HORIZONS = { m3: 90, m6: 180, m12: 365 };
 const ACCEPTED = ["conserver", "accumuler", "renforcer", "accumuler progressivement"];
@@ -54,12 +58,15 @@ export function quality(ticker, thesis) {
   return { ok: false, label: conv !== null && conv <= 2 ? "thèse faible" : "thèse non validée", conviction: conv, recommendation: thesis.recommendation, weak: conv !== null && conv <= 2 };
 }
 
-export function decide({ ticker, weightPct, q, zone }) {
+export function decide({ ticker, weightPct, q, zone, satTotalPct = 0 }) {
   const core = CORE.includes(ticker);
   const reasons = [];
   if (q.broken) return { verdict: "ALLÉGER", reasons: [`thèse hebdo en recul (${q.recommendation})`, "décision sur la thèse, pas sur le P&L : ne pas vendre par panique"] };
   if (!core && q.weak) return { verdict: "ALLÉGER", reasons: [`thèse faible (${q.conviction}/10) : un poids ne se justifie que sur une conviction`, "redéployer progressivement vers le cœur, sans vendre d'un coup"] };
   if (!core && weightPct > SATELLITE_CAP_PCT * 1.5) return { verdict: "ALLÉGER", reasons: [`poids ${r1(weightPct)} % au-dessus de 1,5 × le plafond de ${SATELLITE_CAP_PCT} % par altcoin`] };
+  if (!core && satTotalPct > TOTAL_SATELLITE_CAP_PCT && q.ok && zone.score >= 5) {
+    return { verdict: "CONSERVER", reasons: [`les altcoins pèsent ${r1(satTotalPct)} % du portefeuille (plafond ${TOTAL_SATELLITE_CAP_PCT} %) : l'argent neuf va au cœur BTC/ETH, pas ici`] };
+  }
   if (q.ok && zone.score >= 5 && (core || weightPct < SATELLITE_CAP_PCT)) {
     return { verdict: "ACCUMULER", reasons: [...zone.parts, core ? "cœur du portefeuille : zone d'achat progressif" : `poids ${r1(weightPct)} % sous le plafond de ${SATELLITE_CAP_PCT} %`], tranche: "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)" };
   }
@@ -95,19 +102,22 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
   }
   const prevBy = new Map(((previous && previous.positions) || []).map((x) => [x.ticker, x]));
   const btcNow = technical.assets.BTC && technical.assets.BTC.price_usd;
+  const satTotalPct = totalUsd ? (rows.filter((r) => !CORE.includes(r.f.ticker)).reduce((a, r) => a + r.usd, 0) / totalUsd) * 100 : 0;
   const positions = rows.map(({ f, t, usd }) => {
     const weightPct = totalUsd ? (usd / totalUsd) * 100 : 0;
     const th = thesis && thesis.positions ? thesis.positions[f.cgId] : null;
     const q = quality(f.ticker, th);
     const zone = zoneScore(t, fg);
-    const d = decide({ ticker: f.ticker, weightPct, q, zone });
+    const d = decide({ ticker: f.ticker, weightPct, q, zone, satTotalPct });
     const prev = prevBy.get(f.ticker);
     let { verdict, reasons, tranche } = d;
     let issued_at = nowIso, price_at_issue = t.price_usd, horizons, btc_at_issue = btcNow;
     let held_back = false;
     if (prev && prev.issued_at) {
       const age = daysBetween(prev.issued_at, nowIso);
-      if (prev.verdict !== verdict && age < MIN_DAYS_BETWEEN_CHANGES) {
+      // rule_v : un changement de RÈGLE (v2 = plafond total des altcoins, 23/12/2026) s'applique tout de suite ;
+      // le délai de 14 jours ne protège que des allers-retours dus au prix.
+      if (prev.verdict !== verdict && age < MIN_DAYS_BETWEEN_CHANGES && prev.rule_v === RULE_VERSION) {
         held_back = true; verdict = prev.verdict; reasons = [...(prev.reasons || [])]; tranche = prev.tranche;
         reasons.push(`signal du jour : ${d.verdict} — non appliqué avant ${MIN_DAYS_BETWEEN_CHANGES} jours (patience)`);
       }
@@ -115,7 +125,7 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
     }
     if (!horizons) horizons = Object.fromEntries(Object.entries(HORIZONS).map(([k, h]) => [k, { check_at: addDays(nowIso, h), status: "pending", outcome: null }]));
     const entry = { ticker: f.ticker, cgId: f.cgId, role: CORE.includes(f.ticker) ? "cœur" : "satellite", weight_pct: r1(weightPct), verdict, reasons, ...(tranche ? { tranche } : {}),
-      quality: q.label, conviction: q.conviction, zone_score: zone.score,
+      rule_v: RULE_VERSION, quality: q.label, conviction: q.conviction, zone_score: zone.score,
       measures: { drawdown_365d_pct: t.drawdown_from_365d_high_pct ?? null, sma200_gap_pct: t.sma200_gap_pct ?? null, valuation_score: t.valuation ? t.valuation.score : null, fear_greed: fg },
       issued_at, price_at_issue, btc_at_issue, held_back, horizons };
     resolveHorizons(entry, t.price_usd, btcNow, btc_at_issue, nowIso);
@@ -127,7 +137,7 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
     updated_at: nowIso,
     method: "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
     market: { fear_greed: fg, note: fg === null ? "Peur/cupidité indisponible : composante non appliquée." : fg <= 25 ? "Peur extrême : historiquement les acheteurs patients s'y renforcent par tranches, jamais en une fois." : fg >= 75 ? "Euphorie : prudence sur les nouveaux achats." : "Sentiment intermédiaire." },
-    portfolio: { core_weight_pct: r1(core), satellite_cap_pct: SATELLITE_CAP_PCT, verdict_counts: counts },
+    portfolio: { core_weight_pct: r1(core), satellite_weight_pct: r1(satTotalPct), satellite_cap_pct: SATELLITE_CAP_PCT, satellite_total_cap_pct: TOTAL_SATELLITE_CAP_PCT, verdict_counts: counts },
     evidence: [
       { claim: "Environ 73 à 81 % des nouveaux investisseurs particuliers en bitcoin ont perdu de l'argent entre 2015 et 2022, car ils achetaient surtout quand le prix était déjà haut ; pendant ce temps les très gros porteurs vendaient (étude de la BRI, 2022). Le chiffre « 99 % » n'est PAS établi.", source: "BRI, « Crypto trading and Bitcoin prices » (2022), relayé par Bloomberg/The Register" },
       { claim: "Les très gros porteurs (≥ 10 000 BTC) ont accumulé pendant des replis alors que les petits porteurs vendaient (Glassnode, début 2026) ; des analystes de Santiment notent que cela a « souvent » précédé des hausses durables. C'est une tendance observée, pas une garantie.", source: "CoinDesk/Yahoo Finance (Glassnode), BeInCrypto (Santiment)" },

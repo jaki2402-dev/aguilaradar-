@@ -46,6 +46,9 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, nowIso 
       lines.push(`ACHETER 1/3 de la mise maintenant : ${parts.join(" ; ")}.`);
     }
     if (sat.length) lines.push(`ACCUMULER en petites tranches : ${sat.join(", ")}.`);
+    const sw = longTerm.portfolio && longTerm.portfolio.satellite_weight_pct;
+    const sc = longTerm.portfolio && longTerm.portfolio.satellite_total_cap_pct;
+    if (Number.isFinite(sw) && Number.isFinite(sc) && sw > sc) lines.push(`TROP D'ALTCOINS : ${nb(sw, 0)} % du portefeuille (plafond ${nb(sc)} %). Pas d'argent neuf dedans ; finance le cœur BTC/ETH en allégeant les plus faibles.`);
     if (hold.length) lines.push(`GARDER sans argent neuf : ${hold.join(", ")}.`);
     if (trim.length) lines.push(`ALLÉGER si tu as besoin de liquidités : ${trim.join(", ")}.`);
   } else {

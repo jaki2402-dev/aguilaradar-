@@ -63,3 +63,14 @@ describe("moteur long terme", () => {
     expect(out.evidence.some((e) => e.claim.includes("« 99 % » n'est PAS établi"))).toBe(true);
   });
 });
+
+describe("plafond de l'ensemble des altcoins", () => {
+  it("satellites au-dessus du plafond total : pas d'argent neuf, le cœur reste ACCUMULER", async () => {
+    const { decide, quality } = await import("../scripts/long-term.mjs");
+    const zone = { score: 8, parts: ["zone"] };
+    const ok = quality("INJ", { recommendation: "Accumuler", conviction: 6 });
+    expect(decide({ ticker: "INJ", weightPct: 3, q: ok, zone, satTotalPct: 48 }).verdict).toBe("CONSERVER");
+    expect(decide({ ticker: "INJ", weightPct: 3, q: ok, zone, satTotalPct: 20 }).verdict).toBe("ACCUMULER");
+    expect(decide({ ticker: "BTC", weightPct: 25, q: quality("BTC", { recommendation: "Conserver", conviction: 6 }), zone, satTotalPct: 48 }).verdict).toBe("ACCUMULER");
+  });
+});

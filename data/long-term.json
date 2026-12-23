@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T03:31:50Z",
+  "updated_at": "2026-12-23T10:39:59Z",
   "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
   "market": {
     "fear_greed": 10,
@@ -7,10 +7,12 @@
   },
   "portfolio": {
     "core_weight_pct": 51.8,
+    "satellite_weight_pct": 48.2,
     "satellite_cap_pct": 8,
+    "satellite_total_cap_pct": 30,
     "verdict_counts": {
-      "ACCUMULER": 6,
-      "CONSERVER": 5,
+      "ACCUMULER": 2,
+      "CONSERVER": 9,
       "ALLÉGER": 3
     }
   },
@@ -43,6 +45,7 @@
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "cœur du portefeuille",
       "conviction": 6,
       "zone_score": 8,
@@ -87,6 +90,7 @@
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "cœur du portefeuille",
       "conviction": 5,
       "zone_score": 6,
@@ -127,6 +131,7 @@
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
       ],
+      "rule_v": 2,
       "quality": "thèse non validée",
       "conviction": 3,
       "zone_score": 9,
@@ -167,6 +172,7 @@
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
       ],
+      "rule_v": 2,
       "quality": "thèse non validée",
       "conviction": 3,
       "zone_score": 8,
@@ -205,8 +211,9 @@
       "weight_pct": 8.9,
       "verdict": "CONSERVER",
       "reasons": [
-        "poids 8.9 % déjà au plafond de 8 %"
+        "les altcoins pèsent 48.2 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
+      "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 6,
       "zone_score": 5,
@@ -247,6 +254,7 @@
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
       ],
+      "rule_v": 2,
       "quality": "thèse non validée",
       "conviction": 3,
       "zone_score": 6,
@@ -287,6 +295,7 @@
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
       ],
+      "rule_v": 2,
       "quality": "thèse non validée",
       "conviction": 3,
       "zone_score": 8,
@@ -323,14 +332,11 @@
       "cgId": "injective-protocol",
       "role": "satellite",
       "weight_pct": 3,
-      "verdict": "ACCUMULER",
+      "verdict": "CONSERVER",
       "reasons": [
-        "repli de 43.6 % depuis le plus haut 1 an (+3)",
-        "valorisation relative 5/10 (+1)",
-        "peur/cupidité 10 (+2)",
-        "poids 3 % sous le plafond de 8 %"
+        "les altcoins pèsent 48.2 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
-      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
@@ -340,23 +346,23 @@
         "valuation_score": 5,
         "fear_greed": 10
       },
-      "issued_at": "2026-12-21T13:18:46Z",
-      "price_at_issue": 5.15276,
-      "btc_at_issue": 47042.9,
+      "issued_at": "2026-12-23T10:39:59Z",
+      "price_at_issue": 5.04145,
+      "btc_at_issue": 48022.3,
       "held_back": false,
       "horizons": {
         "m3": {
-          "check_at": "2027-03-21T13:18:46Z",
+          "check_at": "2027-03-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m6": {
-          "check_at": "2027-06-19T13:18:46Z",
+          "check_at": "2027-06-21T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m12": {
-          "check_at": "2027-12-21T13:18:46Z",
+          "check_at": "2027-12-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         }
@@ -372,6 +378,7 @@
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
         "redéployer progressivement vers le cœur, sans vendre d'un coup"
       ],
+      "rule_v": 2,
       "quality": "thèse faible",
       "conviction": 2,
       "zone_score": 7,
@@ -408,14 +415,11 @@
       "cgId": "jupiter-exchange-solana",
       "role": "satellite",
       "weight_pct": 2.2,
-      "verdict": "ACCUMULER",
+      "verdict": "CONSERVER",
       "reasons": [
-        "repli de 47.1 % depuis le plus haut 1 an (+3)",
-        "valorisation relative 7/10 (+1)",
-        "peur/cupidité 10 (+2)",
-        "poids 2.2 % sous le plafond de 8 %"
+        "les altcoins pèsent 48.2 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
-      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 4,
       "zone_score": 6,
@@ -425,23 +429,23 @@
         "valuation_score": 7,
         "fear_greed": 10
       },
-      "issued_at": "2026-12-21T13:18:46Z",
-      "price_at_issue": 0.202101,
-      "btc_at_issue": 47042.9,
+      "issued_at": "2026-12-23T10:39:59Z",
+      "price_at_issue": 0.198251,
+      "btc_at_issue": 48022.3,
       "held_back": false,
       "horizons": {
         "m3": {
-          "check_at": "2027-03-21T13:18:46Z",
+          "check_at": "2027-03-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m6": {
-          "check_at": "2027-06-19T13:18:46Z",
+          "check_at": "2027-06-21T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m12": {
-          "check_at": "2027-12-21T13:18:46Z",
+          "check_at": "2027-12-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         }
@@ -452,15 +456,11 @@
       "cgId": "ondo-finance",
       "role": "satellite",
       "weight_pct": 1.5,
-      "verdict": "ACCUMULER",
+      "verdict": "CONSERVER",
       "reasons": [
-        "repli de 73.3 % depuis le plus haut 1 an (+4)",
-        "valorisation relative 9/10 (+2)",
-        "56.1 % sous la moyenne 200 j (+1)",
-        "peur/cupidité 10 (+2)",
-        "poids 1.5 % sous le plafond de 8 %"
+        "les altcoins pèsent 48.2 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
-      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 9,
@@ -470,23 +470,23 @@
         "valuation_score": 9,
         "fear_greed": 10
       },
-      "issued_at": "2026-12-21T13:18:46Z",
-      "price_at_issue": 0.223199,
-      "btc_at_issue": 47042.9,
+      "issued_at": "2026-12-23T10:39:59Z",
+      "price_at_issue": 0.15721,
+      "btc_at_issue": 48022.3,
       "held_back": false,
       "horizons": {
         "m3": {
-          "check_at": "2027-03-21T13:18:46Z",
+          "check_at": "2027-03-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m6": {
-          "check_at": "2027-06-19T13:18:46Z",
+          "check_at": "2027-06-21T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m12": {
-          "check_at": "2027-12-21T13:18:46Z",
+          "check_at": "2027-12-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         }
@@ -502,6 +502,7 @@
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
         "redéployer progressivement vers le cœur, sans vendre d'un coup"
       ],
+      "rule_v": 2,
       "quality": "thèse faible",
       "conviction": 2,
       "zone_score": 7,
@@ -543,6 +544,7 @@
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
         "redéployer progressivement vers le cœur, sans vendre d'un coup"
       ],
+      "rule_v": 2,
       "quality": "thèse faible",
       "conviction": 2,
       "zone_score": 6,
@@ -579,14 +581,11 @@
       "cgId": "bittensor",
       "role": "satellite",
       "weight_pct": 5.8,
-      "verdict": "ACCUMULER",
+      "verdict": "CONSERVER",
       "reasons": [
-        "repli de 51.5 % depuis le plus haut 1 an (+3)",
-        "valorisation relative 4/10 (+1)",
-        "peur/cupidité 10 (+2)",
-        "poids 5.8 % sous le plafond de 8 %"
+        "les altcoins pèsent 48.2 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
-      "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
+      "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
@@ -596,23 +595,23 @@
         "valuation_score": 4,
         "fear_greed": 10
       },
-      "issued_at": "2026-12-21T13:18:46Z",
-      "price_at_issue": 178.548,
-      "btc_at_issue": 47042.9,
+      "issued_at": "2026-12-23T10:39:59Z",
+      "price_at_issue": 167.501,
+      "btc_at_issue": 48022.3,
       "held_back": false,
       "horizons": {
         "m3": {
-          "check_at": "2027-03-21T13:18:46Z",
+          "check_at": "2027-03-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m6": {
-          "check_at": "2027-06-19T13:18:46Z",
+          "check_at": "2027-06-21T10:39:59Z",
           "status": "pending",
           "outcome": null
         },
         "m12": {
-          "check_at": "2027-12-21T13:18:46Z",
+          "check_at": "2027-12-23T10:39:59Z",
           "status": "pending",
           "outcome": null
         }
