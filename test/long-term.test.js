@@ -74,3 +74,15 @@ describe("plafond de l'ensemble des altcoins", () => {
     expect(decide({ ticker: "BTC", weightPct: 25, q: quality("BTC", { recommendation: "Conserver", conviction: 6 }), zone, satTotalPct: 48 }).verdict).toBe("ACCUMULER");
   });
 });
+
+describe("santé du projet", () => {
+  it("une baisse de prix seule n'est pas une preuve ; 3 signaux indépendants = preuves cumulées", async () => {
+    const { health } = await import("../scripts/long-term.mjs");
+    const btc = { change_pct: { "90d": -10 } };
+    expect(health({ change_pct: { "90d": -60 }, drawdown_from_365d_high_pct: -85, supply: { market_cap_usd: 100, fdv_usd: 100, volume_24h_usd: 10 } }, btc).level).toBe("À SURVEILLER");
+    const bad = health({ change_pct: { "90d": -60 }, drawdown_from_365d_high_pct: -85, supply: { market_cap_usd: 100, fdv_usd: 200, volume_24h_usd: 0.5 } }, btc);
+    expect(bad.level).toBe("PREUVES CUMULÉES");
+    expect(health({ change_pct: { "90d": -60 }, drawdown_from_365d_high_pct: -60, supply: { market_cap_usd: 100, fdv_usd: 100, volume_24h_usd: 10 } }, btc).level).toBe("RIEN DE GRAVE");
+    expect(health({ change_pct: { "90d": -12 }, drawdown_from_365d_high_pct: -50, supply: { market_cap_usd: 100, fdv_usd: 100, volume_24h_usd: 10 } }, btc).level).toBe("RIEN DE GRAVE");
+  });
+});

@@ -76,6 +76,21 @@ export function decide({ ticker, weightPct, q, zone, satTotalPct = 0 }) {
   return { verdict: "CONSERVER", reasons };
 }
 
+// « Santé du projet » : uniquement des mesures gratuites et vérifiables. Une baisse de prix SEULE
+// n'est pas une preuve qu'un projet est mauvais ; on compte des signaux indépendants du prix brut.
+export function health(t, btcT) {
+  const sig = [];
+  const c90 = t.change_pct && t.change_pct["90d"];
+  const b90 = btcT && btcT.change_pct && btcT.change_pct["90d"];
+  if (Number.isFinite(c90) && Number.isFinite(b90) && c90 - b90 < -20) sig.push(`fait ${r1(c90 - b90)} points de moins que le bitcoin sur 90 jours`);
+  const sp = t.supply || {};
+  if (sp.market_cap_usd && sp.fdv_usd && sp.fdv_usd / sp.market_cap_usd >= 1.5) sig.push(`valeur totale ${r1(sp.fdv_usd / sp.market_cap_usd)} × la capitalisation : beaucoup de jetons restent à débloquer (dilution)`);
+  if (sp.market_cap_usd && sp.volume_24h_usd && (sp.volume_24h_usd / sp.market_cap_usd) * 100 < 1) sig.push(`échanges quasi inexistants (${r1((sp.volume_24h_usd / sp.market_cap_usd) * 100)} % de la capitalisation par jour)`);
+  if (Number.isFinite(t.drawdown_from_365d_high_pct) && t.drawdown_from_365d_high_pct <= -80) sig.push(`${r1(t.drawdown_from_365d_high_pct)} % depuis le plus haut sur un an`);
+  const level = sig.length >= 3 ? "PREUVES CUMULÉES" : sig.length === 2 ? "À SURVEILLER" : "RIEN DE GRAVE";
+  return { level, signals: sig, note: "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)." };
+}
+
 function resolveHorizons(entry, price, btcPrice, btcAtIssue, nowIso) {
   for (const [k, h] of Object.entries(entry.horizons)) {
     if (h.status !== "pending" || nowIso < h.check_at || !Number.isFinite(price)) continue;
@@ -124,7 +139,7 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
       if (prev.verdict === verdict) { issued_at = prev.issued_at; price_at_issue = prev.price_at_issue; horizons = prev.horizons; btc_at_issue = prev.btc_at_issue; }
     }
     if (!horizons) horizons = Object.fromEntries(Object.entries(HORIZONS).map(([k, h]) => [k, { check_at: addDays(nowIso, h), status: "pending", outcome: null }]));
-    const entry = { ticker: f.ticker, cgId: f.cgId, role: CORE.includes(f.ticker) ? "cœur" : "satellite", weight_pct: r1(weightPct), verdict, reasons, ...(tranche ? { tranche } : {}),
+    const entry = { health: health(t, technical.assets.BTC), ticker: f.ticker, cgId: f.cgId, role: CORE.includes(f.ticker) ? "cœur" : "satellite", weight_pct: r1(weightPct), verdict, reasons, ...(tranche ? { tranche } : {}),
       rule_v: RULE_VERSION, quality: q.label, conviction: q.conviction, zone_score: zone.score,
       measures: { drawdown_365d_pct: t.drawdown_from_365d_high_pct ?? null, sma200_gap_pct: t.sma200_gap_pct ?? null, valuation_score: t.valuation ? t.valuation.score : null, fear_greed: fg },
       issued_at, price_at_issue, btc_at_issue, held_back, horizons };
@@ -144,6 +159,8 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
       { claim: "Près des deux tiers des 100 premiers altcoins de 2021 ont perdu plus de 90 % ; 83 % des cryptos au sommet de 2018 étaient encore à -90 % : « acheter ce qui a beaucoup baissé » ne protège pas, d'où le filtre de qualité avant tout renfort.", source: "Fortune/CoinMarketCap (06/11/2026), Cointelegraph/Messari" },
     ],
     positions,
+    // Bilan des ventes passées : saisi à la main, jamais effacé par le recalcul du soir.
+    ...(previous && previous.past_decisions ? { past_decisions: previous.past_decisions } : {}),
   };
 }
 
