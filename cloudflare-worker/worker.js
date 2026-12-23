@@ -601,16 +601,23 @@ async function runPushCycle(env) {
   const seen = isBaseline ? new Set() : new Set(JSON.parse(stored));
 
   let sent = 0;
+  let failed = 0;
+  let lastError = null;
   for (const item of items) {
     if (seen.has(item.id)) continue;
-    seen.add(item.id);
-    if (!isBaseline) {
-      try {
-        await sendPushNotification(env, subscription, item.title, item.body, item.id);
-        sent++;
-      } catch (e) {
-        console.error("Envoi push échoué pour " + item.id + " :", e);
-      }
+    if (isBaseline) { seen.add(item.id); continue; }
+    try {
+      await sendPushNotification(env, subscription, item.title, item.body, item.id);
+      seen.add(item.id);
+      sent++;
+    } catch (e) {
+      // Échec : l'id n'est PAS marqué comme vu, il sera retenté au prochain passage (avant, un échec
+      // le perdait pour toujours). Abonnement expiré (404/410) : inutile de réessayer, on le marque.
+      failed++;
+      lastError = String((e && e.message) || e).slice(0, 200);
+      if (/push (404|410)/.test(lastError)) seen.add(item.id);
+      console.error("Envoi push échoué pour " + item.id + " :", e);
+      if (failed >= 3) break; // endpoint/clé en panne : ne pas marteler
     }
   }
   // Jamais oublier un id encore présent dans les fichiers : avec un simple slice(-500), dès que
@@ -620,7 +627,9 @@ async function runPushCycle(env) {
   const all = Array.from(seen);
   const kept = all.filter((id) => currentIds.has(id)).concat(all.filter((id) => !currentIds.has(id)).slice(-MAX_TRACKED_IDS));
   await env.PUSH_STATE.put(PUSH_NOTIFIED_IDS_KV_KEY, JSON.stringify(kept));
-  return { total: items.length, sent, isBaseline };
+  const result = { total: items.length, sent, failed, isBaseline, last_error: lastError, at: new Date().toISOString() };
+  await env.PUSH_STATE.put("last_push_status", JSON.stringify(result));
+  return result;
 }
 
 // Point d'entrée de la route POST /send-digest — voir l'en-tête du fichier. Secret dédié
