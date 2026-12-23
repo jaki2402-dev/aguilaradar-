@@ -5,17 +5,30 @@ const snaps = [{ total_value_eur: 5400, total_pnl_pct: -47.8 }, { total_value_eu
 const tech = (vs) => ({ assets: Object.fromEntries(vs.map((v, i) => ["T" + i, { proposed_verdict: { verdict: v } }])) });
 
 describe("scripts/daily-avis.mjs", () => {
-  it("construit l'avis à partir des seuls chiffres du dépôt", () => {
-    const a = buildAvis({ snapshots: snaps, gauges: { fear_greed: { value: 13 } }, technical: tech(["VENTE", "VENTE", "ACHAT", "VENTE", "ATTENTE"]), nowIso: "2026-12-20T09:00:00Z" });
+  const longTerm = { positions: [
+    { ticker: "BTC", verdict: "ACCUMULER" }, { ticker: "ETH", verdict: "ACCUMULER" }, { ticker: "INJ", verdict: "ACCUMULER" },
+    { ticker: "FET", verdict: "CONSERVER" }, { ticker: "CTSI", verdict: "ALLÉGER" },
+  ] };
+  const etfNo = { btc: [{ net_musd: -100 }, { net_musd: 10 }, { net_musd: -50 }] };
+  const etfYes = { btc: [{ net_musd: 100 }, { net_musd: 10 }, { net_musd: 50 }] };
+  it("avis court : direction + consignes par groupe, à partir des seuls fichiers du dépôt", () => {
+    const a = buildAvis({ snapshots: snaps, gauges: { fear_greed: { value: 13 } }, longTerm, etf: etfNo, nowIso: "2026-12-20T09:00:00Z" });
     expect(a.id).toBe("avis-jour-2026-12-20");
     expect(a.type).toBe("avis_du_jour");
     expect(a.message).toContain("5 313 €");
-    expect(a.message).toContain("peur/cupidité à 13");
-    expect(a.message).toContain("3/5 en VENTE");
+    expect(a.message).toContain("peur/cupidité 13");
+    expect(a.message).toContain("ATTENDRE tes 3 jours d'entrées ETF, puis 1/3 : BTC, ETH.");
+    expect(a.message).toContain("ACCUMULER en petites tranches : INJ.");
+    expect(a.message).toContain("GARDER sans argent neuf : FET.");
+    expect(a.message).toContain("ALLÉGER si tu as besoin de liquidités : CTSI.");
   });
-  it("signale un signal robot très homogène", () => {
-    const a = buildAvis({ snapshots: snaps, technical: tech(Array(6).fill("VENTE")), nowIso: "2026-12-20T09:00:00Z" });
-    expect(a.message).toContain("très homogène");
+  it("règle des 3 entrées ETF remplie : achat 1/3 BTC/ETH", () => {
+    const a = buildAvis({ snapshots: snaps, longTerm, etf: etfYes, nowIso: "2026-12-20T09:00:00Z" });
+    expect(a.message).toContain("ACHETER 1/3 : BTC, ETH.");
+  });
+  it("sans fichier long terme : repli sur le signal du robot", () => {
+    const a = buildAvis({ snapshots: snaps, technical: tech(["VENTE", "VENTE", "ACHAT", "VENTE", "ATTENTE"]), nowIso: "2026-12-20T09:00:00Z" });
+    expect(a.message).toContain("3/5 en VENTE");
   });
   it("sans relevé de portefeuille : pas d'avis inventé", () => {
     expect(buildAvis({ snapshots: [], nowIso: "2026-12-20T09:00:00Z" })).toBeNull();

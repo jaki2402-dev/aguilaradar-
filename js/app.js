@@ -350,10 +350,9 @@ function renderAvisDuJour(alerts) {
   el.innerHTML = `
     <div class="hero-card avis-du-jour-card">
       <div class="avis-du-jour-head"><span class="hint">Avis du jour</span>${sentimentBadgeHtml(latest.sentiment)}</div>
-      <div class="avis-du-jour-text">${renderClampableText(latest.message)}</div>
+      <div class="avis-du-jour-text"><p>${highlightKeyInfo(latest.message || "").replace(/\n/g, "<br>")}</p></div>
       <div class="hint">${new Date(latest.triggered_at).toLocaleString("fr-FR")}${staleHint}</div>
     </div>`;
-  wireClampToggles(el);
 }
 
 const NOTIFICATIONS_PAGE_SIZE = 15;

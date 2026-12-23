@@ -44,13 +44,14 @@ jobs:
       # Criblage Top 200 des opportunités et avis du jour, sans quota Claude (plan gratuit).
       - run: node scripts/opportunities-scan.mjs
         continue-on-error: true
-      - run: node scripts/daily-avis.mjs
-        continue-on-error: true
       # Moteur long terme (patience, qualité avant prix, tranches) : voir scripts/long-term.mjs.
       - run: node scripts/long-term.mjs
         continue-on-error: true
       # Flux ETF jour par jour (Farside) : ajout seulement, page bloquée = rien de modifié.
       - run: node scripts/etf-flows.mjs
+        continue-on-error: true
+      # Avis du jour : après long-term et etf-flows, dont il lit les fichiers.
+      - run: node scripts/daily-avis.mjs
         continue-on-error: true
       - name: Commit si quelque chose a changé
         run: |
