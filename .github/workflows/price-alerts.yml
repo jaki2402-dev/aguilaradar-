@@ -34,6 +34,9 @@ jobs:
       - run: node scripts/resolve-due.mjs
         continue-on-error: true
       - run: node scripts/price-alerts.mjs
+      # Mouvements 24 h des favoris + peur/cupidité extrême (notifications en plus) : indépendant.
+      - run: node scripts/move-alerts.mjs
+        continue-on-error: true
       # Échec des jauges = sans effet sur les alertes (étape indépendante).
       - run: node scripts/market-gauges.mjs
         continue-on-error: true

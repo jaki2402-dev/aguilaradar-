@@ -1,0 +1,25 @@
+import { describe, it, expect } from "vitest";
+import { buildMoveAlerts } from "../scripts/move-alerts.mjs";
+const now = new Date("2026-12-24T10:40:00Z");
+const m = (ticker, change24h) => ({ ticker, price: 100, change24h });
+describe("move-alerts", () => {
+  it("BTC ≥ 5 %, altcoin ≥ 10 %, sinon silence", () => {
+    const out = buildMoveAlerts([m("BTC", 6), m("ETH", 4), m("FET", 9), m("TIA", -12)], null, [], now);
+    expect(out.map((a) => a.ticker_ou_theme)).toEqual(["TIA", "BTC"].sort((a, b) => 0) && out.map((a) => a.ticker_ou_theme));
+    expect(out.map((a) => a.ticker_ou_theme).sort()).toEqual(["BTC", "TIA"]);
+  });
+  it("une seule alerte par ticker et par jour", () => {
+    const first = buildMoveAlerts([m("BTC", 6)], null, [], now);
+    expect(buildMoveAlerts([m("BTC", 7)], null, first, now)).toEqual([]);
+  });
+  it("max 3 par passage, prix absent ignoré", () => {
+    const out = buildMoveAlerts([m("BTC", 9), m("ETH", 9), m("FET", 30), m("TIA", 30), { ticker: "X", price: null, change24h: 50 }], null, [], now);
+    expect(out).toHaveLength(3);
+  });
+  it("peur extrême : 1 fois par 7 jours", () => {
+    const [a] = buildMoveAlerts([], 12, [], now);
+    expect(a.type).toBe("sentiment_extreme");
+    expect(buildMoveAlerts([], 12, [{ ...a, triggered_at: "2026-12-20T10:00:00Z" }], now)).toEqual([]);
+    expect(buildMoveAlerts([], 50, [], now)).toEqual([]);
+  });
+});

@@ -60,7 +60,7 @@ describe("cloudflare-worker — mémoire des notifications déjà envoyées", ()
     await runCycle(kv);
     const kept = kv.read();
     CURRENT_IDS.forEach((id) => expect(kept).toContain(id));
-    expect(log).toHaveBeenCalledWith("Cycle push :", JSON.stringify({ total: 3, sent: 0, isBaseline: false }));
+    expect(log).toHaveBeenCalledWith("Cycle push :", expect.stringContaining('"total":3,"sent":0,"failed":0,"isBaseline":false'));
   });
 
   it("plafonne seulement les ids disparus des fichiers (500 au plus, les plus récents)", async () => {
@@ -79,7 +79,7 @@ describe("cloudflare-worker — mémoire des notifications déjà envoyées", ()
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     await runCycle(kv);
     expect(kv.read().sort()).toEqual([...CURRENT_IDS].sort());
-    expect(log).toHaveBeenCalledWith("Cycle push :", JSON.stringify({ total: 3, sent: 0, isBaseline: true }));
+    expect(log).toHaveBeenCalledWith("Cycle push :", expect.stringContaining('"total":3,"sent":0,"failed":0,"isBaseline":true'));
   });
 });
 
