@@ -1084,9 +1084,12 @@ function b64ToUtf8(b64) {
 // globale (qui peut concerner un autre actif) — donc rien à demander en plus pour la toute
 // première transaction connue d'un actif, affichée sans delta plutôt que d'inventer un "avant".
 async function fetchTransactionHistory() {
-  const listRes = await fetch(`${GITHUB_REPO_API_BASE}/commits?path=data/portfolio.json&per_page=100`);
-  if (!listRes.ok) throw new Error(`commits ${listRes.status}`);
-  const commits = await listRes.json();
+  let commits;
+  try {
+    commits = await cachedJson(`${GITHUB_REPO_API_BASE}/commits?path=data/portfolio.json&per_page=100`, { ttlMs: 300000 });
+  } catch (e) {
+    throw new Error(`commits ${e.status || e.message}`);
+  }
   const txCommits = commits
     .filter((c) => /^Transaction portefeuille : /.test(c.commit.message))
     .sort((a, b) => new Date(a.commit.author.date) - new Date(b.commit.author.date));
@@ -1095,10 +1098,18 @@ async function fetchTransactionHistory() {
   const entries = [];
   for (const c of txCommits) {
     const cgId = c.commit.message.replace("Transaction portefeuille : ", "").trim();
-    const contentRes = await fetch(`${GITHUB_REPO_API_BASE}/contents/data/portfolio.json?ref=${c.sha}`);
-    if (!contentRes.ok) continue; // un commit illisible ne doit pas casser tout le reste de l'historique
-    const contentJson = await contentRes.json();
-    const portfolio = JSON.parse(b64ToUtf8(contentJson.content));
+    // Un commit ne change jamais : son contenu est gardé (localStorage) et ne se redemande plus —
+    // avant, jusqu'à 100 appels GitHub à chaque ouverture, d'où les erreurs 403 (60 appels/h sans clé).
+    const cacheKey = "txc:" + c.sha;
+    let portfolio = null;
+    try { const raw = localStorage.getItem(cacheKey); if (raw) portfolio = JSON.parse(raw); } catch (e) { /* stockage indisponible */ }
+    if (!portfolio) {
+      const contentRes = await fetch(`${GITHUB_REPO_API_BASE}/contents/data/portfolio.json?ref=${c.sha}`);
+      if (!contentRes.ok) continue; // un commit illisible ne doit pas casser tout le reste de l'historique
+      const contentJson = await contentRes.json();
+      portfolio = JSON.parse(b64ToUtf8(contentJson.content));
+      try { localStorage.setItem(cacheKey, JSON.stringify({ positions: (portfolio.positions || []).map((p) => ({ cgId: p.cgId, qty: p.qty, invested: p.invested })) })); } catch (e) { /* quota */ }
+    }
     const pos = (portfolio.positions || []).find((p) => p.cgId === cgId);
     if (!pos) continue;
 

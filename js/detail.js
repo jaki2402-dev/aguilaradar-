@@ -127,9 +127,7 @@ function dailyPointValues(points) {
 // opts.daily : clôtures quotidiennes seulement (corrélation avec un actif lui-même en quotidien).
 // Sans : tous les points, cours du moment compris (comparatif du portefeuille jusqu'à aujourd'hui).
 async function fetchHistoricalCloses(cgId, days, opts = {}) {
-  const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/coins/${cgId}/market_chart?vs_currency=eur&days=${days}&interval=daily`, 12000);
-  if (!res.ok) throw new Error(`history ${res.status}`);
-  const data = await res.json();
+  const data = await cachedJson(`https://api.coingecko.com/api/v3/coins/${cgId}/market_chart?vs_currency=eur&days=${days}&interval=daily`, { ttlMs: 0, tries: 1 }).catch((e) => { throw new Error(`history ${e.status || e.message}`); });
   return opts.daily ? dailyPointValues(data.prices) : (data.prices || []).map((p) => p[1]);
 }
 
@@ -258,9 +256,7 @@ function technicalSignalSentences(price, sma20, sma50, rsi, athChangePct) {
 }
 
 async function fetchMarketChartData(cgId, days) {
-  const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/coins/${cgId}/market_chart?vs_currency=eur&days=${days}&interval=daily`, 12000);
-  if (!res.ok) throw new Error(`market_chart ${res.status}`);
-  const data = await res.json();
+  const data = await cachedJson(`https://api.coingecko.com/api/v3/coins/${cgId}/market_chart?vs_currency=eur&days=${days}&interval=daily`).catch((e) => { throw new Error(`market_chart ${e.status || e.message}`); });
   const prices = data.prices || [];
   return {
     closes: dailyPointValues(prices),

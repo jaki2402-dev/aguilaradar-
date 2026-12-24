@@ -961,10 +961,12 @@ async function initApp() {
   if (window.renderTransactionCalculator) renderTransactionCalculator();
   await refreshPrices();
   if (!pricesIntervalStarted) {
-    setInterval(refreshPrices, 60000);
+    // Onglet masqué = aucun appel (CoinGecko gratuit limite par IP) ; au retour on rafraîchit d'un coup.
+    setInterval(() => { if (!document.hidden) refreshPrices(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshPrices(); });
     // Fil des médias relu toutes les 10 min sans recharger le reste de la page (cartes dépliées
     // conservées) : le robot news-feed le met à jour toutes les 30 min.
-    setInterval(refreshNewsFeed, 10 * 60000);
+    setInterval(() => { if (!document.hidden) refreshNewsFeed(); }, 10 * 60000);
     pricesIntervalStarted = true;
   }
   // Isolé (son propre try/catch, jamais dans un Promise.all partagé) : un échec ici ne doit

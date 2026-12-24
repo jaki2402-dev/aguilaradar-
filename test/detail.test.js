@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { loadPage, setGlobal } from "./helpers/loadPage.js";
 
 describe("detail.js — computeSMA", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { computeSMA } = dom.window;
 
   it("averages the last `period` closes", () => {
@@ -21,7 +21,7 @@ describe("detail.js — computeSMA", () => {
 });
 
 describe("detail.js — computeRSI / computeRSIAt", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { computeRSI, computeRSIAt } = dom.window;
 
   it("returns null when there is not enough history (needs period+1 points)", () => {
@@ -48,7 +48,7 @@ describe("detail.js — computeRSI / computeRSIAt", () => {
 });
 
 describe("detail.js — computeCorrelation", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { computeCorrelation } = dom.window;
 
   // Construit une série B dont les rendements sont exactement l'opposé de ceux de A —
@@ -83,7 +83,7 @@ describe("detail.js — computeCorrelation", () => {
 });
 
 describe("detail.js — detectDivergence", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { detectDivergence, computeRSI, computeRSIAt } = dom.window;
 
   it("returns null with fewer than 35 points", () => {
@@ -118,7 +118,7 @@ describe("detail.js — detectDivergence", () => {
 });
 
 describe("detail.js — computeVolumeProfile / volumeProfileSignal", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { computeVolumeProfile, volumeProfileSignal } = dom.window;
 
   it("returns null on too little data, mismatched array lengths, or a flat price (no range to bin)", () => {
@@ -158,7 +158,7 @@ describe("detail.js — computeVolumeProfile / volumeProfileSignal", () => {
 });
 
 describe("detail.js — technicalSignalSentences", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { technicalSignalSentences } = dom.window;
 
   it("flags a bullish SMA alignment (price > SMA20 > SMA50)", () => {
@@ -199,7 +199,7 @@ describe("detail.js — technicalSignalSentences", () => {
 });
 
 describe("detail.js — computeVolumeWindows", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { computeVolumeWindows } = dom.window;
 
   it("returns null on an empty/missing volume history", () => {
@@ -220,7 +220,7 @@ describe("detail.js — computeVolumeWindows", () => {
 });
 
 describe("detail.js — volumeTrendSignal", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { volumeTrendSignal } = dom.window;
 
   it("returns null without a usable 7d average", () => {
@@ -267,7 +267,7 @@ describe("detail.js — utilitySignal (FAVORIS[].utility, config.js)", () => {
 });
 
 describe("detail.js — renderOpportunityHorizonsSection", () => {
-  const dom = loadPage(["prices.js", "detail.js"]);
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
   const { renderOpportunityHorizonsSection } = dom.window;
 
   it("returns an empty string when there are no horizons at all", () => {
@@ -324,7 +324,7 @@ describe("detail.js — signal on-chain du Contexte élargi : phrase courte d'ab
 
 describe("detail.js — fiche : RSI sur clôtures quotidiennes, cours du moment à part (12/10/2026)", () => {
   it("fetchMarketChartData écarte le point « maintenant » des clôtures et le rend en lastPrice", async () => {
-    const dom = loadPage(["prices.js", "detail.js"]);
+    const dom = loadPage(["config.js", "prices.js", "detail.js"]);
     const D = 86400000, T = Date.parse("2026-10-10T00:00:00Z");
     const body = { prices: [[T, 1], [T + D, 2], [T + 2 * D, 3], [T + 2 * D + 9000000, 3.5]], total_volumes: [[T, 10], [T + D, 20], [T + 2 * D, 30], [T + 2 * D + 9000000, 35]] };
     dom.window.fetch = async () => ({ ok: true, json: async () => body });

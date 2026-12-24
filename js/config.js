@@ -424,3 +424,43 @@ function renderReasoningFor(cgId, reasoning) {
   const v = typeof latestVerdictFor === "function" && reasoning ? latestVerdictFor(cgId, verdicts) : null;
   return v && v.reasoning === reasoning ? renderVerdictText(v) : renderClampableText(reasoning);
 }
+
+// ---- Réseau : un seul appel pour la même URL, cache court, nouvelle tentative sur 429 ----
+// Pourquoi : CoinGecko gratuit coupe par IP ; la fiche détail, le comparatif et l'ouverture/fermeture
+// répétée d'une fiche relançaient la même requête market_chart. Jamais de valeur inventée : en cas
+// d'échec on rend soit la dernière réponse RÉELLE gardée (allowStale), soit l'erreur.
+const _netCache = new Map();
+const _netInflight = new Map();
+async function cachedJson(url, { ttlMs = 600000, timeoutMs = 12000, tries = 2, allowStale = true } = {}) {
+  const now = Date.now();
+  const hit = _netCache.get(url);
+  if (hit && now - hit.at < ttlMs) return hit.data;
+  if (_netInflight.has(url)) return _netInflight.get(url);
+  const job = (async () => {
+    let lastErr;
+    for (let i = 0; i < tries; i++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (res.ok) {
+          const data = await res.json();
+          _netCache.set(url, { at: Date.now(), data });
+          return data;
+        }
+        lastErr = new Error(String(res.status));
+        lastErr.status = res.status;
+        if (res.status !== 429 && res.status < 500) break;
+      } catch (e) {
+        lastErr = e;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (i < tries - 1) await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+    }
+    if (allowStale && hit) return hit.data;
+    throw lastErr;
+  })().finally(() => _netInflight.delete(url));
+  _netInflight.set(url, job);
+  return job;
+}
