@@ -23,6 +23,13 @@ describe("scripts/daily-avis.mjs", () => {
     expect(a.message).toContain("GARDER sans argent neuf : FET.");
     expect(a.message).toContain("ALLÉGER si tu as besoin de liquidités : CTSI.");
   });
+  it("moteur court terme en VENTE : expliqué une fois, sans contredire l'achat par tranches", () => {
+    const a = buildAvis({ snapshots: snaps, longTerm, technical: tech(["VENTE", "VENTE", "VENTE", "VENTE", "ACHAT"]), nowIso: "2026-12-20T09:00:00Z" });
+    expect(a.message).toContain("Moteur court terme : 4/5 en VENTE");
+    expect(a.message).toContain("ce n'est pas un ordre de vente");
+    const b = buildAvis({ snapshots: snaps, longTerm, technical: tech(["ACHAT", "ACHAT", "ACHAT", "VENTE", "ACHAT"]), nowIso: "2026-12-20T09:00:00Z" });
+    expect(b.message).not.toContain("Moteur court terme");
+  });
   it("entrées ETF confirmées : mentionnées, l'achat par tranches reste identique", () => {
     const a = buildAvis({ snapshots: snaps, longTerm, etf: etfYes, nowIso: "2026-12-20T09:00:00Z" });
     expect(a.message).toContain("entrées confirmées");

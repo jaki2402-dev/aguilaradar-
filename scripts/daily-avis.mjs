@@ -49,6 +49,14 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, nowIso 
     const sw = longTerm.portfolio && longTerm.portfolio.satellite_weight_pct;
     const sc = longTerm.portfolio && longTerm.portfolio.satellite_total_cap_pct;
     if (Number.isFinite(sw) && Number.isFinite(sc) && sw > sc) lines.push(`TROP D'ALTCOINS : ${nb(sw, 0)} % du portefeuille (plafond ${nb(sc)} %). Pas d'argent neuf dedans ; finance le cœur BTC/ETH en allégeant les plus faibles.`);
+    // Le moteur court terme (14 j) suit la direction mesurée des prix : en marché baissier il dit VENTE
+    // presque partout. Ce n'est pas un ordre de vente et ça ne contredit pas l'achat par tranches du long
+    // terme : on l'écrit une fois, au lieu de laisser croire à deux avis opposés.
+    const rv = Object.values((technical && technical.assets) || {}).map((a) => a.proposed_verdict && a.proposed_verdict.verdict).filter(Boolean);
+    if (rv.length >= 5) {
+      const nSell = rv.filter((v) => v === "VENTE").length;
+      if (nSell / rv.length >= 0.6) lines.push(`Moteur court terme : ${nSell}/${rv.length} en VENTE = il constate la baisse en cours sur 14 j, ce n'est pas un ordre de vente. Le long terme achète par tranches parce que le prix baisse.`);
+    }
     if (hold.length) lines.push(`GARDER sans argent neuf : ${hold.join(", ")}.`);
     if (trim.length) lines.push(`ALLÉGER si tu as besoin de liquidités : ${trim.join(", ")}.`);
   } else {
