@@ -2879,5 +2879,62 @@
     "triggered_at": "2026-12-24T03:36:34Z",
     "message": "PATIENCE : acheter par petites tranches, ne rien vendre dans la panique.\nPortefeuille 5 168 € (-50,0 % vs investi, -2,5 % sur 24 h) · peur/cupidité 13 · ETF BTC 3 séances -290 M$ (sorties : contexte, pas un blocage).\nACHETER 1/3 de la mise maintenant : BTC (2e tranche sous 40 000 $ ou dans 30 j) ; ETH (2e tranche sous 1 300 $ ou dans 30 j).\nTROP D'ALTCOINS : 48 % du portefeuille (plafond 30 %). Pas d'argent neuf dedans ; finance le cœur BTC/ETH en allégeant les plus faibles.\nGARDER sans argent neuf : FET, TIA, LINK, GRT, PEAQ, INJ, JUP, ONDO, TAO.\nALLÉGER si tu as besoin de liquidités : CTSI, AIOZ, FLUX.",
     "sentiment": "négatif"
+  },
+  {
+    "id": "alert-20261224-inj-seuil",
+    "ticker_ou_theme": "INJ",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-24T16:46:32Z",
+    "verdict_id": "v-20261221-inj",
+    "sentiment": "positif",
+    "message": "INJ : +7,19 % depuis l'émission du verdict VENTE du 21/12 (4,91 $ → 5,26 $), seuil de mouvement directionnel de 5 % franchi à la hausse, en sens opposé au verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261224-btc-seuil",
+    "ticker_ou_theme": "BTC",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-24T16:46:32Z",
+    "verdict_id": "v-20261221-btc",
+    "sentiment": "positif",
+    "message": "BTC : +7,13 % depuis l'émission du verdict VENTE du 21/12 (46 416,40 $ → 49 728,00 $), seuil de mouvement directionnel de 5 % franchi à la hausse, en sens opposé au verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261224-flux-seuil",
+    "ticker_ou_theme": "FLUX",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-24T16:46:32Z",
+    "verdict_id": "v-20261222-flux",
+    "sentiment": "positif",
+    "message": "FLUX : +5,62 % depuis l'émission du verdict VENTE du 22/12 (0,037432 $ → 0,039535 $), seuil de mouvement directionnel de 5 % franchi à la hausse, en sens opposé au verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261224-btc-mouvement",
+    "ticker_ou_theme": "BTC",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-24T16:46:33Z",
+    "sentiment": "positif",
+    "message": "BTC +6,4 % en 24 h (49 718 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261224-eth-mouvement",
+    "ticker_ou_theme": "ETH",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-24T16:46:33Z",
+    "sentiment": "positif",
+    "message": "ETH +5,1 % en 24 h (1 579,84 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261224-sentiment-extreme",
+    "ticker_ou_theme": "MARCHÉ",
+    "type": "sentiment_extreme",
+    "triggered_at": "2026-12-24T16:46:33Z",
+    "sentiment": "négatif",
+    "message": "Peur extrême (indice 13/100). Historiquement la zone où les investisseurs patients achètent par petites tranches ; jamais tout d'un coup.",
+    "source": "alternative.me /fng (Crypto Fear & Greed Index)"
   }
 ]
