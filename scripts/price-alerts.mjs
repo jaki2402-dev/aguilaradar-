@@ -5,6 +5,7 @@
 // price_at_issue ; seuil franchi (threshold_pct du verdict, 5 % par défaut = directionalMovePct)
 // → UNE alerte par verdict, jamais deux. Aucun prix = aucune alerte (jamais devinée).
 // N'interprète rien : pas d'actualité, pas de conseil — juste le mouvement mesuré.
+import { fetchRetry } from "./lib/fetch-retry.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -83,7 +84,7 @@ export function buildPriceAlerts(verdicts, alerts, prices, now = new Date()) {
 
 async function fetchPrices(ids) {
   const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids.join(",")}&vs_currencies=eur,usd`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
   const body = await res.json();
   const pick = (cur) => Object.fromEntries(Object.entries(body).map(([id, v]) => [id, v && v[cur]]));

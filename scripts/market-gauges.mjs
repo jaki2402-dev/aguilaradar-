@@ -7,6 +7,7 @@
 // décidé par le cycle-2h (docs/routines/cycle-2h-verdict.md §4). Une source en échec = son champ
 // à null avec la raison, jamais une valeur reprise d'avant ou estimée. Fichier d'état courant
 // (écrasé à chaque passage), pas un historique.
+import { fetchRetry } from "./lib/fetch-retry.mjs";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -99,13 +100,13 @@ export function parseStablecoinChart(body) {
 }
 
 async function getText(url) {
-  const res = await fetch(url, { headers: { accept: "text/csv" } });
+  const res = await fetchRetry(url, { headers: { accept: "text/csv" } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
 }
 
 async function getJson(url) {
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }

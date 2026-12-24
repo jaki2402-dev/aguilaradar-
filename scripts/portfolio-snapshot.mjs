@@ -5,6 +5,7 @@
 // jamais deviné. Une seule position sans prix ou sans quantité = jour sauté (jamais un total
 // partiel présenté comme complet), jamais de backfill, jamais deux points le même jour (le point
 // du jour est mis à jour jusqu'à minuit UTC, voir snapshotDate).
+import { fetchRetry } from "./lib/fetch-retry.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -64,7 +65,7 @@ export function buildSnapshot(positions, pricesEur, history, now = new Date()) {
 
 async function fetchPricesEur(ids) {
   const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids.join(",")}&vs_currencies=eur`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
   const body = await res.json();
   return Object.fromEntries(Object.entries(body).map(([id, v]) => [id, v && v.eur]));

@@ -2,6 +2,7 @@
 // - Favori qui bouge fort sur 24 h (BTC/ETH ≥ 5 %, autres ≥ 10 %) : 1 alerte max par ticker et par jour.
 // - Peur/cupidité extrême (≤ 15 ou ≥ 80) : 1 alerte max tous les 7 jours (sinon répétée chaque jour).
 // - Max 3 alertes par passage (chaque alerte = 1 notification push). Aucun prix = aucune alerte.
+import { fetchRetry } from "./lib/fetch-retry.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -60,7 +61,7 @@ export function buildMoveAlerts(markets, fearGreed, alerts, now = new Date()) {
 
 async function fetchMarkets(favs) {
   const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${favs.map((f) => f.cgId).join(",")}&price_change_percentage=24h`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
   const byId = Object.fromEntries((await res.json()).map((c) => [c.id, c]));
   return favs.map((f) => ({ ticker: f.ticker, price: byId[f.cgId]?.current_price, change24h: byId[f.cgId]?.price_change_percentage_24h_in_currency ?? byId[f.cgId]?.price_change_percentage_24h }));
