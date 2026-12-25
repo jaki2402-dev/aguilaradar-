@@ -692,7 +692,7 @@
     }
   ],
   "past_decisions": {
-    "note": "Bilan de tes ventes passées : ce que serait devenu l'argent si tu n'avais pas vendu, comparé à BTC/ETH. Un seul cas mesurable sur une très courte période : ce n'est pas une preuve que ta méthode marche.",
+    "note": "Bilan de tes ventes passées : ce que serait devenu l'argent si tu n'avais pas vendu, comparé à BTC/ETH. Trois cas, périodes de 17 à 30 jours et dates approximatives pour ARB et Sonic : ce n'est pas une preuve que ta méthode marche ou non.",
     "items": [
       {
         "ticker": "LPT",
@@ -706,13 +706,23 @@
       },
       {
         "ticker": "ARB",
-        "sold_on": null,
-        "reading": "Date et prix de vente à me donner pour mesurer."
+        "sold_on": "2026-11-25",
+        "price_then_usd": 0.1103,
+        "price_now_usd": 0.1087,
+        "change_since_pct": -1.5,
+        "btc_since_pct": -16.8,
+        "eth_since_pct": -5.2,
+        "reading": "Sur 30 jours, vendre ARB pour BTC/ETH n'a PAS été payant : ARB -1,5 %, BTC -16,8 %, ETH -5,2 %. Date approximative (il y a 1 mois, 25/11) et prix du jour à 00:00 UTC, pas ton heure ni ton prix exacts."
       },
       {
         "ticker": "S (ex-FTM)",
-        "sold_on": null,
-        "reading": "Date et prix de vente à me donner pour mesurer."
+        "sold_on": "2026-11-25",
+        "price_then_usd": 0.02745,
+        "price_now_usd": 0.02626,
+        "change_since_pct": -4.3,
+        "btc_since_pct": -16.8,
+        "eth_since_pct": -5.2,
+        "reading": "Sur 30 jours, vendre Sonic pour BTC/ETH n'a PAS été payant : S -4,3 %, BTC -16,8 %, ETH -5,2 %. Date approximative (25/11) et prix du jour à 00:00 UTC. Ce que ça montre : sur un mois de forte baisse, le cœur BTC/ETH a baissé plus que ces altcoins ; ce n'est pas une preuve contre ta décision de couper un projet sans preuve de solidité."
       }
     ]
   }
