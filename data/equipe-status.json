@@ -1,0 +1,185 @@
+{
+  "updated_at": "2026-12-25T13:00:58Z",
+  "resume": "1 robot(s) à surveiller sur 12 : Noé.",
+  "robots": [
+    {
+      "prenom": "Léa",
+      "role": "Alertes de seuil, mouvements 24 h, peur/cupidité (notifications), jauges",
+      "workflow": "price-alerts.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T12:54:58Z",
+      "age_h": 0.1,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:54:42Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Noé",
+      "role": "Fil des médias crypto",
+      "workflow": "news-feed.yml",
+      "statut": "en_retard",
+      "details": [
+        "dernière donnée il y a 4 h (tolérance 3 h)"
+      ],
+      "derniere_donnee": "2026-12-25T08:54:00Z",
+      "age_h": 4.1,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T08:53:37Z"
+      },
+      "jours_de_probleme": 1,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Paul",
+      "role": "Valeur du portefeuille (1 point par jour)",
+      "workflow": "price-alerts.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T12:55:12Z",
+      "age_h": 0.1,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:54:42Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Inès",
+      "role": "Résolution des verdicts et horizons échus",
+      "workflow": "resolve-due.yml",
+      "statut": "ok",
+      "details": [],
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T11:06:38Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Max",
+      "role": "Analyse technique, laboratoire du moteur, moteur long terme",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T12:55:44Z",
+      "age_h": 0.1,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Éva",
+      "role": "Flux ETF bitcoin/ether (Farside)",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T03:18:20Z",
+      "age_h": 9.7,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Théo",
+      "role": "Dérivés : funding, open interest, liquidations, short squeeze",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T13:00:56Z",
+      "age_h": 0,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Alice",
+      "role": "Avis du jour (consignes courtes)",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T03:18:20Z",
+      "age_h": 9.7,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Camille",
+      "role": "Contexte de marché (champs mesurables), digest, actualités",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T13:00:57Z",
+      "age_h": 0,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Fabien",
+      "role": "Fed et macro : taux directeurs, courbe des taux, communiqués de la Fed",
+      "workflow": "price-alerts.yml",
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T12:55:12Z",
+      "age_h": 0.1,
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:54:42Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Gaspard",
+      "role": "Tests automatiques du code",
+      "workflow": "tests.yml",
+      "statut": "ok",
+      "details": [],
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:54:43Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Victor",
+      "role": "Chef d'équipe : surveille tous les robots, signale les retards et pannes, propose les améliorations",
+      "workflow": "technical-daily.yml",
+      "statut": "ok",
+      "details": [],
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:44:06Z"
+      },
+      "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    }
+  ],
+  "a_ameliorer": [
+    "Noé : dernière donnée il y a 4 h (tolérance 3 h). À surveiller (1er jour)."
+  ]
+}
