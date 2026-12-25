@@ -73,6 +73,7 @@ async function main() {
       return;
     } catch (e) { errors.push(String(e.message || e).slice(0, 150)); }
   }
+  try { const c = await fetch("https://models.github.ai/catalog/models", { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" } }); const t = await c.text(); errors.push(`catalogue ${c.status} ${t.slice(0, 120).replace(/\s+/g, " ")}`); } catch (e) { errors.push(`catalogue : ${e.message}`); }
   console.log("Analyse IA non produite :", errors.join(" | "));
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
