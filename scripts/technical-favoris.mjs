@@ -218,6 +218,34 @@ export const CANDIDATE_RULES = {
     standalone: true,
     call: (v, ind, m) => (m && m.regime_prior ? m.regime_prior : ind.sma200_gap_pct >= 0 ? "ACHAT" : "VENTE"),
   },
+  // Ajoutées le 25/12/2026 (demande : ne plus rater les retournements). « Régime récent » apprend des
+  // issues déjà connues, donc réagit avec ~2 semaines de retard (14 j d'horizon + fenêtre). Ces deux
+  // variantes gardent ce régime mais le lèvent dès qu'un signal de PRIX du bitcoin (connu aujourd'hui,
+  // sans attendre l'issue) montre un retournement. Seuils fixés AVANT de voir leur score ; le laboratoire
+  // les note sur la période récente. Elles ne servent que si elles battent les autres (garde-fous inchangés).
+  regime_retournement: {
+    name: "Régime récent + retournement du bitcoin",
+    label: "Comme « Régime récent », mais VENTE devient ATTENTE si le bitcoin a un élan positif (MACD > 0) et un RSI ≥ 45 ; ACHAT si RSI ≥ 55 et l'actif aussi a un élan positif",
+    registered_at: "2026-12-25T09:00:00Z",
+    standalone: true,
+    call: (v, ind, m) => {
+      const prior = m && m.regime_prior ? m.regime_prior : ind.sma200_gap_pct >= 0 ? "ACHAT" : "VENTE";
+      const up = m && m.macd_histogram > 0 && Number.isFinite(m.rsi14);
+      if (!up || prior === "ACHAT") return prior;
+      if (m.rsi14 >= 55 && ind.macd_histogram > 0) return "ACHAT";
+      return prior === "VENTE" && m.rsi14 >= 45 ? "ATTENTE" : prior;
+    },
+  },
+  regime_retournement_peur: {
+    name: "Régime récent + rebond en pleine peur",
+    label: "Comme « Régime récent », mais VENTE devient ATTENTE si la peur est extrême (≤ 20) et que le bitcoin a un élan positif (MACD > 0)",
+    registered_at: "2026-12-25T09:00:00Z",
+    standalone: true,
+    call: (v, ind, m, f) => {
+      const prior = m && m.regime_prior ? m.regime_prior : ind.sma200_gap_pct >= 0 ? "ACHAT" : "VENTE";
+      return prior === "VENTE" && f && Number.isFinite(f.fng) && f.fng <= 20 && m && m.macd_histogram > 0 ? "ATTENTE" : prior;
+    },
+  },
   tendance_force: {
     name: "Tendance nette",
     label: "ACHAT si le cours est à plus de 10 % au-dessus de sa moyenne 200 j, VENTE à plus de 10 % en dessous, sinon ATTENTE",

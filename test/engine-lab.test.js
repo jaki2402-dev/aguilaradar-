@@ -185,3 +185,21 @@ describe("régime récent (causal)", () => {
     expect(currentRegimePrior([], 14)).toBeNull();
   });
 });
+
+import { CANDIDATE_RULES as _CR } from "../scripts/technical-favoris.mjs";
+describe("règles de retournement (25/12/2026)", () => {
+  const ind = (macd) => ({ sma200_gap_pct: -30, macd_histogram: macd });
+  it("VENTE du régime levée en ATTENTE quand le bitcoin se retourne, ACHAT si l'actif confirme", () => {
+    const r = _CR.regime_retournement.call;
+    expect(r({}, ind(-1), { regime_prior: "VENTE", macd_histogram: -2, rsi14: 60 })).toBe("VENTE");
+    expect(r({}, ind(-1), { regime_prior: "VENTE", macd_histogram: 1, rsi14: 48 })).toBe("ATTENTE");
+    expect(r({}, ind(1), { regime_prior: "VENTE", macd_histogram: 1, rsi14: 58 })).toBe("ACHAT");
+    expect(r({}, ind(1), { regime_prior: "ACHAT", macd_histogram: -1, rsi14: 30 })).toBe("ACHAT");
+  });
+  it("rebond en pleine peur : ATTENTE seulement si peur ≤ 20 et élan positif du bitcoin", () => {
+    const r = _CR.regime_retournement_peur.call;
+    expect(r({}, ind(0), { regime_prior: "VENTE", macd_histogram: 1 }, { fng: 15 })).toBe("ATTENTE");
+    expect(r({}, ind(0), { regime_prior: "VENTE", macd_histogram: 1 }, { fng: 40 })).toBe("VENTE");
+    expect(r({}, ind(0), { regime_prior: "VENTE", macd_histogram: -1 }, { fng: 15 })).toBe("VENTE");
+  });
+});
