@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T13:00:55Z",
+  "updated_at": "2026-12-25T23:24:07Z",
   "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
   "market": {
     "fear_greed": 15,
@@ -320,7 +320,9 @@
     {
       "health": {
         "level": "RIEN DE GRAVE",
-        "signals": [],
+        "signals": [
+          "valeur totale 1.7 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
+        ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
       "ticker": "PEAQ",
@@ -459,7 +461,9 @@
     {
       "health": {
         "level": "RIEN DE GRAVE",
-        "signals": [],
+        "signals": [
+          "valeur totale 2 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
+        ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
       "ticker": "JUP",
@@ -504,9 +508,10 @@
     },
     {
       "health": {
-        "level": "RIEN DE GRAVE",
+        "level": "À SURVEILLER",
         "signals": [
-          "fait -28.5 points de moins que le bitcoin sur 90 jours"
+          "fait -28.5 points de moins que le bitcoin sur 90 jours",
+          "valeur totale 2.1 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
         ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
@@ -568,11 +573,11 @@
       "rule_v": 2,
       "quality": "thèse faible",
       "conviction": 2,
-      "zone_score": 7,
+      "zone_score": 6,
       "measures": {
         "drawdown_365d_pct": -56.4,
         "sma200_gap_pct": -13.4,
-        "valuation_score": 8,
+        "valuation_score": 7,
         "fear_greed": 15
       },
       "issued_at": "2026-12-21T13:18:46Z",

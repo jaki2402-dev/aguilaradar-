@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T13:00:58Z",
-  "resume": "1 robot(s) à surveiller sur 12 : Noé.",
+  "updated_at": "2026-12-25T23:24:10Z",
+  "resume": "1 robot(s) à surveiller sur 13 : Sophie.",
   "robots": [
     {
       "prenom": "Léa",
@@ -8,11 +8,11 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T12:54:58Z",
-      "age_h": 0.1,
+      "derniere_donnee": "2026-12-25T17:56:46Z",
+      "age_h": 5.5,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:54:42Z"
+        "at": "2026-12-25T17:56:28Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -21,17 +21,15 @@
       "prenom": "Noé",
       "role": "Fil des médias crypto",
       "workflow": "news-feed.yml",
-      "statut": "en_retard",
-      "details": [
-        "dernière donnée il y a 4 h (tolérance 3 h)"
-      ],
-      "derniere_donnee": "2026-12-25T08:54:00Z",
-      "age_h": 4.1,
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-25T21:32:01Z",
+      "age_h": 1.9,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T08:53:37Z"
+        "at": "2026-12-25T21:31:50Z"
       },
-      "jours_de_probleme": 1,
+      "jours_de_probleme": 0,
       "jour": "2026-12-25"
     },
     {
@@ -40,11 +38,11 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T12:55:12Z",
-      "age_h": 0.1,
+      "derniere_donnee": "2026-12-25T22:59:36Z",
+      "age_h": 0.4,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:54:42Z"
+        "at": "2026-12-25T17:56:28Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -57,7 +55,7 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T11:06:38Z"
+        "at": "2026-12-25T23:12:14Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -68,11 +66,11 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T12:55:44Z",
+      "derniere_donnee": "2026-12-25T23:20:01Z",
       "age_h": 0.1,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -84,10 +82,10 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-25T03:18:20Z",
-      "age_h": 9.7,
+      "age_h": 20.1,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -98,13 +96,28 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T13:00:56Z",
+      "derniere_donnee": "2026-12-25T23:24:07Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
+      "jour": "2026-12-25"
+    },
+    {
+      "prenom": "Sophie",
+      "role": "Analyste IA : explique pourquoi le marché bouge (faits mesurés + titres de presse, nombres contrôlés)",
+      "workflow": "technical-daily.yml",
+      "statut": "donnee_absente",
+      "details": [
+        "fichier data/analyse-ia.json illisible ou sans horodatage"
+      ],
+      "dernier_passage": {
+        "conclusion": "success",
+        "at": "2026-12-25T12:54:43Z"
+      },
+      "jours_de_probleme": 1,
       "jour": "2026-12-25"
     },
     {
@@ -114,10 +127,10 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-25T03:18:20Z",
-      "age_h": 9.7,
+      "age_h": 20.1,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -128,11 +141,11 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T13:00:57Z",
+      "derniere_donnee": "2026-12-25T23:24:10Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -143,11 +156,11 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-25T12:55:12Z",
-      "age_h": 0.1,
+      "derniere_donnee": "2026-12-25T17:56:57Z",
+      "age_h": 5.5,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:54:42Z"
+        "at": "2026-12-25T17:56:28Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -160,7 +173,7 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:54:43Z"
+        "at": "2026-12-25T23:19:48Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
@@ -173,13 +186,13 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-25T12:44:06Z"
+        "at": "2026-12-25T12:54:43Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-25"
     }
   ],
   "a_ameliorer": [
-    "Noé : dernière donnée il y a 4 h (tolérance 3 h). À surveiller (1er jour)."
+    "Sophie : fichier data/analyse-ia.json illisible ou sans horodatage. À surveiller (1er jour)."
   ]
 }
