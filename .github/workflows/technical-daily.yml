@@ -51,13 +51,17 @@ jobs:
       - run: node scripts/etf-flows.mjs
         continue-on-error: true
       # Avis du jour : après long-term et etf-flows, dont il lit les fichiers.
+      - run: node scripts/derivatives.mjs
+        continue-on-error: true
       - run: node scripts/daily-avis.mjs
+        continue-on-error: true
+      - run: node scripts/refresh-static.mjs
         continue-on-error: true
       - name: Commit si quelque chose a changé
         run: |
           RESOLVED="data/verdicts.json data/engine-history.json data/opportunities.json data/control-group.json"
-          git add -N data/technical-favoris.json data/engine-lab.json data/long-term.json data/engine-lab-cases.json data/etf-flows.json 2>/dev/null || true
-          git diff --quiet -- data/engine-lab-cases.json data/technical-favoris.json data/alerts.json data/engine-lab.json data/long-term.json data/etf-flows.json $RESOLVED && exit 0
+          git add -N data/technical-favoris.json data/engine-lab.json data/long-term.json data/engine-lab-cases.json data/etf-flows.json data/derivatives.json 2>/dev/null || true
+          git diff --quiet -- data/engine-lab-cases.json data/technical-favoris.json data/alerts.json data/engine-lab.json data/long-term.json data/etf-flows.json data/derivatives.json data/market-context.json data/digest.json data/news.json $RESOLVED && exit 0
           for f in $RESOLVED; do python3 -m json.tool "$f" >/dev/null; done
           python3 -m json.tool data/technical-favoris.json >/dev/null
           python3 -m json.tool data/alerts.json >/dev/null
@@ -68,6 +72,7 @@ jobs:
           [ ! -f data/engine-lab.json ] || git add data/engine-lab.json
           [ ! -f data/engine-lab-cases.json ] || git add data/engine-lab-cases.json
           [ ! -f data/etf-flows.json ] || { python3 -m json.tool data/etf-flows.json >/dev/null && git add data/etf-flows.json; }
+          for f in derivatives market-context digest news; do [ ! -f data/$f.json ] || { python3 -m json.tool data/$f.json >/dev/null && git add data/$f.json; }; done
           [ ! -f data/long-term.json ] || { python3 -m json.tool data/long-term.json >/dev/null && git add data/long-term.json; }
           git commit -m "Analyse technique des favoris du $(date -u "+%d/%m/%Y")"
           for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep $((i*5)); done
