@@ -1,9 +1,59 @@
 {
-  "last_scan_at": "2026-12-25T23:24:06Z",
+  "last_scan_at": "2026-12-25T23:38:57Z",
   "scanned_count": 200,
   "excluded_meme_count": 10,
-  "methodology": "Criblage automatique du 2026-12-25 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "methodology": "Criblage automatique du 2026-12-25 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 1 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261225-dgai",
+      "ticker": "DGAI",
+      "name": "DGrid AI",
+      "cgId": "dgrid-ai",
+      "image": "https://coin-images.coingecko.com/coins/images/102175792/large/dgrid.png?1787573447",
+      "price_eur": 0.662048,
+      "market_cap": 109979633,
+      "market_cap_rank": 199,
+      "change_24h_pct": 7.26,
+      "change_7d_pct": -8.98,
+      "change_30d_pct": -28.32,
+      "ath_change_pct": -35.03,
+      "opportunity_score": 2.8,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -9 % sur 7 j, à -35 % de son plus haut historique, rang 199, liquidité normale. Repère mesuré sur les cours du 2026-12-25 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-25T23:38:57Z",
+      "price_at_flag": 0.662048,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-25T23:38:57Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-26T23:38:57Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2026-12-28T23:38:57Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-01T23:38:57Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-08T23:38:57Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-23T23:38:57Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261225-beam",
       "ticker": "BEAM",
@@ -5286,5 +5336,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-25T23:24:06Z"
+  "last_checked_at": "2026-12-25T23:38:57Z"
 }
