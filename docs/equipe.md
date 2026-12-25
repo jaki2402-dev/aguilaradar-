@@ -18,12 +18,12 @@ Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je 
 | **Éva** | Flux ETF | Entrées/sorties nettes quotidiennes ETF bitcoin et ether (Farside) | `etf-flows.mjs` | nuit | `etf-flows.json` |
 | **Théo** | Comprendre les mouvements brutaux | Funding, open interest, liquidations (OKX) → short squeeze, longs liquidés, vendeurs nombreux ; notification si squeeze/longs liquidés. Signal indirect, jamais une certitude | `derivatives.mjs` | nuit | `derivatives.json` |
 | **Alice** | La consigne du jour | Avis du jour court : patience, achats par tranches, plafond altcoins, explication du moteur court terme, dérivés | `daily-avis.mjs` | nuit | `alerts.json` (type avis_du_jour) |
-| **Camille** | Données de contexte à jour | Remet à jour ETF, or, stablecoins, taux, Fed (via Fabien), digest et actualités sélectionnées. Ne touche pas aux champs de jugement (emploi, confiance du site, stance de la Fed) | `refresh-static.mjs` | nuit | `market-context.json`, `digest.json`, `news.json` |
+| **Camille** | Données de contexte à jour | Remet à jour ETF, or, stablecoins, taux, Fed (via Fabien), digest et actualités sélectionnées. Applique les règles automatiques (confiance du site, position de la Fed, emploi) ; ne réécrit jamais les textes explicatifs | `refresh-static.mjs` | nuit | `market-context.json`, `digest.json`, `news.json` |
 | **Fabien** | Fed et macro | Fourchette des taux directeurs, taux 2 et 10 ans, courbe 2s10s (FRED), communiqués de politique monétaire (flux officiel de la Fed), titres de presse sur la Fed ; notification pour un nouveau communiqué | `macro-fed.mjs` / price-alerts | 4×/jour | `macro-fed.json`, `alerts.json` |
 | **Gaspard** | Le code ne casse pas | 890+ tests à chaque modification | `tests` | chaque push | — |
 
 Hors équipe : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min, dépôt de
-déploiement `aguilaradar-assistant-ia`). Champs encore manuels : emploi US, « confiance du site », position (stance) de la Fed.
+déploiement `aguilaradar-assistant-ia`). Calculés par règle (plus manuels) : emploi US (FRED, Fabien), position de la Fed (variation des taux sur 6 mois), confiance du site (réussite des verdicts vs repère naïf, Camille). Restent manuels : les textes explicatifs (`note`, `resume` de la Fed).
 
 Règles de l'équipe : jamais de chiffre inventé ; une panne se voit (Victor) ; un robot n'en modifie jamais un autre ;
 les améliorations de code se décident avec toi (je les fais quand tu le demandes, sur la base du rapport de Victor).

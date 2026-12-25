@@ -15,6 +15,22 @@ export function parseFredCsv(csv, id) {
   for (let i = lines.length - 1; i > 0; i--) { const [date, v] = lines[i].split(","); const n = Number(v); if (v && v !== "." && Number.isFinite(n)) return { date, value: n }; }
   return null;
 }
+export function parseFredSeries(csv, id) {
+  const lines = String(csv || "").trim().split(/\r?\n/);
+  if (lines.length < 2 || !new RegExp(id, "i").test(lines[0])) return [];
+  return lines.slice(1).map((l) => { const [date, v] = l.split(","); return { date, value: Number(v), ok: v && v !== "." && Number.isFinite(Number(v)) }; }).filter((x) => x.ok).map(({ date, value }) => ({ date, value }));
+}
+// Variation du taux directeur plafond sur la série (points de pourcentage) et position déduite : règle, pas un avis.
+export function stanceFromChange(changePts) {
+  if (!Number.isFinite(changePts)) return null;
+  return changePts > 0 ? "hawkish" : changePts < 0 ? "dovish" : "neutre";
+}
+export function employmentFrom(unrate, payems) {
+  if (!unrate.length || payems.length < 2) return null;
+  const u = unrate[unrate.length - 1], p1 = payems[payems.length - 1], p0 = payems[payems.length - 2];
+  return { reference_month: p1.date.slice(0, 7), unemployment_rate_pct: u.value, nonfarm_payrolls_change_k: Math.round(p1.value - p0.value), source: "FRED UNRATE et PAYEMS (variation du dernier mois)" };
+}
+
 export function parseRssItems(xml, limit = 5) {
   const out = [];
   for (const m of String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/g)) {
@@ -36,6 +52,9 @@ async function main() {
   const since = new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 10);
   const fred = async (id) => { try { return parseFredCsv(await text(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${since}`), id); } catch (e) { errors.push(`FRED ${id} : ${e.message}`); return null; } };
   const [lo, up, y2, y10] = [await fred("DFEDTARL"), await fred("DFEDTARU"), await fred("DGS2"), await fred("DGS10")];
+  const series = async (id, days) => { try { return parseFredSeries(await text(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)}`), id); } catch (e) { errors.push(`FRED ${id} : ${e.message}`); return []; } };
+  const upSeries = await series("DFEDTARU", 200), unrate = await series("UNRATE", 120), payems = await series("PAYEMS", 120);
+  const change6m = upSeries.length > 1 ? Math.round((upSeries[upSeries.length - 1].value - upSeries[0].value) * 100) / 100 : null;
   let press = [];
   try { press = parseRssItems(await text("https://www.federalreserve.gov/feeds/press_monetary.xml"), 6); } catch (e) { errors.push(`Fed RSS : ${e.message}`); }
   let news = [];
@@ -43,7 +62,8 @@ async function main() {
   if (!lo && !up && !y10 && !press.length) { console.log("Aucune source Fed/FRED joignable : rien écrit.", errors.join(" | ")); return; }
   const out = {
     updated_at: nowIso,
-    fed_funds: lo && up ? { lower_pct: lo.value, upper_pct: up.value, range: `${lo.value.toFixed(2)}%-${up.value.toFixed(2)}%`, date: up.date, source: "FRED DFEDTARL/DFEDTARU" } : (prev && prev.fed_funds) || null,
+    fed_funds: lo && up ? { lower_pct: lo.value, upper_pct: up.value, range: `${lo.value.toFixed(2)}%-${up.value.toFixed(2)}%`, date: up.date, change_6m_pts: change6m, stance_auto: stanceFromChange(change6m), source: "FRED DFEDTARL/DFEDTARU" } : (prev && prev.fed_funds) || null,
+    employment_us: employmentFrom(unrate, payems) || (prev && prev.employment_us) || null,
     treasury_2y: y2 ? { pct: y2.value, date: y2.date } : (prev && prev.treasury_2y) || null,
     treasury_10y: y10 ? { pct: y10.value, date: y10.date } : (prev && prev.treasury_10y) || null,
     curve_2s10s_pts: y2 && y10 ? Math.round((y10.value - y2.value) * 100) / 100 : null,

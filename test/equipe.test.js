@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { ROBOTS } from "../scripts/lib/equipe.mjs";
 import { evaluate, suggestions } from "../scripts/chef.mjs";
-import { parseFredCsv, parseRssItems, newPress } from "../scripts/macro-fed.mjs";
+import { parseFredSeries, stanceFromChange, employmentFrom, parseFredCsv, parseRssItems, newPress } from "../scripts/macro-fed.mjs";
 import { readFileSync, existsSync } from "node:fs";
 describe("équipe", () => {
   it("prénoms uniques, workflows existants, docs/equipe.md les cite tous", () => {
@@ -18,6 +18,13 @@ describe("équipe", () => {
     expect(res[0].jours_de_probleme).toBe(2);
     expect(res[1].statut).toBe("erreur");
     expect(suggestions(res).join(" ")).toContain("corrige Théo");
+  });
+  it("Fabien : séries FRED, emploi et position de la Fed", () => {
+    const s = parseFredSeries("DATE,PAYEMS\n2026-10-01,159000\n2026-11-01,158994\n2026-12-01,.\n", "PAYEMS");
+    expect(s).toHaveLength(2);
+    expect(employmentFrom([{ date: "2026-11-01", value: 4 }], s)).toMatchObject({ reference_month: "2026-11", unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6 });
+    expect(employmentFrom([], s)).toBeNull();
+    expect([stanceFromChange(0.25), stanceFromChange(-0.5), stanceFromChange(0), stanceFromChange(null)]).toEqual(["hawkish", "dovish", "neutre", null]);
   });
   it("Fabien : parse FRED et RSS, détecte un nouveau communiqué", () => {
     expect(parseFredCsv("DATE,DGS10\n2026-12-22,5.02\n2026-12-23,.\n", "DGS10")).toEqual({ date: "2026-12-22", value: 5.02 });

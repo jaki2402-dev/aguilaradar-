@@ -7,7 +7,14 @@ import { fileURLToPath } from "node:url";
 const nb = (n, d = 1) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\u202f\u00a0]/g, " ");
 const dFr = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
-export function mergeContext(ctx, { gauges, etf, macro, nowIso }) {
+export function siteConfidence(stats, nowIso) {
+  if (!stats || !Number.isFinite(stats.accuracy_strict_pct) || !Number.isFinite(stats.baseline_majority_class_pct) || !(stats.total_verdicts_resolved > 0)) return null;
+  const a = stats.accuracy_strict_pct, b = stats.baseline_majority_class_pct;
+  const level = a >= b + 5 ? "élevée" : a >= b - 5 ? "moyenne" : "faible";
+  return { last_computed_at: nowIso, level, note: `Règle automatique : réussite stricte ${nb(a, 1)} % sur ${stats.total_verdicts_resolved} verdicts résolus, repère de la classe majoritaire ${nb(b, 1)} % (élevée ≥ repère + 5 pts, faible < repère − 5 pts).`, resume: `Confiance du site ${level} : ${nb(a, 1)} % de réussite stricte sur ${stats.total_verdicts_resolved} verdicts résolus, contre ${nb(b, 1)} % pour le repère naïf.` };
+}
+
+export function mergeContext(ctx, { gauges, etf, macro, stats, nowIso }) {
   const out = JSON.parse(JSON.stringify(ctx || {}));
   const g = gauges || {};
   if (g.stablecoins && Number.isFinite(g.stablecoins.total_usd)) {
@@ -29,6 +36,15 @@ export function mergeContext(ctx, { gauges, etf, macro, nowIso }) {
       ...(macro.treasury_2y ? { treasury_yield_2y_pct: macro.treasury_2y.pct } : {}), ...(macro.treasury_10y ? { treasury_yield_10y_pct: macro.treasury_10y.pct } : {}),
       ...(Number.isFinite(macro.curve_2s10s_pts) ? { curve_2s10s_pts: macro.curve_2s10s_pts } : {}), rates_source: "FRED via data/macro-fed.json (robot Fabien)" };
   }
+  if (macro && macro.fed_funds && macro.fed_funds.stance_auto) out.fed_policy = { ...(out.fed_policy || {}), stance: macro.fed_funds.stance_auto, stance_source: "règle automatique : variation du taux directeur sur 6 mois (hausse = hawkish, baisse = dovish)" };
+  const e = macro && macro.employment_us;
+  if (e && Number.isFinite(e.unemployment_rate_pct)) {
+    const cur = out.employment_us || {};
+    const same = cur.unemployment_rate_pct === e.unemployment_rate_pct && cur.nonfarm_payrolls_change_k === e.nonfarm_payrolls_change_k;
+    if (!same) out.employment_us = { reference_month: e.reference_month, unemployment_rate_pct: e.unemployment_rate_pct, nonfarm_payrolls_change_k: e.nonfarm_payrolls_change_k, market_reaction_note: `Chiffres FRED du mois ${e.reference_month} (relevé automatique ; réaction des marchés non analysée).`, source: e.source };
+  }
+  const sc = siteConfidence(stats, nowIso);
+  if (sc) out.site_confidence = sc;
   if (macro && Array.isArray(macro.fed_press) && macro.fed_press.length) out.fed_press = macro.fed_press.slice(0, 5);
   const bl = etf && Array.isArray(etf.btc) ? etf.btc.slice(-1)[0] : null;
   const el = etf && Array.isArray(etf.eth) ? etf.eth.slice(-1)[0] : null;
@@ -62,7 +78,7 @@ function main() {
   const read = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const gauges = read("data/market-gauges.json");
-  writeFileSync("data/market-context.json", JSON.stringify(mergeContext(read("data/market-context.json"), { gauges, etf: read("data/etf-flows.json"), macro: read("data/macro-fed.json"), nowIso }), null, 2) + "\n");
+  writeFileSync("data/market-context.json", JSON.stringify(mergeContext(read("data/market-context.json"), { gauges, etf: read("data/etf-flows.json"), macro: read("data/macro-fed.json"), stats: (read("data/engine-history.json") || {}).global_stats, nowIso }), null, 2) + "\n");
   const alerts = read("data/alerts.json") || [];
   const avis = [...alerts].reverse().find((a) => a.type === "avis_du_jour");
   if (avis) writeFileSync("data/digest.json", JSON.stringify(buildDigest({ avisMessage: avis.message, gauges, nowIso }), null, 2) + "\n");

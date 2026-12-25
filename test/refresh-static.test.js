@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mergeContext, buildDigest, buildNews } from "../scripts/refresh-static.mjs";
+import { siteConfidence, mergeContext, buildDigest, buildNews } from "../scripts/refresh-static.mjs";
 const now = "2026-12-25T10:00:00Z";
 describe("refresh-static", () => {
   it("met à jour les champs mesurables et garde le jugement intact", () => {
@@ -20,6 +20,17 @@ describe("refresh-static", () => {
     expect(out.fed_policy.funds_rate_range).toBe("4.00%-4.25%");
     expect(out.fed_policy.curve_2s10s_pts).toBe(0.42);
     expect(out.fed_press).toHaveLength(1);
+  });
+  it("confiance du site, emploi et position de la Fed calculés par règle", () => {
+    expect(siteConfidence({ accuracy_strict_pct: 19.12, baseline_majority_class_pct: 45.59, total_verdicts_resolved: 136 }, now).level).toBe("faible");
+    expect(siteConfidence({ accuracy_strict_pct: 48, baseline_majority_class_pct: 45, total_verdicts_resolved: 100 }, now).level).toBe("moyenne");
+    expect(siteConfidence({ accuracy_strict_pct: 60, baseline_majority_class_pct: 45, total_verdicts_resolved: 100 }, now).level).toBe("élevée");
+    expect(siteConfidence({ accuracy_strict_pct: 60 }, now)).toBeNull();
+    const out = mergeContext({ employment_us: { unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6, last_report_date: "x" } }, { nowIso: now, macro: { fed_funds: { range: "a", stance_auto: "hawkish" }, employment_us: { reference_month: "2026-12", unemployment_rate_pct: 4.2, nonfarm_payrolls_change_k: 50, source: "s" } } });
+    expect(out.employment_us.unemployment_rate_pct).toBe(4.2);
+    expect(out.fed_policy.stance).toBe("hawkish");
+    const same = mergeContext({ employment_us: { unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6, last_report_date: "x" } }, { nowIso: now, macro: { employment_us: { reference_month: "2026-11", unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6 } } });
+    expect(same.employment_us.last_report_date).toBe("x");
   });
   it("sans données, ne casse rien et n'invente rien", () => {
     const out = mergeContext({ gold: { spot_usd_per_oz: 1 } }, { nowIso: now, gauges: {}, etf: null });
