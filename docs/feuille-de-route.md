@@ -219,3 +219,11 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
   synchronisation du relais IA. Vérifié sans suite : la page ne défile pas horizontalement à
   390 px (`documentElement.scrollWidth` = 390, identique avant/après). Tests : 689/689.
   Prochaine session : P1, P6, P8 demandent une session avec l'outil routines.
+
+### 23–25/12/2026 — session notifications, long terme, équipe de robots
+- Notifications : le Worker déployé était une ancienne version (pas de `/subscribe`, abonnement dans un secret périmé). Corrigé et redéployé depuis `aguilaradar-assistant-ia` ; test reçu app fermée le 23/12. Un envoi échoué est retenté ; `last_push_status` en KV.
+- Plus de notifications : `move-alerts.mjs` (±5 % BTC/ETH, ±10 % autres, peur/cupidité extrême 1×/7 j, max 3/passage).
+- Requêtes : `fetchRetry` (robots), `cachedJson` (site), historique des transactions en cache, pas d'appel onglet masqué.
+- Long terme v2 : plafond altcoins 30 %, santé des projets, bilan des ventes passées (ARB et Sonic : date/prix à fournir).
+- Moteur court terme : « VENTE » = direction mesurée (70 % des issues de la validation), pas un ordre ; 2 règles de retournement ajoutées le 25/12 (même score de validation, 66,4 %) ; avis du jour l'explique.
+- Équipe nommée : `docs/equipe.md`. Nouveaux robots Théo (dérivés/squeeze, vérifié sur runner le 25/12 : 0 erreur) et Camille (contexte/digest/actus auto).
