@@ -37,6 +37,16 @@ export function mergeContext(ctx, { gauges, etf, macro, stats, nowIso }) {
       ...(Number.isFinite(macro.curve_2s10s_pts) ? { curve_2s10s_pts: macro.curve_2s10s_pts } : {}), rates_source: "FRED via data/macro-fed.json (robot Fabien)" };
   }
   if (macro && macro.fed_funds && macro.fed_funds.stance_auto) out.fed_policy = { ...(out.fed_policy || {}), stance: macro.fed_funds.stance_auto, stance_source: "règle automatique : variation du taux directeur sur 6 mois (hausse = hawkish, baisse = dovish)" };
+  if (macro && macro.fed_funds && macro.fed_funds.range) {
+    const f = macro.fed_funds, st = f.stance_auto;
+    const cadre = st === "hawkish" ? "cadre restrictif, plutôt défavorable aux actifs risqués" : st === "dovish" ? "cadre d'assouplissement, plutôt favorable aux actifs risqués" : "taux stables, cadre neutre";
+    const chg = Number.isFinite(f.change_6m_pts) ? `${f.change_6m_pts > 0 ? "+" : ""}${nb(f.change_6m_pts, 2)} pt sur 6 mois` : "variation sur 6 mois indisponible";
+    const lastP = macro.fed_press && macro.fed_press[0];
+    const y = [macro.treasury_10y ? `10 ans ${nb(macro.treasury_10y.pct, 2)} %` : null, macro.treasury_2y ? `2 ans ${nb(macro.treasury_2y.pct, 2)} %` : null, Number.isFinite(macro.curve_2s10s_pts) ? `écart 10 ans - 2 ans ${macro.curve_2s10s_pts > 0 ? "+" : ""}${nb(macro.curve_2s10s_pts, 2)} pt` : null].filter(Boolean).join(", ");
+    out.fed_policy = { ...(out.fed_policy || {}),
+      resume: `Taux directeur de la Fed à ${f.range.replace(/(\d\.\d+)%/g, (m, n) => nb(Number(n), 2) + " %")} (${chg}) : ${cadre}.`,
+      note: `Relevé automatique du ${dFr(nowIso)}/${nowIso.slice(0, 4)} (FRED, robot Fabien). ${y ? y + ". " : ""}${lastP ? `Dernier communiqué de politique monétaire : « ${lastP.title} »${lastP.date ? " (" + dFr(lastP.date + "T00:00:00Z") + ")" : ""}.` : ""} Texte généré par règle à partir des chiffres : aucune analyse de ce qui est attendu par les marchés.` };
+  }
   const e = macro && macro.employment_us;
   if (e && Number.isFinite(e.unemployment_rate_pct)) {
     const cur = out.employment_us || {};

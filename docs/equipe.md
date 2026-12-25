@@ -23,7 +23,7 @@ Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je 
 | **Gaspard** | Le code ne casse pas | 890+ tests à chaque modification | `tests` | chaque push | — |
 
 Hors équipe : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min, dépôt de
-déploiement `aguilaradar-assistant-ia`). Calculés par règle (plus manuels) : emploi US (FRED, Fabien), position de la Fed (variation des taux sur 6 mois), confiance du site (réussite des verdicts vs repère naïf, Camille). Restent manuels : les textes explicatifs (`note`, `resume` de la Fed).
+déploiement `aguilaradar-assistant-ia`). Calculés par règle (plus manuels) : emploi US (FRED, Fabien), position de la Fed (variation des taux sur 6 mois), confiance du site (réussite des verdicts vs repère naïf, Camille). Les textes de la Fed (`resume`, `note`) sont générés par règle à partir des chiffres.
 
 Règles de l'équipe : jamais de chiffre inventé ; une panne se voit (Victor) ; un robot n'en modifie jamais un autre ;
 les améliorations de code se décident avec toi (je les fais quand tu le demandes, sur la base du rapport de Victor).

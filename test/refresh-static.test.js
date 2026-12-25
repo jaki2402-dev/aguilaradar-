@@ -32,6 +32,14 @@ describe("refresh-static", () => {
     const same = mergeContext({ employment_us: { unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6, last_report_date: "x" } }, { nowIso: now, macro: { employment_us: { reference_month: "2026-11", unemployment_rate_pct: 4, nonfarm_payrolls_change_k: -6 } } });
     expect(same.employment_us.last_report_date).toBe("x");
   });
+  it("texte de la Fed généré par règle à partir des chiffres", () => {
+    const out = mergeContext({ fed_policy: { resume: "vieux texte" } }, { nowIso: now, macro: { fed_funds: { range: "4.00%-4.25%", change_6m_pts: 0.5, stance_auto: "hawkish" }, treasury_10y: { pct: 5.02 }, curve_2s10s_pts: 0.17, fed_press: [{ title: "FOMC statement", date: "2026-12-09", url: "u" }] } });
+    expect(out.fed_policy.resume).toContain("4,00 %-4,25 %");
+    expect(out.fed_policy.resume).toContain("+0,50 pt sur 6 mois");
+    expect(out.fed_policy.resume).toContain("restrictif");
+    expect(out.fed_policy.note).toContain("FOMC statement");
+    expect(out.fed_policy.note).not.toContain("vieux");
+  });
   it("sans données, ne casse rien et n'invente rien", () => {
     const out = mergeContext({ gold: { spot_usd_per_oz: 1 } }, { nowIso: now, gauges: {}, etf: null });
     expect(out.gold.spot_usd_per_oz).toBe(1);
