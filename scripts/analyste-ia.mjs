@@ -46,9 +46,11 @@ export function buildMessages(facts) {
 }
 
 async function ask(token, model, messages) {
-  const r = await fetchRetry("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/json" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
+  const r = await fetchRetry("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
   if (!r.ok) throw new Error(`${model} HTTP ${r.status}`);
-  const b = await r.json();
+  const txt = await r.text();
+  let b;
+  try { b = JSON.parse(txt); } catch { throw new Error(`${model} réponse non JSON : ${txt.slice(0, 80).replace(/\s+/g, " ")}`); }
   return JSON.parse(b.choices[0].message.content);
 }
 
