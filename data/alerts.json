@@ -2936,5 +2936,14 @@
     "sentiment": "négatif",
     "message": "Peur extrême (indice 13/100). Historiquement la zone où les investisseurs patients achètent par petites tranches ; jamais tout d'un coup.",
     "source": "alternative.me /fng (Crypto Fear & Greed Index)"
+  },
+  {
+    "id": "alert-20261225-btc-mouvement",
+    "ticker_ou_theme": "BTC",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-25T02:45:11Z",
+    "sentiment": "positif",
+    "message": "BTC +5,0 % en 24 h (49 472 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
   }
 ]

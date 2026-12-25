@@ -149,8 +149,13 @@
         },
         "j3": {
           "check_at": "2026-12-25T00:16:57Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 2.3876049467497658,
+            "move_pct": 5.18,
+            "validated": true,
+            "checked_at": "2026-12-25T02:44:58Z"
+          }
         },
         "j7": {
           "check_at": "2026-12-29T00:16:57Z",
@@ -204,8 +209,13 @@
         },
         "j3": {
           "check_at": "2026-12-25T00:16:57Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.17702340158903923,
+            "move_pct": -1.35,
+            "validated": false,
+            "checked_at": "2026-12-25T02:44:58Z"
+          }
         },
         "j7": {
           "check_at": "2026-12-29T00:16:57Z",
