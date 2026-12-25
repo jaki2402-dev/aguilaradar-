@@ -1,22 +1,31 @@
-# L'équipe d'AguilaRadar (robots gratuits, zéro quota Claude)
+# L'équipe d'AguilaRadar — 12 robots gratuits, zéro quota Claude
 
-Chaque robot a un prénom pour qu'on puisse dire « Théo ne voit plus rien » ou « demande à Camille ».
-Tous tournent sur GitHub Actions ; aucun n'invente : une source injoignable = donnée absente + erreur consignée.
+Chaque robot a un prénom : « dis à Camille de… », « demande un rapport à Théo », « Victor, où en est l'équipe ? ».
+Tous tournent sur GitHub Actions (le nom du workflow sur GitHub commence par leurs prénoms). Aucun n'invente :
+une source injoignable = donnée absente + erreur consignée. **Victor est le chef** : il lit l'état de tous les autres.
 
-| Prénom | Rôle | Script / workflow | Fréquence |
-|---|---|---|---|
-| Léa | Alertes de seuil + mouvements 24 h + peur/cupidité extrême (= notifications) | `price-alerts.mjs`, `move-alerts.mjs` / `price-alerts` | 4×/jour |
-| Noé | Fil des médias | `news-feed` | 30 min |
-| Paul | Valeur du portefeuille (1 point/jour) | `portfolio-snapshot.mjs` | quotidien |
-| Inès | Résolution des verdicts échus | `resolve-due.mjs` | toutes les heures (GitHub en lance 3-4/jour) |
-| Max | Analyse technique, laboratoire du moteur, moteur long terme | `technical-favoris.mjs`, `engine-lab.mjs`, `long-term.mjs` / `technical-daily` | nuit |
-| Éva | Flux ETF BTC/ETH (Farside) | `etf-flows.mjs` | nuit |
-| Théo | Dérivés : funding, open interest, liquidations → short squeeze / longs liquidés | `derivatives.mjs` | nuit |
-| Alice | Avis du jour (consignes courtes) | `daily-avis.mjs` | nuit |
-| Camille | Contexte de marché (champs mesurables), digest, actualités | `refresh-static.mjs` | nuit |
-| Gaspard | Tests (886+) | `tests` | chaque push |
+Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je lis `data/equipe-status.json`
+(état de chaque robot, mis à jour chaque nuit par Victor) et le fichier de données du robot concerné.
 
-Hors robots : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min).
-Les champs de jugement de `market-context.json` (Fed, emploi, confiance du site) restent manuels.
-Limite connue de Théo : les liquidations OKX ne sont qu'un échantillon des ~100 plus récentes, donc un squeeze
-est un signal INDIRECT (funding + prix + open interest + échantillon), jamais une certitude.
+| Prénom | Objectif | Travail concret | Script / workflow | Fréquence | Données écrites |
+|---|---|---|---|---|---|
+| **Victor** (chef) | Que toute l'équipe tourne et s'améliore | Vérifie la fraîcheur de la donnée de chaque robot et le dernier résultat de son workflow ; notification (1/jour max) s'il y a un problème ; liste « à améliorer » (problème ≥ 2 jours = à corriger) | `chef.mjs` / nuit | nuit | `equipe-status.json`, `alerts.json` |
+| **Léa** | Te prévenir à temps | Alertes de seuil des verdicts, mouvements 24 h (BTC/ETH ±5 %, autres ±10 %), peur/cupidité extrême (1×/7 j), jauges (peur/cupidité, dominance, or, stablecoins) | `price-alerts.mjs`, `move-alerts.mjs`, `market-gauges.mjs` / price-alerts | 4×/jour | `alerts.json`, `market-gauges.json` |
+| **Noé** | Ce que disent les médias | Fil des titres crypto citant un favori ou un événement de marché, 7 jours glissants | `news-feed` | 30 min | `news-feed.json` |
+| **Paul** | Valeur du portefeuille | 1 point par jour (valeur, investi, P&L) | `portfolio-snapshot.mjs` | 4×/jour (rafraîchi) | `portfolio-history.json` |
+| **Inès** | Vérité des verdicts | Résout verdicts, horizons des opportunités et groupe témoin à l'échéance, avec le prix de l'heure | `resolve-due.mjs` | horaire (GitHub : 3-4 lancés/jour) | `verdicts.json`, `engine-history.json`… |
+| **Max** | Analyse et moteurs | Technique des favoris, laboratoire du moteur (règles, calibration, retournements), moteur long terme (ACCUMULER/CONSERVER/ALLÉGER, santé des projets) | `technical-favoris.mjs`, `engine-lab.mjs`, `long-term.mjs` / technical-daily | nuit | `technical-favoris.json`, `engine-lab.json`, `long-term.json` |
+| **Éva** | Flux ETF | Entrées/sorties nettes quotidiennes ETF bitcoin et ether (Farside) | `etf-flows.mjs` | nuit | `etf-flows.json` |
+| **Théo** | Comprendre les mouvements brutaux | Funding, open interest, liquidations (OKX) → short squeeze, longs liquidés, vendeurs nombreux ; notification si squeeze/longs liquidés. Signal indirect, jamais une certitude | `derivatives.mjs` | nuit | `derivatives.json` |
+| **Alice** | La consigne du jour | Avis du jour court : patience, achats par tranches, plafond altcoins, explication du moteur court terme, dérivés | `daily-avis.mjs` | nuit | `alerts.json` (type avis_du_jour) |
+| **Camille** | Données de contexte à jour | Remet à jour ETF, or, stablecoins, taux, Fed (via Fabien), digest et actualités sélectionnées. Ne touche pas aux champs de jugement (emploi, confiance du site, stance de la Fed) | `refresh-static.mjs` | nuit | `market-context.json`, `digest.json`, `news.json` |
+| **Fabien** | Fed et macro | Fourchette des taux directeurs, taux 2 et 10 ans, courbe 2s10s (FRED), communiqués de politique monétaire (flux officiel de la Fed), titres de presse sur la Fed ; notification pour un nouveau communiqué | `macro-fed.mjs` / price-alerts | 4×/jour | `macro-fed.json`, `alerts.json` |
+| **Gaspard** | Le code ne casse pas | 890+ tests à chaque modification | `tests` | chaque push | — |
+
+Hors équipe : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min, dépôt de
+déploiement `aguilaradar-assistant-ia`). Champs encore manuels : emploi US, « confiance du site », position (stance) de la Fed.
+
+Règles de l'équipe : jamais de chiffre inventé ; une panne se voit (Victor) ; un robot n'en modifie jamais un autre ;
+les améliorations de code se décident avec toi (je les fais quand tu le demandes, sur la base du rapport de Victor).
+Limite de Théo : les liquidations OKX ne sont qu'un échantillon des plus récentes.
+Source de vérité du registre : `scripts/lib/equipe.mjs` (un test vérifie que cette liste et le registre concordent).

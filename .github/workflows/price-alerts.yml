@@ -1,4 +1,4 @@
-name: Price alerts
+name: Léa, Paul et Fabien (alertes, portefeuille, Fed)
 
 # Alertes "seuil_technique" (verdict actif dont le prix a franchi son seuil) dans
 # data/alerts.json, jauges brutes (peur/cupidité, dominance BTC, or) dans data/market-gauges.json,
@@ -47,11 +47,14 @@ jobs:
       # passage quotidien, retardé de 3 à 5 h par GitHub, laissait l'historique 36 h sans valeur.
       - run: node scripts/portfolio-snapshot.mjs
         continue-on-error: true
+      # Fabien : Fed et macro (FRED, communiqués) — notification si nouveau communiqué de politique monétaire.
+      - run: node scripts/macro-fed.mjs
+        continue-on-error: true
       - name: Commit si quelque chose a changé
         run: |
-          git add -N data/market-gauges.json 2>/dev/null || true
+          git add -N data/market-gauges.json data/macro-fed.json 2>/dev/null || true
           RESOLVED="data/verdicts.json data/engine-history.json data/opportunities.json data/control-group.json"
-          git diff --quiet -- data/alerts.json data/market-gauges.json data/onchain-history.json data/portfolio-history.json $RESOLVED && exit 0
+          git diff --quiet -- data/alerts.json data/macro-fed.json data/market-gauges.json data/onchain-history.json data/portfolio-history.json $RESOLVED && exit 0
           for f in $RESOLVED; do python3 -m json.tool "$f" >/dev/null; done
           python3 -m json.tool data/portfolio-history.json >/dev/null
           python3 -m json.tool data/onchain-history.json >/dev/null
@@ -60,6 +63,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/alerts.json
+          [ ! -f data/macro-fed.json ] || { python3 -m json.tool data/macro-fed.json >/dev/null && git add data/macro-fed.json; }
           [ ! -f data/market-gauges.json ] || git add data/market-gauges.json
           git add data/onchain-history.json data/portfolio-history.json $RESOLVED
           git commit -m "Alertes et jauges du $(date -u "+%d/%m/%Y %Hh%M") UTC"

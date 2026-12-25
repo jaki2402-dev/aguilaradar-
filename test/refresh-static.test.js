@@ -14,6 +14,13 @@ describe("refresh-static", () => {
     expect(out.etf_flows.btc_etf_net_flow_usd).toBe(36400000);
     expect(out.last_computed_at).toBe(now);
   });
+  it("Fed : fourchette et courbe viennent de Fabien, le jugement (stance) reste", () => {
+    const out = mergeContext({ fed_policy: { stance: "hawkish", funds_rate_range: "old" } }, { nowIso: now, macro: { fed_funds: { range: "4.00%-4.25%" }, treasury_2y: { pct: 4.6 }, treasury_10y: { pct: 5.02 }, curve_2s10s_pts: 0.42, fed_press: [{ title: "t", url: "u" }] } });
+    expect(out.fed_policy.stance).toBe("hawkish");
+    expect(out.fed_policy.funds_rate_range).toBe("4.00%-4.25%");
+    expect(out.fed_policy.curve_2s10s_pts).toBe(0.42);
+    expect(out.fed_press).toHaveLength(1);
+  });
   it("sans données, ne casse rien et n'invente rien", () => {
     const out = mergeContext({ gold: { spot_usd_per_oz: 1 } }, { nowIso: now, gauges: {}, etf: null });
     expect(out.gold.spot_usd_per_oz).toBe(1);

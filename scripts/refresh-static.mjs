@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const nb = (n, d = 1) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\u202f\u00a0]/g, " ");
 const dFr = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
-export function mergeContext(ctx, { gauges, etf, nowIso }) {
+export function mergeContext(ctx, { gauges, etf, macro, nowIso }) {
   const out = JSON.parse(JSON.stringify(ctx || {}));
   const g = gauges || {};
   if (g.stablecoins && Number.isFinite(g.stablecoins.total_usd)) {
@@ -24,6 +24,12 @@ export function mergeContext(ctx, { gauges, etf, nowIso }) {
   if (g.treasury_10y && Number.isFinite(g.treasury_10y.pct)) {
     out.fed_policy = { ...(out.fed_policy || {}), treasury_yield_10y_pct: g.treasury_10y.pct };
   }
+  if (macro && macro.fed_funds && macro.fed_funds.range) {
+    out.fed_policy = { ...(out.fed_policy || {}), funds_rate_range: macro.fed_funds.range,
+      ...(macro.treasury_2y ? { treasury_yield_2y_pct: macro.treasury_2y.pct } : {}), ...(macro.treasury_10y ? { treasury_yield_10y_pct: macro.treasury_10y.pct } : {}),
+      ...(Number.isFinite(macro.curve_2s10s_pts) ? { curve_2s10s_pts: macro.curve_2s10s_pts } : {}), rates_source: "FRED via data/macro-fed.json (robot Fabien)" };
+  }
+  if (macro && Array.isArray(macro.fed_press) && macro.fed_press.length) out.fed_press = macro.fed_press.slice(0, 5);
   const bl = etf && Array.isArray(etf.btc) ? etf.btc.slice(-1)[0] : null;
   const el = etf && Array.isArray(etf.eth) ? etf.eth.slice(-1)[0] : null;
   if (bl) {
@@ -56,7 +62,7 @@ function main() {
   const read = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const gauges = read("data/market-gauges.json");
-  writeFileSync("data/market-context.json", JSON.stringify(mergeContext(read("data/market-context.json"), { gauges, etf: read("data/etf-flows.json"), nowIso }), null, 2) + "\n");
+  writeFileSync("data/market-context.json", JSON.stringify(mergeContext(read("data/market-context.json"), { gauges, etf: read("data/etf-flows.json"), macro: read("data/macro-fed.json"), nowIso }), null, 2) + "\n");
   const alerts = read("data/alerts.json") || [];
   const avis = [...alerts].reverse().find((a) => a.type === "avis_du_jour");
   if (avis) writeFileSync("data/digest.json", JSON.stringify(buildDigest({ avisMessage: avis.message, gauges, nowIso }), null, 2) + "\n");
