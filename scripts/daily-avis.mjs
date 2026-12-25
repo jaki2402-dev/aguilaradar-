@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const nb = (n, d = 0) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\u202f\u00a0]/g, " ");
 
-export function buildAvis({ snapshots, gauges, technical, longTerm, etf, deriv, nowIso }) {
+export function buildAvis({ snapshots, gauges, technical, longTerm, etf, deriv, analyse, nowIso }) {
   const snaps = (snapshots || []).filter((s) => typeof s.total_value_eur === "number");
   if (snaps.length === 0) return null;
   const last = snaps[snaps.length - 1];
@@ -59,6 +59,7 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, deriv, 
     }
     const dv = deriv && deriv.assets && deriv.assets.BTC && deriv.assets.BTC.verdict;
     if (dv && ["squeeze", "long_flush", "crowded_short"].includes(dv.code)) lines.push(`DÉRIVÉS BTC : ${dv.label}. Signal indirect : un rebond de ce type n'est pas une demande nouvelle, ne pas courir après.`);
+    if (analyse && typeof analyse.explication === "string" && analyse.explication && /^20/.test(String(analyse.updated_at || "")) && nowIso.slice(0, 10) === String(analyse.updated_at).slice(0, 10)) lines.push(`POURQUOI (IA, certitude ${analyse.certitude || "faible"}) : ${analyse.explication}`);
     if (hold.length) lines.push(`GARDER sans argent neuf : ${hold.join(", ")}.`);
     if (trim.length) lines.push(`ALLÉGER si tu as besoin de liquidités : ${trim.join(", ")}.`);
   } else {
@@ -82,7 +83,7 @@ function main() {
   if (list.some((a) => a.id === `avis-jour-${nowIso.slice(0, 10)}`)) { console.log("Avis du jour déjà écrit aujourd'hui"); return; }
   const read = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
   const hist = read("data/portfolio-history.json");
-  const entry = buildAvis({ snapshots: hist && hist.snapshots, gauges: read("data/market-gauges.json"), technical: read("data/technical-favoris.json"), longTerm: read("data/long-term.json"), etf: read("data/etf-flows.json"), deriv: read("data/derivatives.json"), nowIso });
+  const entry = buildAvis({ snapshots: hist && hist.snapshots, gauges: read("data/market-gauges.json"), technical: read("data/technical-favoris.json"), longTerm: read("data/long-term.json"), etf: read("data/etf-flows.json"), deriv: read("data/derivatives.json"), analyse: read("data/analyse-ia.json"), nowIso });
   if (!entry) { console.log("Pas de relevé de portefeuille : avis sauté"); return; }
   list.push(entry);
   writeFileSync("data/alerts.json", JSON.stringify(alerts, null, 2) + "\n");

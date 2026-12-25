@@ -1,4 +1,4 @@
-# L'équipe d'AguilaRadar — 12 robots gratuits, zéro quota Claude
+# L'équipe d'AguilaRadar — 13 robots gratuits, zéro quota Claude
 
 Chaque robot a un prénom : « dis à Camille de… », « demande un rapport à Théo », « Victor, où en est l'équipe ? ».
 Tous tournent sur GitHub Actions (le nom du workflow sur GitHub commence par leurs prénoms). Aucun n'invente :
@@ -17,6 +17,7 @@ Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je 
 | **Max** | Analyse et moteurs | Technique des favoris, laboratoire du moteur (règles, calibration, retournements), moteur long terme (ACCUMULER/CONSERVER/ALLÉGER, santé des projets) | `technical-favoris.mjs`, `engine-lab.mjs`, `long-term.mjs` / technical-daily | nuit | `technical-favoris.json`, `engine-lab.json`, `long-term.json` |
 | **Éva** | Flux ETF | Entrées/sorties nettes quotidiennes ETF bitcoin et ether (Farside) | `etf-flows.mjs` | nuit | `etf-flows.json` |
 | **Théo** | Comprendre les mouvements brutaux | Funding, open interest, liquidations (OKX) → short squeeze, longs liquidés, vendeurs nombreux ; notification si squeeze/longs liquidés. Signal indirect, jamais une certitude | `derivatives.mjs` | nuit | `derivatives.json` |
+| **Sophie** | Comprendre pourquoi le marché bouge | Analyste IA gratuite (GitHub Models, modèle OpenAI via le jeton GitHub, pas Claude) : reçoit les faits mesurés par les autres robots + 10 titres de presse, écrit 1 à 2 phrases d'explication, 3 catalyseurs, un point à surveiller, un niveau de certitude. Réponse REJETÉE si elle cite un nombre absent des faits. Marquée « rédigée par une IA, non vérifiée » | `analyste-ia.mjs` / nuit | nuit | `analyse-ia.json` |
 | **Alice** | La consigne du jour | Avis du jour court : patience, achats par tranches, plafond altcoins, explication du moteur court terme, dérivés | `daily-avis.mjs` | nuit | `alerts.json` (type avis_du_jour) |
 | **Camille** | Données de contexte à jour | Remet à jour ETF, or, stablecoins, taux, Fed (via Fabien), digest et actualités sélectionnées. Applique les règles automatiques (confiance du site, position de la Fed, emploi) ; ne réécrit jamais les textes explicatifs | `refresh-static.mjs` | nuit | `market-context.json`, `digest.json`, `news.json` |
 | **Fabien** | Fed et macro | Fourchette des taux directeurs, taux 2 et 10 ans, courbe 2s10s (FRED), communiqués de politique monétaire (flux officiel de la Fed), titres de presse sur la Fed ; notification pour un nouveau communiqué | `macro-fed.mjs` / price-alerts | 4×/jour | `macro-fed.json`, `alerts.json` |

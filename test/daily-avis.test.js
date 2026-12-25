@@ -35,6 +35,11 @@ describe("scripts/daily-avis.mjs", () => {
     expect(buildAvis({ snapshots: snaps, longTerm, deriv: sq, nowIso: "2026-12-20T09:00:00Z" }).message).toContain("DÉRIVÉS BTC : Short squeeze probable");
     expect(buildAvis({ snapshots: snaps, longTerm, deriv: { assets: { BTC: { verdict: { code: "calme" } } } }, nowIso: "2026-12-20T09:00:00Z" }).message).not.toContain("DÉRIVÉS");
   });
+  it("analyse IA du jour ajoutée, périmée ignorée", () => {
+    const an = { explication: "Rebond après liquidations.", certitude: "moyenne", updated_at: "2026-12-20T03:00:00Z" };
+    expect(buildAvis({ snapshots: snaps, longTerm, analyse: an, nowIso: "2026-12-20T09:00:00Z" }).message).toContain("POURQUOI (IA, certitude moyenne) : Rebond après liquidations.");
+    expect(buildAvis({ snapshots: snaps, longTerm, analyse: { ...an, updated_at: "2026-12-18T03:00:00Z" }, nowIso: "2026-12-20T09:00:00Z" }).message).not.toContain("POURQUOI");
+  });
   it("entrées ETF confirmées : mentionnées, l'achat par tranches reste identique", () => {
     const a = buildAvis({ snapshots: snaps, longTerm, etf: etfYes, nowIso: "2026-12-20T09:00:00Z" });
     expect(a.message).toContain("entrées confirmées");
