@@ -1,39 +1,39 @@
 {
-  "last_computed_at": "2026-12-22T21:53:00Z",
+  "last_computed_at": "2026-12-25T12:48:26Z",
   "stablecoins": {
-    "total_market_cap_usd": 278763213012,
+    "total_market_cap_usd": 278783705953,
     "dominance_pct": null,
-    "supply_trend_7d_pct": -0.74,
-    "note": "Mise à jour du 19/12/2026 : total et tendance 7 j issus du robot market-gauges (DefiLlama, stablecoins adossés au dollar, 19/12). Part de marché non recalculée.",
+    "supply_trend_7d_pct": -0.48,
+    "note": "Relevé automatique du 25/12/2026 (robot market-gauges).",
     "source": "data/market-gauges.json (DefiLlama /stablecoincharts/all)",
-    "resume": "Les stablecoins pèsent environ 278,8 Md$, en recul de 0,74 % sur 7 jours."
+    "resume": "Les stablecoins pèsent environ 278,8 Md$, en recul de 0,48 % sur 7 jours."
   },
   "employment_us": {
     "last_report_date": "2026-12-04",
-    "unemployment_rate_pct": 4.0,
+    "unemployment_rate_pct": 4,
     "nonfarm_payrolls_change_k": -6,
     "market_reaction_note": "Rapport de novembre 2026 (BLS, 4 décembre) : -6 000 emplois contre environ +86 000 attendus, taux de chômage 4,0 % (4,1 % en octobre), septembre et octobre révisés à la baisse. Prochain rapport (décembre) : vendredi 8 janvier 2027, 8h30 heure de l'Est. Réaction détaillée des marchés non vérifiée.",
     "source": "https://www.bls.gov/news.release/empsit.nr0.htm ; CNBC (attentes) ; Babypips"
   },
   "etf_flows": {
-    "period": "Bitcoin : séance du 18 décembre 2026 ; ether : séance du 17 décembre 2026",
-    "btc_etf_net_flow_usd": 12600000,
-    "eth_etf_net_flow_usd": 49200000,
-    "note": "Farside (relayé par KuCoin/BlockBeats, techbullion, crypto briefing). Bitcoin : +12,6 M$ le 18/12, fin de six séances de sorties (-1,153 Md$ du 10 au 17/12), semaine à -902,4 M$ ; décembre -1,71 Md$ sur 14 séances après -6,2 Md$ en novembre ; actifs sous gestion environ 52,5 Md$. Ether : +49,2 M$ le 17/12 (flux du 18/12 non trouvé). Séries à 3 jours d'entrées nettes consécutives : NON remplie. | 22/12 : semaine au 18/12 confirmée à -902,4 M$ (Cryptonomist) ; -5,49 Md$ sur 30 jours à mi-décembre (Crypto Briefing). Flux du 19 au 22/12 : donnée non trouvée de façon fiable.",
-    "source": "Farside Investors via kucoin.com (17/12 BTC et ETH), techbullion.com et cryptobriefing.com (18/12 BTC) ; cryptonomist.ch ; cryptobriefing.com",
-    "resume": "Les ETF bitcoin ont pris 12,6 M$ le 18 décembre après six séances de sorties (-902 M$ sur la semaine) : pas de reprise durable."
+    "period": "Bitcoin : séance du 2026-12-22 ; ether : séance du 2026-12-24",
+    "btc_etf_net_flow_usd": -85600000,
+    "eth_etf_net_flow_usd": 36400000,
+    "note": "Relevé automatique : somme BTC des 5 dernières séances -660,6 M$.",
+    "source": "Farside Investors (data/etf-flows.json)",
+    "resume": "ETF bitcoin : -85,6 M$ le 22/12 ; -661 M$ sur 5 séances."
   },
   "gold": {
-    "spot_usd_per_oz": 3598.87,
-    "note": "22/12/2026 : cours au comptant XAU/USD de 3 598,87 $ (Alpha Vantage, horodaté 22/12 21:53 par la source). Recoupement avec une 2e source de marché non fait.",
-    "source": "Alpha Vantage GOLD_SILVER_SPOT",
-    "resume": "L'or se situe à environ 3 599 $ l'once (source unique, 22/12)."
+    "spot_usd_per_oz": 3615.89,
+    "note": "25/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,25 %), pas le cours au comptant officiel.",
+    "source": "CoinGecko /simple/price : moyenne PAX Gold + Tether Gold (jetons adossés chacun à une once d'or) — approximation du cours au comptant",
+    "resume": "L'or se situe à environ 3 616 $ l'once (approximation)."
   },
   "fed_policy": {
     "funds_rate_range": "4.00%-4.25%",
     "stance": "hawkish",
     "balance_sheet_trend": "stable",
-    "treasury_yield_10y_pct": 4.88,
+    "treasury_yield_10y_pct": 5.02,
     "note": "Mise à jour manuelle du 19/12/2026 (session interactive, recherche web). Le 9 décembre 2026 la Fed a relevé son taux directeur de 25 points de base à 4,00-4,25 % (vote 12-0, deuxième hausse de 2026 après septembre, maintien en octobre) ; la médiane des projections pour fin 2027 passe à 4,6 % (4,1 % en septembre) et les marchés anticipent deux hausses de 25 pb en 2027. Inflation CPI à 3,7 % sur un an en novembre (publiée le 10/12). Taux 10 ans : 4,88 % le 11/12 (rendement Trésor officiel), 4,85 % en séance le 14/12 (AP) ; valeur du 18/12 non trouvée.",
     "resume": "La Fed a relevé son taux à 4,00-4,25 % le 9 décembre (12-0) et table sur 4,6 % fin 2027 : cadre restrictif, mauvais pour les actifs risqués."
   },
