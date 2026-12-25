@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { fetchRetry } from "./lib/fetch-retry.mjs";
 
-const MODELS = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini"];
+// [point d'accès, modèle] : API actuelle puis ancienne API (noms de modèles sans préfixe).
+const TRIES = [["https://models.github.ai/inference/chat/completions", "openai/gpt-4.1-mini"], ["https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"], ["https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"]];
 const read = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
 
 export function buildFacts({ deriv, gauges, etf, macro, feed }) {
@@ -45,12 +46,13 @@ export function buildMessages(facts) {
   ];
 }
 
-async function ask(token, model, messages) {
-  const r = await fetchRetry("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
+async function ask(token, url, model, messages) {
+  const r = await fetchRetry(url, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
   if (!r.ok) throw new Error(`${model} HTTP ${r.status}`);
+  const ct = r.headers.get("content-type") || "";
   const txt = await r.text();
   let b;
-  try { b = JSON.parse(txt); } catch { throw new Error(`${model} réponse non JSON : ${txt.slice(0, 80).replace(/\s+/g, " ")}`); }
+  try { b = JSON.parse(txt); } catch { throw new Error(`${model} réponse non JSON (${r.status} ${ct.slice(0, 30)}) : ${txt.slice(0, 80).replace(/\s+/g, " ")}`); }
   return JSON.parse(b.choices[0].message.content);
 }
 
@@ -60,9 +62,9 @@ async function main() {
   const facts = buildFacts({ deriv: read("data/derivatives.json"), gauges: read("data/market-gauges.json"), etf: read("data/etf-flows.json"), macro: read("data/macro-fed.json"), feed: read("data/news-feed.json") });
   if (facts.length < 4) { console.log("Trop peu de faits : analyse IA sautée."); return; }
   const errors = [];
-  for (const model of MODELS) {
+  for (const [url, model] of TRIES) {
     try {
-      const raw = await ask(token, model, buildMessages(facts));
+      const raw = await ask(token, url, model, buildMessages(facts));
       const ok = validate(raw, facts);
       if (!ok) { errors.push(`${model} : réponse rejetée (format ou nombre non présent dans les faits)`); continue; }
       const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
