@@ -2988,5 +2988,14 @@
     "sentiment": "négatif",
     "message": "Victor : 1 robot(s) à surveiller sur 13 : Sophie. Sophie : problème depuis 2 jours (fichier data/analyse-ia.json illisible ou sans horodatage). À corriger : dis-moi « corrige Sophie ».",
     "source": "data/equipe-status.json (robot Victor)"
+  },
+  {
+    "id": "alert-20261226-peaq-mouvement",
+    "ticker_ou_theme": "PEAQ",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-26T02:36:40Z",
+    "sentiment": "positif",
+    "message": "PEAQ +10,6 % en 24 h (0,0187 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
   }
 ]
