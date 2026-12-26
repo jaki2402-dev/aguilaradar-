@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-26T11:03:52Z",
+  "updated_at": "2026-12-26T11:08:37Z",
   "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
   "market": {
     "fear_greed": 15,
     "note": "Peur extrême : historiquement les acheteurs patients s'y renforcent par tranches, jamais en une fois."
   },
   "portfolio": {
-    "core_weight_pct": 52.1,
-    "satellite_weight_pct": 47.9,
+    "core_weight_pct": 52.9,
+    "satellite_weight_pct": 47.1,
     "satellite_cap_pct": 8,
     "satellite_total_cap_pct": 30,
     "verdict_counts": {
       "ACCUMULER": 2,
-      "CONSERVER": 9,
+      "CONSERVER": 8,
       "ALLÉGER": 3
     }
   },
@@ -40,7 +40,7 @@
       "ticker": "BTC",
       "cgId": "bitcoin",
       "role": "cœur",
-      "weight_pct": 24.8,
+      "weight_pct": 25.1,
       "verdict": "ACCUMULER",
       "reasons": [
         "repli de 48.5 % depuis le plus haut 1 an (+3)",
@@ -90,7 +90,7 @@
       "ticker": "ETH",
       "cgId": "ethereum",
       "role": "cœur",
-      "weight_pct": 27.3,
+      "weight_pct": 27.8,
       "verdict": "ACCUMULER",
       "reasons": [
         "repli de 52.6 % depuis le plus haut 1 an (+3)",
@@ -142,7 +142,7 @@
       "ticker": "FET",
       "cgId": "fetch-ai",
       "role": "satellite",
-      "weight_pct": 6.9,
+      "weight_pct": 7,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -188,7 +188,7 @@
       "ticker": "TIA",
       "cgId": "celestia",
       "role": "satellite",
-      "weight_pct": 6,
+      "weight_pct": 6.1,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -234,10 +234,10 @@
       "ticker": "LINK",
       "cgId": "chainlink",
       "role": "satellite",
-      "weight_pct": 8.8,
+      "weight_pct": 8.9,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 47.9 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 47.1 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
@@ -328,7 +328,7 @@
       "ticker": "PEAQ",
       "cgId": "peaq-2",
       "role": "satellite",
-      "weight_pct": 2.6,
+      "weight_pct": 2.7,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -377,7 +377,7 @@
       "weight_pct": 3.1,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 47.9 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 47.1 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
@@ -472,7 +472,7 @@
       "weight_pct": 2.2,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 47.9 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 47.1 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
@@ -486,55 +486,6 @@
       },
       "issued_at": "2026-12-23T10:39:59Z",
       "price_at_issue": 0.198251,
-      "btc_at_issue": 48022.3,
-      "held_back": false,
-      "horizons": {
-        "m3": {
-          "check_at": "2027-03-23T10:39:59Z",
-          "status": "pending",
-          "outcome": null
-        },
-        "m6": {
-          "check_at": "2027-06-21T10:39:59Z",
-          "status": "pending",
-          "outcome": null
-        },
-        "m12": {
-          "check_at": "2027-12-23T10:39:59Z",
-          "status": "pending",
-          "outcome": null
-        }
-      }
-    },
-    {
-      "health": {
-        "level": "À SURVEILLER",
-        "signals": [
-          "fait -29.4 points de moins que le bitcoin sur 90 jours",
-          "valeur totale 2.1 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
-        ],
-        "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
-      },
-      "ticker": "ONDO",
-      "cgId": "ondo-finance",
-      "role": "satellite",
-      "weight_pct": 1.5,
-      "verdict": "CONSERVER",
-      "reasons": [
-        "les altcoins pèsent 47.9 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
-      ],
-      "rule_v": 2,
-      "quality": "thèse validée",
-      "conviction": 5,
-      "zone_score": 9,
-      "measures": {
-        "drawdown_365d_pct": -72.8,
-        "sma200_gap_pct": -55.1,
-        "valuation_score": 9,
-        "fear_greed": 15
-      },
-      "issued_at": "2026-12-23T10:39:59Z",
-      "price_at_issue": 0.15721,
       "btc_at_issue": 48022.3,
       "held_back": false,
       "horizons": {
@@ -611,7 +562,7 @@
       "ticker": "FLUX",
       "cgId": "zelcash",
       "role": "satellite",
-      "weight_pct": 2.8,
+      "weight_pct": 2.9,
       "verdict": "ALLÉGER",
       "reasons": [
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
@@ -658,10 +609,10 @@
       "ticker": "TAO",
       "cgId": "bittensor",
       "role": "satellite",
-      "weight_pct": 5.9,
+      "weight_pct": 6,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 47.9 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 47.1 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
@@ -754,7 +705,7 @@
         "sold_on": "2026-08-02",
         "price_then_usd": 0.37982,
         "price_now_usd": 0.155817,
-        "change_since_pct": -59.0,
+        "change_since_pct": -59,
         "btc_since_pct": -21.4,
         "eth_since_pct": -14.7,
         "reading": "Vente confirmée par ton relevé (vendu 139,87 ONDO pour 46,64 €). Depuis 146 jours : ONDO -59.0 % ; BTC -21.4 % ; ETH -14.7 %. Vendre a été payant par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."

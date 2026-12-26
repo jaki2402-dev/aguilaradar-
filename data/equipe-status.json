@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T11:04:00Z",
-  "resume": "1 robot(s) à surveiller sur 14 : Sophie.",
+  "updated_at": "2026-12-26T11:08:45Z",
+  "resume": "Les 14 robots sont à jour.",
   "robots": [
     {
       "prenom": "Léa",
@@ -9,7 +9,7 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-26T09:01:30Z",
-      "age_h": 2,
+      "age_h": 2.1,
       "dernier_passage": {
         "conclusion": "success",
         "at": "2026-12-26T09:01:11Z"
@@ -24,7 +24,7 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-26T08:31:30Z",
-      "age_h": 2.5,
+      "age_h": 2.6,
       "dernier_passage": {
         "conclusion": "success",
         "at": "2026-12-26T08:31:20Z"
@@ -39,7 +39,7 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-26T09:02:36Z",
-      "age_h": 2,
+      "age_h": 2.1,
       "dernier_passage": {
         "conclusion": "success",
         "at": "2026-12-26T09:01:11Z"
@@ -66,11 +66,11 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-26T11:03:51Z",
+      "derniere_donnee": "2026-12-26T11:08:37Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -85,7 +85,7 @@
       "age_h": 31.8,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -96,11 +96,11 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-26T11:03:53Z",
+      "derniere_donnee": "2026-12-26T11:08:38Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -109,15 +109,15 @@
       "prenom": "Sophie",
       "role": "Analyste IA : explique pourquoi le marché bouge (faits mesurés + titres de presse, nombres contrôlés)",
       "workflow": "technical-daily.yml",
-      "statut": "donnee_absente",
-      "details": [
-        "fichier data/analyse-ia.json illisible ou sans horodatage"
-      ],
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2026-12-26T11:08:45Z",
+      "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
-      "jours_de_probleme": 2,
+      "jours_de_probleme": 0,
       "jour": "2026-12-26"
     },
     {
@@ -130,7 +130,7 @@
       "age_h": 8.8,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -141,11 +141,11 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-26T11:04:00Z",
+      "derniere_donnee": "2026-12-26T11:08:45Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -157,7 +157,7 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-26T09:02:36Z",
-      "age_h": 2,
+      "age_h": 2.1,
       "dernier_passage": {
         "conclusion": "success",
         "at": "2026-12-26T09:01:11Z"
@@ -173,7 +173,7 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -186,7 +186,7 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:59:28Z"
+        "at": "2026-12-26T11:04:03Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
@@ -199,13 +199,11 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-26T10:52:39Z"
+        "at": "2026-12-26T10:59:27Z"
       },
       "jours_de_probleme": 0,
       "jour": "2026-12-26"
     }
   ],
-  "a_ameliorer": [
-    "Sophie : problème depuis 2 jours (fichier data/analyse-ia.json illisible ou sans horodatage). À corriger : dis-moi « corrige Sophie »."
-  ]
+  "a_ameliorer": []
 }
