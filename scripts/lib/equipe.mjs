@@ -5,7 +5,7 @@ export const ROBOTS = [
   { prenom: "Noé", role: "Fil des médias crypto", workflow: "news-feed.yml", file: "data/news-feed.json", maxAgeH: 8 },
   { prenom: "Paul", role: "Valeur du portefeuille (1 point par jour)", workflow: "price-alerts.yml", file: "data/portfolio-history.json", at: (d) => d.snapshots?.slice(-1)[0]?.computed_at, maxAgeH: 40 },
   { prenom: "Inès", role: "Résolution des verdicts et horizons échus", workflow: "resolve-due.yml", file: null, maxAgeH: null },
-  { prenom: "Max", role: "Analyse technique, laboratoire du moteur, moteur long terme", workflow: "technical-daily.yml", file: "data/engine-lab.json", maxAgeH: 32 },
+  { prenom: "Max", role: "Analyse technique, laboratoire du moteur, moteur long terme", workflow: "technical-daily.yml", file: "data/engine-history.json", at: (d) => d.routine_health?.last_success_at, maxAgeH: 40 },
   { prenom: "Éva", role: "Flux ETF bitcoin/ether (Farside)", workflow: "technical-daily.yml", file: "data/etf-flows.json", maxAgeH: 80 },
   { prenom: "Théo", role: "Dérivés : funding, open interest, liquidations, short squeeze", workflow: "technical-daily.yml", file: "data/derivatives.json", maxAgeH: 32 },
   { prenom: "Sophie", role: "Analyste IA : explique pourquoi le marché bouge (faits mesurés + titres de presse, nombres contrôlés)", workflow: "technical-daily.yml", file: "data/analyse-ia.json", maxAgeH: 32 },
