@@ -12,6 +12,7 @@ export const ROBOTS = [
   { prenom: "Alice", role: "Avis du jour (consignes courtes)", workflow: "technical-daily.yml", file: "data/alerts.json", at: (d) => [...d].reverse().find((a) => a.type === "avis_du_jour")?.triggered_at, maxAgeH: 32 },
   { prenom: "Camille", role: "Contexte de marché (champs mesurables), digest, actualités", workflow: "technical-daily.yml", file: "data/market-context.json", at: (d) => d.last_computed_at, maxAgeH: 32 },
   { prenom: "Fabien", role: "Fed et macro : taux directeurs, courbe des taux, communiqués de la Fed", workflow: "price-alerts.yml", file: "data/macro-fed.json", maxAgeH: 14 },
+  { prenom: "Clara", role: "Rapport d'équipe quotidien : demande son compte rendu à Victor et envoie un rapport mis en page (e-mail)", workflow: "technical-daily.yml", file: "rapports/latest.html", fresh: "none", maxAgeH: null },
   { prenom: "Gaspard", role: "Tests automatiques du code", workflow: "tests.yml", file: null, maxAgeH: null },
   { prenom: "Victor", role: "Chef d'équipe : surveille tous les robots, signale les retards et pannes, propose les améliorations", workflow: "technical-daily.yml", file: "data/equipe-status.json", maxAgeH: 32 },
 ];

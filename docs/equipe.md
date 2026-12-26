@@ -1,4 +1,4 @@
-# L'équipe d'AguilaRadar — 13 robots gratuits, zéro quota Claude
+# L'équipe d'AguilaRadar — 14 robots gratuits, zéro quota Claude
 
 Chaque robot a un prénom : « dis à Camille de… », « demande un rapport à Théo », « Victor, où en est l'équipe ? ».
 Tous tournent sur GitHub Actions (le nom du workflow sur GitHub commence par leurs prénoms). Aucun n'invente :
@@ -21,6 +21,7 @@ Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je 
 | **Alice** | La consigne du jour | Avis du jour court : patience, achats par tranches, plafond altcoins, explication du moteur court terme, dérivés | `daily-avis.mjs` | nuit | `alerts.json` (type avis_du_jour) |
 | **Camille** | Données de contexte à jour | Remet à jour ETF, or, stablecoins, taux, Fed (via Fabien), digest et actualités sélectionnées. Applique les règles automatiques (confiance du site, position de la Fed, emploi) ; ne réécrit jamais les textes explicatifs | `refresh-static.mjs` | nuit | `market-context.json`, `digest.json`, `news.json` |
 | **Fabien** | Fed et macro | Fourchette des taux directeurs, taux 2 et 10 ans, courbe 2s10s (FRED), communiqués de politique monétaire (flux officiel de la Fed), titres de presse sur la Fed ; notification pour un nouveau communiqué | `macro-fed.mjs` / price-alerts | 4×/jour | `macro-fed.json`, `alerts.json` |
+| **Clara** | Te tenir informé sans que tu ouvres l'app | Demande son compte rendu à Victor, reprend l'essentiel (marché, portefeuille, avis du jour, long terme, alertes 24 h, ETF, dérivés, Fed, analyse de Sophie), crée une page mise en page (`rapports/latest.html`) et l'envoie par e-mail (Resend si clé fournie, sinon issue GitHub fermée aussitôt = e-mail de notification GitHub) | `rapport.mjs` | nuit | `rapports/` |
 | **Gaspard** | Le code ne casse pas | 890+ tests à chaque modification | `tests` | chaque push | — |
 
 Hors équipe : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min, dépôt de
