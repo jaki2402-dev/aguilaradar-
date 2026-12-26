@@ -1,15 +1,15 @@
 {
   "current_version": "v1",
   "global_stats": {
-    "last_computed_at": "2026-12-22T01:52:35Z",
+    "last_computed_at": "2026-12-26T20:28:19Z",
     "total_verdicts_issued": 152,
-    "total_verdicts_resolved": 136,
-    "accuracy_strict_pct": 19.12,
-    "coverage_pct": 47.06,
-    "baseline_majority_class_pct": 45.59,
+    "total_verdicts_resolved": 138,
+    "accuracy_strict_pct": 18.84,
+    "coverage_pct": 47.83,
+    "baseline_majority_class_pct": 44.93,
     "baseline_buy_hold_btc_pct": 18.59,
-    "f1_macro": 17.88,
-    "f1_weighted": 13.86,
+    "f1_macro": 17.58,
+    "f1_weighted": 13.95,
     "confusion_matrix": {
       "ACHAT": {
         "ACHAT": 6,
@@ -23,7 +23,7 @@
       },
       "VENTE": {
         "ACHAT": 2,
-        "ATTENTE": 0,
+        "ATTENTE": 2,
         "VENTE": 2
       }
     },
