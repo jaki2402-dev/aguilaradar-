@@ -27,7 +27,7 @@ Comment l'utiliser : donne-moi un prénom + ce que tu veux. Pour un rapport, je 
 Hors équipe : le Worker Cloudflare `aguilaradar-assistant-ia` envoie les notifications push (cron 15 min, dépôt de
 déploiement `aguilaradar-assistant-ia`). Calculés par règle (plus manuels) : emploi US (FRED, Fabien), position de la Fed (variation des taux sur 6 mois), confiance du site (réussite des verdicts vs repère naïf, Camille). Les textes de la Fed (`resume`, `note`) sont générés par règle à partir des chiffres.
 
-Règles de l'équipe : jamais de chiffre inventé ; une panne se voit (Victor) ; un robot n'en modifie jamais un autre ;
+Règles de l'équipe : une donnée est toujours jugée sur SA date réelle (pas sur l'heure d'écriture du fichier) et affichée avec un avertissement visible si elle est en retard (26/12 : ETF BTC bloqué au 22/12 sans alerte) ; jamais de chiffre inventé ; une panne se voit (Victor) ; un robot n'en modifie jamais un autre ;
 les améliorations de code se décident avec toi (je les fais quand tu le demandes, sur la base du rapport de Victor).
 Limite de Théo : les liquidations OKX ne sont qu'un échantillon des plus récentes.
 Source de vérité du registre : `scripts/lib/equipe.mjs` (un test vérifie que cette liste et le registre concordent).

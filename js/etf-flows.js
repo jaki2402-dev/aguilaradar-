@@ -17,6 +17,15 @@ function etfBarsSvg(series) {
   return `<svg class="etf-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Flux nets quotidiens"><line x1="0" y1="${mid}" x2="${w}" y2="${mid}" class="etf-axis" />${bars}</svg>`;
 }
 
+// Séances US (lun-ven) manquantes entre le dernier relevé et aujourd'hui (jour courant exclu).
+function etfMissingSessions(lastDate, now) {
+  const d = new Date(lastDate + "T00:00:00Z");
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  let n = 0;
+  for (d.setUTCDate(d.getUTCDate() + 1); d < end; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w !== 0 && w !== 6) n++; }
+  return n;
+}
+
 function etfBlock(label, series) {
   const pts = (series || []).slice(-22);
   if (pts.length < 2) return "";
@@ -24,7 +33,9 @@ function etfBlock(label, series) {
   const last = pts[pts.length - 1];
   const f = (v) => `${v > 0 ? "+" : ""}${Math.round(v * 10) / 10}`.replace(".", ",") + " M$";
   const cls = (v) => (v >= 0 ? "positive" : "negative");
-  return `<div class="etf-block"><div class="etf-head"><strong>${escapeHtml(label)}</strong>
+  const missing = etfMissingSessions(last.date, new Date());
+  const late = missing >= 2 ? `<span class="etf-late">⚠ Données en retard : dernier relevé le ${last.date.slice(8, 10)}/${last.date.slice(5, 7)}, il manque ${missing} séances (la source bloque ou n'a pas publié). Ne pas s'y fier pour aujourd'hui.</span>` : "";
+  return `<div class="etf-block"><div class="etf-head"><strong>${escapeHtml(label)}</strong>${late}
     <span class="hint">dernier jour (${last.date.slice(8, 10)}/${last.date.slice(5, 7)}) : <span class="${cls(last.net_musd)}">${escapeHtml(f(last.net_musd))}</span> · cumul ${pts.length} séances : <span class="${cls(sum)}">${escapeHtml(f(sum))}</span></span></div>
     ${etfBarsSvg(pts)}</div>`;
 }
