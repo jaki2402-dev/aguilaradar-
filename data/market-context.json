@@ -1,12 +1,12 @@
 {
-  "last_computed_at": "2026-12-26T02:18:18Z",
+  "last_computed_at": "2026-12-26T03:17:57Z",
   "stablecoins": {
-    "total_market_cap_usd": 278801289885,
+    "total_market_cap_usd": 278948944701,
     "dominance_pct": null,
-    "supply_trend_7d_pct": -0.47,
+    "supply_trend_7d_pct": 0.06,
     "note": "Relevé automatique du 26/12/2026 (robot market-gauges).",
     "source": "data/market-gauges.json (DefiLlama /stablecoincharts/all)",
-    "resume": "Les stablecoins pèsent environ 278,8 Md$, en recul de 0,47 % sur 7 jours."
+    "resume": "Les stablecoins pèsent environ 278,9 Md$, en hausse de 0,06 % sur 7 jours."
   },
   "employment_us": {
     "last_report_date": "2026-12-04",
@@ -24,10 +24,10 @@
     "resume": "ETF bitcoin : -85,6 M$ le 22/12 ; -661 M$ sur 5 séances."
   },
   "gold": {
-    "spot_usd_per_oz": 3618.25,
-    "note": "26/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,25 %), pas le cours au comptant officiel.",
+    "spot_usd_per_oz": 3617.27,
+    "note": "26/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,27 %), pas le cours au comptant officiel.",
     "source": "CoinGecko /simple/price : moyenne PAX Gold + Tether Gold (jetons adossés chacun à une once d'or) — approximation du cours au comptant",
-    "resume": "L'or se situe à environ 3 618 $ l'once (approximation)."
+    "resume": "L'or se situe à environ 3 617 $ l'once (approximation)."
   },
   "fed_policy": {
     "funds_rate_range": "4.00%-4.25%",
@@ -42,7 +42,7 @@
     "stance_source": "règle automatique : variation du taux directeur sur 6 mois (hausse = hawkish, baisse = dovish)"
   },
   "site_confidence": {
-    "last_computed_at": "2026-12-26T02:18:18Z",
+    "last_computed_at": "2026-12-26T03:17:57Z",
     "level": "faible",
     "note": "Règle automatique : réussite stricte 19,1 % sur 136 verdicts résolus, repère de la classe majoritaire 45,6 % (élevée ≥ repère + 5 pts, faible < repère − 5 pts).",
     "resume": "Confiance du site faible : 19,1 % de réussite stricte sur 136 verdicts résolus, contre 45,6 % pour le repère naïf."
