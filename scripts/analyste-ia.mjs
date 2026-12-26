@@ -47,6 +47,7 @@ export function buildMessages(facts) {
 }
 
 async function ask(token, url, model, messages) {
+  // token = clé d'API du fournisseur (GitHub ou Gemini) ; les en-têtes GitHub sont inoffensifs chez Gemini
   const r = await fetchRetry(url, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
   if (!r.ok) throw new Error(`${model} HTTP ${r.status}`);
   const ct = r.headers.get("content-type") || "";
@@ -62,9 +63,11 @@ async function main() {
   const facts = buildFacts({ deriv: read("data/derivatives.json"), gauges: read("data/market-gauges.json"), etf: read("data/etf-flows.json"), macro: read("data/macro-fed.json"), feed: read("data/news-feed.json") });
   if (facts.length < 4) { console.log("Trop peu de faits : analyse IA sautée."); return; }
   const errors = [];
-  for (const [url, model] of TRIES) {
+  const gem = process.env.GEMINI_API_KEY;
+  const tries = [...TRIES.map(([u, m]) => [u, m, token]), ...(gem ? [["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.0-flash", gem]] : [])];
+  for (const [url, model, key] of tries) {
     try {
-      const raw = await ask(token, url, model, buildMessages(facts));
+      const raw = await ask(key, url, model, buildMessages(facts));
       const ok = validate(raw, facts);
       if (!ok) { errors.push(`${model} : réponse rejetée (format ou nombre non présent dans les faits)`); continue; }
       const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -74,6 +77,6 @@ async function main() {
     } catch (e) { errors.push(String(e.message || e).slice(0, 150)); }
   }
   try { const c = await fetch("https://models.github.ai/catalog/models", { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" } }); const t = await c.text(); errors.push(`catalogue ${c.status} ${t.slice(0, 120).replace(/\s+/g, " ")}`); } catch (e) { errors.push(`catalogue : ${e.message}`); }
-  console.log("Analyse IA non produite :", errors.join(" | "));
+  console.log("Analyse IA non produite :", errors.join(" | "), gem ? "" : "(pas de clé GEMINI_API_KEY : repli indisponible)");
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
