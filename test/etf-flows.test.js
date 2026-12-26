@@ -18,3 +18,14 @@ describe("scripts/etf-flows.mjs", () => {
     expect(parseFarside("<html>blocked</html>")).toEqual({});
   });
 });
+
+import { parseSoso } from "../scripts/etf-flows.mjs";
+describe("parseSoso (repli SoSoValue)", () => {
+  it("lit des lignes datées en USD et convertit en M$", () => {
+    expect(parseSoso({ data: [{ date: "2026-12-23", totalNetInflow: 19800000 }, { date: "2026-12-22", totalNetInflow: { value: -77300000 } }] })).toEqual({ "2026-12-23": 19.8, "2026-12-22": -77.3 });
+  });
+  it("forme inattendue : rien (jamais d'invention)", () => {
+    expect(parseSoso({ foo: 1 })).toEqual({});
+    expect(parseSoso({ data: [{ date: "x", totalNetInflow: "abc" }] })).toEqual({});
+  });
+});

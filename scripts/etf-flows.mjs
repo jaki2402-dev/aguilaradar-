@@ -35,6 +35,25 @@ async function get(url) {
   return res.text();
 }
 
+// Repli officiel : API SoSoValue (clé gratuite x-soso-api-key, secret SOSOVALUE_API_KEY). Lecture défensive :
+// si la forme de la réponse ne ressemble pas à des lignes datées avec un flux net, on n'ajoute rien.
+export function parseSoso(json) {
+  const rows = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : Array.isArray(json?.data?.list) ? json.data.list : [];
+  const out = {};
+  for (const r of rows) {
+    const date = String(r.date || r.dateStr || "").slice(0, 10);
+    const raw = r.totalNetInflow ?? r.net_inflow_usd ?? r.netInflow ?? r.dailyNetInflow;
+    const v = Number(typeof raw === "object" && raw ? raw.value : raw);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(v)) out[date] = Math.abs(v) > 1e5 ? Math.round(v / 1e5) / 10 : v;
+  }
+  return out;
+}
+async function soso(type, key) {
+  const res = await fetch("https://api.sosovalue.xyz/openapi/v2/etf/historicalInflowChart", { method: "POST", headers: { "content-type": "application/json", "x-soso-api-key": key }, body: JSON.stringify({ type }) });
+  if (!res.ok) throw new Error(`SoSoValue ${type} ${res.status}`);
+  return parseSoso(await res.json());
+}
+
 async function main() {
   const file = "data/etf-flows.json";
   if (!existsSync(file)) return;
@@ -47,7 +66,15 @@ async function main() {
       d[key] = r.series;
       total += r.added;
     } catch (e) {
-      console.log(`Flux ETF ${key} non mis à jour :`, e.message);
+      console.log(`Flux ETF ${key} : Farside indisponible (${e.message}).`);
+      const sk = process.env.SOSOVALUE_API_KEY;
+      if (!sk) { console.log("Pas de clé SOSOVALUE_API_KEY : repli SoSoValue indisponible."); continue; }
+      try {
+        const r = mergeSeries(d[key], await soso(key === "btc" ? "us-btc-spot" : "us-eth-spot", sk));
+        d[key] = r.series;
+        total += r.added;
+        console.log(`Flux ETF ${key} : ${r.added} jour(s) via SoSoValue.`);
+      } catch (e2) { console.log(`Flux ETF ${key} non mis à jour :`, e2.message); }
     }
   }
   if (total > 0) {

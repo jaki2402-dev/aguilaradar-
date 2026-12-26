@@ -52,6 +52,8 @@ jobs:
         continue-on-error: true
       # Flux ETF jour par jour (Farside) : ajout seulement, page bloquée = rien de modifié.
       - run: node scripts/etf-flows.mjs
+        env:
+          SOSOVALUE_API_KEY: ${{ secrets.SOSOVALUE_API_KEY }}
         continue-on-error: true
       # Avis du jour : après long-term et etf-flows, dont il lit les fichiers.
       - run: node scripts/derivatives.mjs
