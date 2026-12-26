@@ -1,10 +1,10 @@
 {
-  "last_computed_at": "2026-12-25T23:39:00Z",
+  "last_computed_at": "2026-12-26T02:18:18Z",
   "stablecoins": {
     "total_market_cap_usd": 278801289885,
     "dominance_pct": null,
     "supply_trend_7d_pct": -0.47,
-    "note": "Relevé automatique du 25/12/2026 (robot market-gauges).",
+    "note": "Relevé automatique du 26/12/2026 (robot market-gauges).",
     "source": "data/market-gauges.json (DefiLlama /stablecoincharts/all)",
     "resume": "Les stablecoins pèsent environ 278,8 Md$, en recul de 0,47 % sur 7 jours."
   },
@@ -25,7 +25,7 @@
   },
   "gold": {
     "spot_usd_per_oz": 3618.25,
-    "note": "25/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,25 %), pas le cours au comptant officiel.",
+    "note": "26/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,25 %), pas le cours au comptant officiel.",
     "source": "CoinGecko /simple/price : moyenne PAX Gold + Tether Gold (jetons adossés chacun à une once d'or) — approximation du cours au comptant",
     "resume": "L'or se situe à environ 3 618 $ l'once (approximation)."
   },
@@ -34,7 +34,7 @@
     "stance": "hawkish",
     "balance_sheet_trend": "stable",
     "treasury_yield_10y_pct": 5.02,
-    "note": "Relevé automatique du 25/12/2026 (FRED, robot Fabien). 10 ans 5,02 %, 2 ans 4,85 %, écart 10 ans - 2 ans +0,17 pt. Dernier communiqué de politique monétaire : « Federal Reserve issues FOMC statement » (09/12). Texte généré par règle à partir des chiffres : aucune analyse de ce qui est attendu par les marchés.",
+    "note": "Relevé automatique du 26/12/2026 (FRED, robot Fabien). 10 ans 5,02 %, 2 ans 4,85 %, écart 10 ans - 2 ans +0,17 pt. Dernier communiqué de politique monétaire : « Federal Reserve issues FOMC statement » (09/12). Texte généré par règle à partir des chiffres : aucune analyse de ce qui est attendu par les marchés.",
     "resume": "Taux directeur de la Fed à 4,00 %-4,25 % (+0,50 pt sur 6 mois) : cadre restrictif, plutôt défavorable aux actifs risqués.",
     "treasury_yield_2y_pct": 4.85,
     "curve_2s10s_pts": 0.17,
@@ -42,7 +42,7 @@
     "stance_source": "règle automatique : variation du taux directeur sur 6 mois (hausse = hawkish, baisse = dovish)"
   },
   "site_confidence": {
-    "last_computed_at": "2026-12-25T23:39:00Z",
+    "last_computed_at": "2026-12-26T02:18:18Z",
     "level": "faible",
     "note": "Règle automatique : réussite stricte 19,1 % sur 136 verdicts résolus, repère de la classe majoritaire 45,6 % (élevée ≥ repère + 5 pts, faible < repère − 5 pts).",
     "resume": "Confiance du site faible : 19,1 % de réussite stricte sur 136 verdicts résolus, contre 45,6 % pour le repère naïf."
