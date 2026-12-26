@@ -119,14 +119,13 @@ function main() {
   try { gauges = JSON.parse(readFileSync("data/market-gauges.json", "utf8")); } catch { /* optionnel */ }
   const regime = regimeFromFearGreed(gauges.fear_greed && gauges.fear_greed.value);
   const fresh = selectEmissions({ verdicts, technical, favoris: loadFavoris(), regime, nowIso });
-  if (!fresh.length) { console.log("Aucun verdict à émettre."); return; }
   // Un id ne doit jamais exister deux fois (relance le même jour).
   const ids = new Set(verdicts.map((v) => v.id));
   const toAdd = fresh.filter((v) => !ids.has(v.id));
-  writeFileSync("data/verdicts.json", JSON.stringify([...verdicts, ...toAdd], null, 2) + "\n");
+  if (toAdd.length) writeFileSync("data/verdicts.json", JSON.stringify([...verdicts, ...toAdd], null, 2) + "\n");
   // routine_health : « dernier cycle réussi » = ce robot (le site s'en sert pour la fraîcheur).
   const hist = JSON.parse(readFileSync("data/engine-history.json", "utf8"));
-  hist.routine_health = { ...(hist.routine_health || {}), last_success_at: nowIso, consecutive_failures: 0, last_failure_reason: `Émission automatique (GitHub Action emit-verdicts, sans IA) : ${toAdd.length} verdict(s) émis (${toAdd.map((v) => v.ticker).join(", ")}).` };
+  hist.routine_health = { ...(hist.routine_health || {}), last_success_at: nowIso, consecutive_failures: 0, last_failure_reason: `Émission automatique (GitHub Action emit-verdicts, sans IA) : ${toAdd.length ? `${toAdd.length} verdict(s) émis (${toAdd.map((v) => v.ticker).join(", ")})` : "aucun verdict à émettre ce soir (chaque favori attend l'échéance de son verdict en cours)"}.` };
   writeFileSync("data/engine-history.json", JSON.stringify(hist, null, 2) + "\n");
   console.log(`Émis : ${toAdd.map((v) => `${v.ticker} ${v.verdict}`).join(", ")}`);
 }
