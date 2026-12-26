@@ -697,7 +697,7 @@
     }
   ],
   "past_decisions": {
-    "note": "Bilan de tes ventes passées : ce que serait devenu l'argent si tu n'avais pas vendu, comparé à BTC/ETH. Trois cas, périodes de 17 à 30 jours et dates approximatives pour ARB et Sonic : ce n'est pas une preuve que ta méthode marche ou non.",
+    "note": "Bilan de tes ventes passées (dates et quantités issues de tes relevés du 26/12/2026) : ce que serait devenu l'argent si tu n'avais pas vendu, comparé à BTC/ETH. Prix du jour à 00:00 UTC (CoinGecko), pas tes prix exacts. ONDO revendu le 26/12 (pas de recul) ; plusieurs périodes courtes : ce n'est pas une preuve que ta méthode marche ou non.",
     "items": [
       {
         "ticker": "LPT",
@@ -711,23 +711,53 @@
       },
       {
         "ticker": "ARB",
-        "sold_on": "2026-11-25",
-        "price_then_usd": 0.1103,
-        "price_now_usd": 0.1087,
-        "change_since_pct": -1.5,
-        "btc_since_pct": -16.8,
-        "eth_since_pct": -5.2,
-        "reading": "Sur 30 jours, vendre ARB pour BTC/ETH n'a PAS été payant : ARB -1,5 %, BTC -16,8 %, ETH -5,2 %. Date approximative (il y a 1 mois, 25/11) et prix du jour à 00:00 UTC, pas ton heure ni ton prix exacts."
+        "sold_on": "2026-09-05",
+        "price_then_usd": 0.13177,
+        "price_now_usd": 0.106486,
+        "change_since_pct": -19.2,
+        "btc_since_pct": -38.1,
+        "eth_since_pct": -35.9,
+        "reading": "Vente confirmée par ton relevé (vendu 433,17 ARB pour 50,81 €). Depuis 112 jours : ARB -19.2 % ; BTC -38.1 % ; ETH -35.9 %. Vendre a été PAS payant par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."
+      },
+      {
+        "ticker": "ARB",
+        "sold_on": "2026-12-11",
+        "price_then_usd": 0.09706,
+        "price_now_usd": 0.106486,
+        "change_since_pct": 9.7,
+        "btc_since_pct": 5.1,
+        "eth_since_pct": 8.6,
+        "reading": "Vente confirmée par ton relevé (vendu 848,08 ARB pour 75,02 €). Depuis 15 jours : ARB +9.7 % ; BTC +5.1 % ; ETH +8.6 %. Vendre a été PAS payant par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."
       },
       {
         "ticker": "S (ex-FTM)",
-        "sold_on": "2026-11-25",
-        "price_then_usd": 0.02745,
-        "price_now_usd": 0.02626,
-        "change_since_pct": -4.3,
-        "btc_since_pct": -16.8,
-        "eth_since_pct": -5.2,
-        "reading": "Sur 30 jours, vendre Sonic pour BTC/ETH n'a PAS été payant : S -4,3 %, BTC -16,8 %, ETH -5,2 %. Date approximative (25/11) et prix du jour à 00:00 UTC. Ce que ça montre : sur un mois de forte baisse, le cœur BTC/ETH a baissé plus que ces altcoins ; ce n'est pas une preuve contre ta décision de couper un projet sans preuve de solidité."
+        "sold_on": "2026-06-20",
+        "price_then_usd": 0.03074,
+        "price_now_usd": 0.026001,
+        "change_since_pct": -15.4,
+        "btc_since_pct": -22.3,
+        "eth_since_pct": -7.9,
+        "reading": "Vente confirmée par ton relevé (vendu 3 993,73 S pour 97,28 €). Depuis 189 jours : S -15.4 % ; BTC -22.3 % ; ETH -7.9 %. Vendre a été mitigé par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."
+      },
+      {
+        "ticker": "ONDO",
+        "sold_on": "2026-05-15",
+        "price_then_usd": 0.38736,
+        "price_now_usd": 0.155817,
+        "change_since_pct": -59.8,
+        "btc_since_pct": -39.2,
+        "eth_since_pct": -31.1,
+        "reading": "Vente confirmée par ton relevé (vendu 161,44 ONDO pour 50 €). Depuis 225 jours : ONDO -59.8 % ; BTC -39.2 % ; ETH -31.1 %. Vendre a été payant par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."
+      },
+      {
+        "ticker": "ONDO",
+        "sold_on": "2026-08-02",
+        "price_then_usd": 0.37982,
+        "price_now_usd": 0.155817,
+        "change_since_pct": -59.0,
+        "btc_since_pct": -21.4,
+        "eth_since_pct": -14.7,
+        "reading": "Vente confirmée par ton relevé (vendu 139,87 ONDO pour 46,64 €). Depuis 146 jours : ONDO -59.0 % ; BTC -21.4 % ; ETH -14.7 %. Vendre a été payant par rapport à garder le titre ou à acheter BTC/ETH. Prix du jour à 00:00 UTC (pas ton heure exacte) ; une seule période, pas une preuve de méthode."
       }
     ]
   }
