@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T12:00:00Z",
+  "updated_at": "2026-12-26T16:30:00Z",
   "unit": "M$ (millions de dollars, flux nets quotidiens)",
   "source": "Farside Investors (farside.co.uk/btc, /eth, /bitcoin-etf-flow-all-data)",
-  "note": "Seuls BTC et ETH ont des ETF américains au comptant parmi tes favoris : les autres n'ont pas de flux d'entrées/sorties publiés gratuitement. Séances de bourse US uniquement (pas de week-end). ETH : 01-02/12 non relevés. Rattrapage manuel du 26/12 (la source Farside bloque le robot sur la page BTC, erreur 403) : BTC 22/12 corrigé à -77,3 M$ (relevé préliminaire -85,6) et 23/12 = +19,8 M$, d'après des articles citant Farside (crypto.news, cryptobriefing, primexbt, rootdata). BTC 24/12 : séance écourtée, chiffre non confirmé, donc absent.",
+  "note": "Seuls BTC et ETH ont des ETF américains au comptant parmi tes favoris : les autres n'ont pas de flux d'entrées/sorties publiés gratuitement. Séances de bourse US uniquement (pas de week-end). ETH : 01-02/12 non relevés. Rattrapage manuel du 26/12 (la source Farside bloque le robot sur la page BTC, erreur 403) : BTC 22/12 corrigé à -77,3 M$ (relevé préliminaire -85,6) et 23/12 = +19,8 M$, d'après des articles citant Farside (crypto.news, cryptobriefing, primexbt, rootdata). BTC 24/12 = +281,7 M$ (lecture directe de la page Farside par Claude, source unique).",
   "btc": [
     {
       "date": "2026-12-01",
@@ -71,6 +71,10 @@
     {
       "date": "2026-12-23",
       "net_musd": 19.8
+    },
+    {
+      "date": "2026-12-24",
+      "net_musd": 281.7
     }
   ],
   "eth": [
