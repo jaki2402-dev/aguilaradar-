@@ -69,7 +69,7 @@ async function main() {
     try {
       const raw = await ask(key, url, model, buildMessages(facts));
       const ok = validate(raw, facts);
-      if (!ok) { errors.push(`${model} : réponse rejetée (format ou nombre non présent dans les faits)`); continue; }
+      if (!ok) { const fn = new Set(nums(facts.join(" | ").replace(/\d{4}-\d{2}-\d{2}/g, " "))); const bad = nums([raw && raw.explication, ...((raw && raw.catalyseurs) || []), raw && raw.a_surveiller].join(" ")).filter((n) => !fn.has(n) && !/^20(2[5-9])$/.test(n)); errors.push(`${model} : réponse rejetée (${raw && typeof raw.explication === "string" ? "nombres hors faits : " + bad.slice(0, 6).join(",") : "format"})`); continue; }
       const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
       writeFileSync("data/analyse-ia.json", JSON.stringify({ updated_at: nowIso, modele: model, avertissement: "Rédigé par un modèle d'IA automatique à partir de faits mesurés par les robots ; non vérifié par un humain. Les nombres cités sont contrôlés, pas le raisonnement.", ...ok, faits_utilises: facts.length, errors }, null, 2) + "\n");
       console.log(`Analyse IA (${model}) : ${ok.explication}`);
