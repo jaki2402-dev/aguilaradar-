@@ -67,9 +67,18 @@ async function main() {
   const tries = [...TRIES.map(([u, m]) => [u, m, token]), ...(gem ? [["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.0-flash", gem]] : []), ["https://text.pollinations.ai/openai", "openai", null]];
   for (const [url, model, key] of tries) {
     try {
-      const raw = await ask(key, url, model, buildMessages(facts));
-      const ok = validate(raw, facts);
-      if (!ok) { const fn = new Set(nums(facts.join(" | ").replace(/\d{4}-\d{2}-\d{2}/g, " "))); const bad = nums([raw && raw.explication, ...((raw && raw.catalyseurs) || []), raw && raw.a_surveiller].join(" ")).filter((n) => !fn.has(n) && !/^20(2[5-9])$/.test(n)); errors.push(`${model} : réponse rejetée (${raw && typeof raw.explication === "string" ? "nombres hors faits : " + bad.slice(0, 6).join(",") : "format"})`); continue; }
+      const msgs = buildMessages(facts);
+      let raw = await ask(key, url, model, msgs);
+      let ok = validate(raw, facts);
+      if (!ok && raw && typeof raw.explication === "string") {
+        // 2e chance : on cite les nombres refusés et on demande de réécrire sans aucun nombre hors faits.
+        const fn = new Set(nums(facts.join(" | ").replace(/\d{4}-\d{2}-\d{2}/g, " ")));
+        const bad = nums([raw.explication, ...(raw.catalyseurs || []), raw.a_surveiller].join(" ")).filter((n) => !fn.has(n) && !/^20(2[5-9])$/.test(n));
+        msgs.push({ role: "assistant", content: JSON.stringify(raw) }, { role: "user", content: `Ta réponse contient des nombres absents des faits (${bad.join(", ")}). Réécris la même analyse en JSON sans aucun nombre, date ou « points de base » qui ne soit pas recopié tel quel des faits.` });
+        raw = await ask(key, url, model, msgs);
+        ok = validate(raw, facts);
+        if (!ok) { const bad2 = nums([raw && raw.explication, ...((raw && raw.catalyseurs) || []), raw && raw.a_surveiller].join(" ")).filter((n) => !fn.has(n) && !/^20(2[5-9])$/.test(n)); errors.push(`${model} : rejetée 2 fois (nombres hors faits : ${bad2.slice(0, 6).join(",")})`); continue; }
+      } else if (!ok) { errors.push(`${model} : réponse rejetée (format)`); continue; }
       const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
       writeFileSync("data/analyse-ia.json", JSON.stringify({ updated_at: nowIso, modele: model, avertissement: "Rédigé par un modèle d'IA automatique à partir de faits mesurés par les robots ; non vérifié par un humain. Les nombres cités sont contrôlés, pas le raisonnement.", ...ok, faits_utilises: facts.length, errors }, null, 2) + "\n");
       console.log(`Analyse IA (${model}) : ${ok.explication}`);
