@@ -48,7 +48,7 @@ export function buildMessages(facts) {
 
 async function ask(token, url, model, messages) {
   // token = clé d'API du fournisseur (GitHub ou Gemini) ; les en-têtes GitHub sont inoffensifs chez Gemini
-  const r = await fetchRetry(url, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
+  const r = await fetchRetry(url, { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}), accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 500, response_format: { type: "json_object" } }) });
   if (!r.ok) throw new Error(`${model} HTTP ${r.status}`);
   const ct = r.headers.get("content-type") || "";
   const txt = await r.text();
@@ -64,7 +64,7 @@ async function main() {
   if (facts.length < 4) { console.log("Trop peu de faits : analyse IA sautée."); return; }
   const errors = [];
   const gem = process.env.GEMINI_API_KEY;
-  const tries = [...TRIES.map(([u, m]) => [u, m, token]), ...(gem ? [["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.0-flash", gem]] : [])];
+  const tries = [...TRIES.map(([u, m]) => [u, m, token]), ...(gem ? [["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.0-flash", gem]] : []), ["https://text.pollinations.ai/openai", "openai", null]];
   for (const [url, model, key] of tries) {
     try {
       const raw = await ask(key, url, model, buildMessages(facts));
