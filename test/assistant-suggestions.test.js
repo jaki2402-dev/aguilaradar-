@@ -30,3 +30,34 @@ describe("Victor — suggestions du moment", () => {
     expect(a).not.toEqual(b);
   });
 });
+
+describe("Victor — ne détourne jamais une question d'investissement", () => {
+  const dom = loadPage(["assistant.js"]);
+  const t = (q) => dom.window.isTeamQuestion(q);
+
+  it("questions d'investissement en texte libre : pas du tout une question d'équipe", () => {
+    expect(t("J'hésite entre Worldcoin et Render, lequel recharger ? Quel rapport risque/rendement ?")).toBe(false);
+    expect(t("Mes prix sont-ils à jour pour INJ ? Je veux recharger 100 € au max")).toBe(false);
+    expect(t("Paul dit que le marché va retourner, qu'en penses-tu ?")).toBe(false);
+    expect(t("Je veux le rapport complet sur mon portefeuille, qu'est-ce que je risque ?")).toBe(false);
+  });
+  it("questions sur l'équipe : reconnues", () => {
+    expect(t("Où en est l'équipe de robots ?")).toBe(true);
+    expect(t("Sophie a un souci ?")).toBe(true);
+    expect(t("Équipe : tout est à jour ?")).toBe(true);
+    expect(t("Est-ce que Max a un souci, le robot ?")).toBe(true);
+  });
+});
+
+describe("Victor — comprend le texte libre, pas seulement des questions", () => {
+  const dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "search.js", "assistant.js"]);
+  const m = (q) => dom.window.detectResponseMode(q);
+  it("une hésitation entre deux projets est une comparaison, même sans point d'interrogation ni 2e actif suivi", () => {
+    expect(m("J'hésite entre INJ et Worldcoin pour mes 100 € de la semaine")).toBe("comparison");
+    expect(m("je prendrais LINK plutôt que JUP mais je doute")).toBe("comparison");
+    expect(m("Lequel recharger en ce moment")).toBe("comparison");
+  });
+  it("une phrase d'intention reste une allocation", () => {
+    expect(m("Je pense recharger LINK demain")).toBe("allocation");
+  });
+});

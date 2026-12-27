@@ -47,7 +47,16 @@ async function ensureEquipe() {
   try { chatEquipe = await loadJson(DATA_URLS.equipeStatus); } catch (e) { chatEquipe = null; }
   return chatEquipe;
 }
-const EQUIPE_INTENT_RE = /(équipe|equipe|robot|victor|sophie|théo|theo|camille|fabien|clara|léa|lea|noé|noe|paul|inès|ines|max\b|éva|eva\b|alice|gaspard|en retard|en panne|rapport|tout fonctionne|tout est à jour|à jour\b)/i;
+// Détecte une question SUR L'ÉQUIPE de robots, rien d'autre : "rapport risque/rendement", "à jour",
+// "max" (maximum) ou un prénom courant ne suffisent jamais (ça détournerait de vraies questions
+// d'investissement vers le compte rendu des robots).
+const EQUIPE_STRONG_RE = /(?<![\p{L}])(équipe|equipe|robots?|victor|sophie|théo|theo|camille|fabien|clara|gaspard)(?![\p{L}])/iu;
+const EQUIPE_SHORTNAME_RE = /(?<![\p{L}])(léa|lea|noé|noe|paul|inès|ines|max|éva|eva|alice)(?![\p{L}])/iu;
+const EQUIPE_STATE_RE = /(en retard|en panne|souci|problème|probleme|bug|tout est ok|tout va bien|à jour|a jour|fonctionne|marche)/iu;
+function isTeamQuestion(question) {
+  if (EQUIPE_STRONG_RE.test(question)) return true;
+  return EQUIPE_SHORTNAME_RE.test(question) && EQUIPE_STATE_RE.test(question) && /(?<![\p{L}])(robot|équipe|equipe|souci|retard|panne|statut|état|etat)(?![\p{L}])/iu.test(question);
+}
 
 // Réponse locale sourcée sur l'état de l'équipe : jamais inventée, lue telle quelle dans equipe-status.json.
 function answerTeamQuestion(question) {
@@ -160,6 +169,7 @@ function countDistinctAssetMentions(text) {
 // plus attractive ?" a réellement pris ce chemin. CHAT_INTENTS (plus bas, filet de repli
 // keyword-only) contenait déjà "acheter" — l'absence ici était une vraie incohérence entre les
 // deux listes, pas un choix délibéré.
+const HESITATION_RE = /(hésit\w*|hesit\w*|entre\s.+\s(et|ou)\s|plutôt que|plutot que|\bvs\b|versus|lequel|laquelle|ou bien|départager|departager|choisir entre|arbitr\w*)/iu;
 const ALLOCATION_INTENT_RE = /\b(recharge\w*|renforce\w*|placer|replacer|investir|ajouter|allou\w*|mettre|achet\w*)\b/i;
 const THESIS_INTENT_RE = /\bthèses?\b|\bthese\b|\bthesis\b/i;
 
@@ -201,6 +211,10 @@ function detectResponseMode(question) {
   const text = question || "";
   if (THESIS_INTENT_RE.test(text)) return "thesis";
   if (countDistinctAssetMentions(text) >= 2) return "comparison";
+  // Phrase d'hésitation ou de choix ("j'hésite entre X et Y", "X plutôt que Y", "lequel recharger") :
+  // toujours une comparaison, même si un seul des projets est suivi par le radar — l'IA voit les 15
+  // verdicts/thèses et traite l'autre projet comme un actif hors radar au lieu de l'ignorer.
+  if (HESITATION_RE.test(text)) return "comparison";
   if (ALLOCATION_INTENT_RE.test(text)) return "allocation";
   if (PORTFOLIO_INTENT_RE.test(text)) return "portfolio";
   if (isMarketWideQuestion(text)) return "market";
@@ -997,7 +1011,7 @@ async function answerQuestion(question) {
   const norm = question.toLowerCase();
 
   // Questions sur l'équipe de robots : Victor répond depuis son compte rendu, sans passer par l'IA.
-  if (EQUIPE_INTENT_RE.test(question) && !findAssetMention(question)) {
+  if (isTeamQuestion(question) && !findAssetMention(question)) {
     const team = answerTeamQuestion(question);
     if (team) return team;
   }
