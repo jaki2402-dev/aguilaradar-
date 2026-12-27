@@ -1501,3 +1501,19 @@ nav.tabs button[data-tab="assistant"].active { background: rgba(242,119,179,0.13
 .etf-chart .etf-axis { stroke: var(--text-faint, #7e8ba3); stroke-width: 0.6; opacity: 0.5; }
 
 .etf-card .etf-late { color: #ffb347; font-size: 0.85rem; font-weight: 600; }
+
+/* ---- Passe design mobile (27/12/2026) : lisibilité d'abord ---- */
+@media (max-width: 767px) {
+  /* En-tête compact : logo + 3 boutons sur UNE ligne, état des données dessous (avant : ~170 px perdus). */
+  header.site-header { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  header.site-header .meta { grid-column: 1 / -1; grid-row: 2; text-align: left; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.7rem; line-height: 1.4; }
+  header.site-header .header-actions { grid-column: 2; grid-row: 1; gap: 6px; }
+  .design-settings-btn, .refresh-btn, .notif-bell-btn { width: 34px; height: 34px; }
+  /* Suggestions de Victor : une seule ligne défilante au lieu d'un mur de boutons. */
+  .chat-suggestions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-right: -16px; padding-right: 16px; }
+  .chat-suggestions::-webkit-scrollbar { display: none; }
+  .chat-suggestion-chip { flex: 0 0 auto; white-space: nowrap; }
+}
+/* Les planètes du fond ne doivent jamais passer derrière un texte : cartes légèrement floutées. */
+.card, .insight-card, .stat-card { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.avis-du-jour-card { background: rgba(14, 20, 28, 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }

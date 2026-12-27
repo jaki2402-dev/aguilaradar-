@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.json" />
-<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<link rel="stylesheet" href="css/style.css?v=20261227b" />
 </head>
 <body>
 
@@ -146,7 +146,7 @@
         </div>
       </div>
       <div class="empty-state">
-        Routine programmée toutes les 2h (déjà active). Dernière analyse, alertes en cours et résumé du moteur se mettent à jour automatiquement ici après chaque passage.
+        Les robots tournent automatiquement (cycle profond toutes les 8 h). Dernière analyse, alertes en cours et résumé du moteur se mettent à jour automatiquement ici après chaque passage.
       </div>
 
       <details class="accueil-section" open>
@@ -249,9 +249,9 @@
     <section id="tab-portfolio" class="tab-panel">
       <div class="section-head">
         <div class="section-icon section-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
-        <h2>Mon portefeuille <span class="tag">Portefeuille fictif — simulation</span></h2>
+        <h2>Mon portefeuille <span class="tag">saisi à la main</span></h2>
       </div>
-      <p class="section-sub">Quantités et capital investi saisis manuellement (data/portfolio.json) — valeur, latent et P&amp;L recalculés en direct depuis les prix live, jamais stockés. Le conseil par actif reprend le dernier verdict du moteur pour cet actif, pas un avis distinct.</p>
+      <p class="section-sub">Tes quantités et ton capital investi, saisis à la main. Valeur, latent et P&amp;L sont recalculés en direct avec les prix du moment. Le conseil par actif reprend le dernier verdict du moteur pour cet actif, pas un avis distinct.</p>
       <div id="etf-flows-body" style="margin-bottom: 16px;"></div>
       <div id="long-term-body" style="margin-bottom: 16px;"></div>
       <div id="portfolio-totals"></div>
@@ -530,7 +530,7 @@
         <div class="section-icon section-icon--coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
         <h2>Notifications</h2>
       </div>
-      <p class="section-sub">Générées par le cycle d'analyse (toutes les 2h) : seuils techniques franchis, actualités macro/géopolitiques ou sur un favori jugées significatives, et opportunités fortes — toujours avec le signal et le pourquoi.</p>
+      <p class="section-sub">Générées par le cycle d'analyse (cycle profond toutes les 8 h) : seuils techniques franchis, actualités macro/géopolitiques ou sur un favori jugées significatives, et opportunités fortes — toujours avec le signal et le pourquoi.</p>
       <div class="notif-permission-card" id="notif-permission-card"></div>
       <div class="notif-permission-card" id="push-section"></div>
       <div id="notifications-body"></div>
@@ -541,7 +541,7 @@
         <div class="section-icon section-icon--rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
         <h2>Victor <span class="hint">chef d'équipe</span></h2>
       </div>
-      <p class="section-sub">Victor dirige les robots du radar et te répond à partir de leurs dernières analyses (résumé, verdicts, opportunités, alertes, contexte marché, état de l'équipe) — jamais une conversation libre : toujours ancré dans de vraies données du site.</p>
+      <p class="section-sub">Écris-lui comme à un conseiller : une question, une hésitation entre deux projets, un doute. Il répond à partir des données du radar et te dit franchement ce qui manque.</p>
       <div class="chat-suggestions" id="chat-suggestions"></div>
       <div class="chat-log" id="chat-log"></div>
       <form id="chat-form" class="chat-input-bar">
@@ -593,7 +593,7 @@
 <script src="js/long-term.js?v=20261223a"></script>
 <script src="js/etf-flows.js?v=20261227a"></script>
 <script src="js/notify.js?v=20261222a"></script>
-<script src="js/assistant.js?v=20261227f"></script>
+<script src="js/assistant.js?v=20261227g"></script>
 <script src="js/auth.js?v=20260824i"></script>
 </body>
 </html>

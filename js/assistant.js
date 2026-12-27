@@ -1190,7 +1190,7 @@ function initAssistant() {
   Promise.all([ensureChatData(), ensureEquipe()]).then(renderChatSuggestions).catch(() => {});
   appendChatMessage(
     "assistant",
-    "Salut, c'est Victor, le chef d'équipe des robots du radar. Je réponds à partir des dernières analyses calculées par le radar (mises à jour toutes les 2h) — pose une question sur le marché, un actif suivi, les opportunités ou les dernières alertes. Sur un actif précis, j'ajoute aussi des indicateurs techniques (RSI, tendance, volume) calculés en direct, pas seulement le dernier verdict. Et si tu nommes un actif que je ne suis pas, je vais quand même chercher son prix en direct sur CoinGecko plutôt que de te renvoyer vers la recherche. Je peux aussi analyser ton portefeuille (valeur, P&L, avis par position) — demande-moi \"comment va mon portefeuille ?\"."
+    "Salut, c'est Victor, le chef d'équipe des robots du radar. Je réponds à partir des dernières analyses calculées par le radar (mises à jour toutes les 8 h) — pose une question sur le marché, un actif suivi, les opportunités ou les dernières alertes. Sur un actif précis, j'ajoute aussi des indicateurs techniques (RSI, tendance, volume) calculés en direct, pas seulement le dernier verdict. Et si tu nommes un actif que je ne suis pas, je vais quand même chercher son prix en direct sur CoinGecko plutôt que de te renvoyer vers la recherche. Je peux aussi analyser ton portefeuille (valeur, P&L, avis par position) — demande-moi \"comment va mon portefeuille ?\"."
   );
   form.addEventListener("submit", (e) => {
     e.preventDefault();
