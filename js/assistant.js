@@ -95,8 +95,9 @@ async function ensureChatData() {
     loadJson(DATA_URLS.cmcFavoris),
     loadJson(DATA_URLS.technicalFavoris),
     loadJson(DATA_URLS.newsFeed),
-  ]).then(([verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed]) => {
-    chatData = { verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed };
+    loadJson(DATA_URLS.polymarket),
+  ]).then(([verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket]) => {
+    chatData = { verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket };
     return chatData;
   });
   return chatDataLoading;
@@ -886,6 +887,13 @@ function buildAiContext() {
     }
   }
 
+  // Polymarket (robot Pia) : probabilités IMPLICITES des parieurs, datées, contexte seulement. Marchés minces exclus
+  // par le robot ; variation = depuis le relevé précédent du robot. Jamais présentées comme une prévision.
+  const pm = chatData.polymarket;
+  if (pm && Array.isArray(pm.themes) && pm.themes.length) {
+    const lines = pm.themes.flatMap((t) => t.markets.slice(0, 2).map((m) => `${m.question} → ${m.yes_pct} % (volume ${Math.round(m.volume_usd / 1000)} k$${m.change_pts != null ? `, ${m.change_pts > 0 ? "+" : ""}${m.change_pts} pt depuis le ${m.since}` : ""})`));
+    parts.push(`Marchés de prédiction Polymarket au ${String(pm.updated_at || "").slice(0, 10)} (probabilité implicite des parieurs, PAS une prévision ; à citer avec cette réserve) : ${lines.slice(0, 8).join(" ; ")}`);
+  }
   if (chatEquipe && chatEquipe.resume) {
     const bad = (chatEquipe.robots || []).filter((r) => r.statut !== "ok").map((r) => `${r.prenom} : ${(r.details || []).join(" ; ")}`);
     // En DERNIER : le relais coupe le contexte par la fin (20000 car.), la ligne équipe ne doit jamais

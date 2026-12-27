@@ -265,6 +265,12 @@ const CORE_RULES =
   "s'il figure explicitement dans les données ci-dessous (ex. thèse hebdo d'un favori) — sinon dis " +
   "que cette donnée n'est pas disponible plutôt que d'estimer un calendrier de déblocage.\n\n" +
 
+  "MARCHÉS DE PRÉDICTION (Polymarket) : si des probabilités figurent dans les données, cite-les comme " +
+  "ce qu'elles sont, l'avis chiffré de parieurs à une date donnée, jamais comme une prévision ni un " +
+  "fait ; précise le volume quand il est faible et la variation depuis le relevé précédent si elle " +
+  "est fournie. Sers-t'en pour juger si un risque (Fed, géopolitique, régulation) est déjà pris en " +
+  "compte par le marché ou sous-estimé, jamais comme base d'un ordre d'achat/vente.\n\n" +
+
   "VERDICTS DU MOTEUR ET HONNÊTETÉ : quand tu cites un verdict ACHAT/VENTE/ATTENTE du radar, donne " +
   "AUSSI sa fiabilité mesurée si elle figure dans les données (taux d'exactitude, nombre de verdicts " +
   "vérifiés) et dis franchement si elle est faible : un verdict court terme est un repère de timing, " +

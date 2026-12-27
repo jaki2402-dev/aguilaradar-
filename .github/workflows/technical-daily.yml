@@ -58,6 +58,9 @@ jobs:
       # Avis du jour : après long-term et etf-flows, dont il lit les fichiers.
       - run: node scripts/derivatives.mjs
         continue-on-error: true
+      # Pia : probabilités implicites Polymarket (contexte, jamais une règle de verdict).
+      - run: node scripts/polymarket.mjs
+        continue-on-error: true
       # Sophie (analyste IA, GitHub Models gratuit) : avant Alice, qui reprend son explication du jour.
       - run: node scripts/analyste-ia.mjs
         continue-on-error: true
@@ -95,7 +98,7 @@ jobs:
           [ ! -f data/engine-lab.json ] || git add data/engine-lab.json
           [ ! -f data/engine-lab-cases.json ] || git add data/engine-lab-cases.json
           [ ! -f data/etf-flows.json ] || { python3 -m json.tool data/etf-flows.json >/dev/null && git add data/etf-flows.json; }
-          [ ! -d rapports ] || git add rapports; for f in derivatives market-context digest news equipe-status analyse-ia; do [ ! -f data/$f.json ] || { python3 -m json.tool data/$f.json >/dev/null && git add data/$f.json; }; done
+          [ ! -d rapports ] || git add rapports; for f in derivatives polymarket market-context digest news equipe-status analyse-ia; do [ ! -f data/$f.json ] || { python3 -m json.tool data/$f.json >/dev/null && git add data/$f.json; }; done
           [ ! -f data/long-term.json ] || { python3 -m json.tool data/long-term.json >/dev/null && git add data/long-term.json; }
           git commit -m "Analyse technique des favoris du $(date -u "+%d/%m/%Y")"
           for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep $((i*5)); done
