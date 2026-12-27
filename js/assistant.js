@@ -755,10 +755,6 @@ function buildAiContext() {
       `Régime de marché (jugement de fond du cycle, ne reflète pas un mouvement des dernières heures) : ${m.regime}${m.regimeAt ? ` (évalué le ${chatShortDate(m.regimeAt)}${m.stale ? ", PAS réévalué depuis : contexte passé" : ""})` : ""}. Peur/cupidité ${m.fearGreed ?? "—"}${m.fearGreedAt ? ` au ${chatShortDate(m.fearGreedAt)}` : ""}, dominance BTC ${m.dominance ?? "—"} %${m.dominanceAt ? ` au ${chatShortDate(m.dominanceAt)}` : ""}.${m.stale ? "" : " " + m.note}`
     );
   }
-  if (chatEquipe && chatEquipe.resume) {
-    const bad = (chatEquipe.robots || []).filter((r) => r.statut !== "ok").map((r) => `${r.prenom} : ${(r.details || []).join(" ; ")}`);
-    parts.push(`Équipe de robots (compte rendu de Victor, ${String(chatEquipe.updated_at || "").slice(0, 10)}) : ${chatEquipe.resume}${bad.length ? " Problèmes : " + bad.join(" | ") : ""}`);
-  }
   const d = chatData.digest;
   if (d && d.generated_at) parts.push(`Résumé du moment : ${d.headline} — ${d.summary}`);
 
@@ -890,6 +886,12 @@ function buildAiContext() {
     }
   }
 
+  if (chatEquipe && chatEquipe.resume) {
+    const bad = (chatEquipe.robots || []).filter((r) => r.statut !== "ok").map((r) => `${r.prenom} : ${(r.details || []).join(" ; ")}`);
+    // En DERNIER : le relais coupe le contexte par la fin (20000 car.), la ligne équipe ne doit jamais
+    // faire sortir de données de marché.
+    parts.push(`Équipe de robots (compte rendu de Victor, ${String(chatEquipe.updated_at || "").slice(0, 10)}) : ${chatEquipe.resume}${bad.length ? " Problèmes : " + bad.join(" | ") : ""}`);
+  }
   return parts.join("\n");
 }
 
