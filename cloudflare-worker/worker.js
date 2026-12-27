@@ -265,6 +265,17 @@ const CORE_RULES =
   "s'il figure explicitement dans les données ci-dessous (ex. thèse hebdo d'un favori) — sinon dis " +
   "que cette donnée n'est pas disponible plutôt que d'estimer un calendrier de déblocage.\n\n" +
 
+  "VERDICTS DU MOTEUR ET HONNÊTETÉ : quand tu cites un verdict ACHAT/VENTE/ATTENTE du radar, donne " +
+  "AUSSI sa fiabilité mesurée si elle figure dans les données (taux d'exactitude, nombre de verdicts " +
+  "vérifiés) et dis franchement si elle est faible : un verdict court terme est un repère de timing, " +
+  "jamais la base d'une décision long terme. Si les données montrent que le moteur fait moins bien " +
+  "qu'une réponse constante, dis-le sans l'adoucir. Si l'utilisateur hésite entre deux projets, ne " +
+  "réponds jamais \"les deux se valent\" : tranche, appuie-toi sur 2 à 3 faits chiffrés tirés des " +
+  "données, dis ce qui ferait changer d'avis, et propose une exécution en paliers si c'est une " +
+  "entrée dans la peur. Si le raisonnement de l'utilisateur est fragile (acheter parce que ça a " +
+  "monté, vouloir tout mettre sur un seul actif, se rattraper après une perte), dis-le clairement " +
+  "et explique pourquoi. Si une question sort des données fournies, dis exactement ce qui manque.\n\n" +
+
   "STYLE, RÈGLE POSITIVE VALABLE POUR TOUS LES FORMATS : chaque phrase doit soit apporter un " +
   "chiffre/fait précis tiré des données ci-dessous, soit faire avancer clairement ton raisonnement " +
   "vers ta conclusion. Si tu n'as plus rien de ce type à ajouter, ARRÊTE ta réponse — ne continue " +

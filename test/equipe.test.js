@@ -35,3 +35,20 @@ describe("équipe", () => {
     expect(newPress(it, ["http://f/2"]).map((x) => x.url)).toEqual(["http://f/1"]);
   });
 });
+
+describe("équipe — Clara et Inès surveillées", () => {
+  const now = new Date("2026-12-27T12:00:00Z");
+  const find = (n) => ROBOTS.find((r) => r.prenom === n);
+  it("Clara en retard si son rapport date de plus de 48 h", () => {
+    const html = (d) => ({ "rapports/latest.html": { _raw: `<title>Rapport d'équipe AguilaRadar — ${d}</title>` } });
+    const ok = evaluate([find("Clara")], now, (p) => html("27/12/2026")[p] || null, {}, null)[0];
+    const late = evaluate([find("Clara")], now, (p) => html("20/12/2026")[p] || null, {}, null)[0];
+    expect(ok.statut).toBe("ok");
+    expect(late.statut).toBe("en_retard");
+  });
+  it("Inès en retard si aucun passage depuis plus de 30 h, ok sinon", () => {
+    const run = (h) => ({ "resolve-due.yml": [{ conclusion: "success", createdAt: new Date(now - h * 3600e3).toISOString() }] });
+    expect(evaluate([find("Inès")], now, () => null, run(5), null)[0].statut).toBe("ok");
+    expect(evaluate([find("Inès")], now, () => null, run(40), null)[0].statut).toBe("en_retard");
+  });
+});

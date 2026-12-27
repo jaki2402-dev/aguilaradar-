@@ -25,6 +25,11 @@ export function evaluate(robots, now, readJson, runsByWorkflow, previous) {
       }
     }
     const runs = runsByWorkflow && runsByWorkflow[r.workflow];
+    // Robot sans fichier de données (Inès) : sa fraîcheur = l'âge de son dernier passage de workflow.
+    if (r.maxRunAgeH && runs && runs.length) {
+      const runAge = (now - Date.parse(runs[0].createdAt)) / H;
+      if (Number.isFinite(runAge) && runAge > r.maxRunAgeH) { out.statut = "en_retard"; out.details.push(`aucun passage du workflow ${r.workflow} depuis ${Math.round(runAge)} h (tolérance ${r.maxRunAgeH} h)`); }
+    }
     if (runs && runs.length) {
       out.dernier_passage = { conclusion: runs[0].conclusion, at: runs[0].createdAt };
       const fails = runs.slice(0, 5).filter((x) => x.conclusion === "failure").length;
@@ -48,7 +53,7 @@ export function suggestions(list) {
   return s;
 }
 
-const readJson = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
+const readJson = (p) => { try { const t = readFileSync(p, "utf8"); return p.endsWith(".html") ? { _raw: t } : JSON.parse(t); } catch { return null; } };
 function fetchRuns() {
   const out = {};
   if (!process.env.GH_TOKEN) return out;

@@ -85,6 +85,8 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+- 27/12/2026 — Victor surveille maintenant Clara (date de son rapport, tolérance 48 h) et Inès (âge de son dernier passage, 30 h) ; tests ajoutés. Victor devient l'assistant de l'onglet (persona dans le Worker, suggestions dynamiques, ligne équipe placée EN FIN de contexte : le relais coupe à 20 000 car. par la fin). Consignes relais : fiabilité mesurée des verdicts citée, trancher les hésitations, dire ce qui manque. Éva : jours fériés US. Sophie : repli GitHub Models → Gemini (si clé) → service sans clé. Ouvert : flux ETF BTC (Farside bloque le robot, clé `SOSOVALUE_API_KEY` facultative), graphiques TVL à préciser par capture, précision stricte du moteur 18,6 % (baseline 45,6 %).
+
 - 2026-12-22 (suite) : textes digest/macro/thèses/actus rafraîchis au 22/12 (prix CoinGecko, flux ETF semaine au 18/12 ; flux 19-22/12 non trouvés). Push app fermée : cause probable = abonnement jamais écrit dans le KV du Worker (créé avant `POST /subscribe`) ou lié à l'ancienne clé VAPID ; `js/notify.js` renvoie maintenant l'abonnement à chaque ouverture et le recrée si la clé diffère. NON vérifié de bout en bout (KV illisible d'ici) : l'utilisateur doit ouvrir l'app installée une fois, puis on observe le prochain push. `control-group.json` (58 j) non traité.
 
 - **22/12/2026 — moteur long terme + auto-correction par régime.** `scripts/long-term.mjs` (data/long-term.json,
