@@ -6986,5 +6986,180 @@
       "sma200_gap_pct": -29.7,
       "macd": "haussier"
     }
+  },
+  {
+    "id": "v-20261227-link",
+    "issued_at": "2026-12-27T20:46:30Z",
+    "asset": "chainlink",
+    "ticker": "LINK",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 66,
+    "signals_used": [
+      "RSI 14 j à 64,7",
+      "Cours 20,8 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : -1,1 % ; 30 j : -15,7 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 66 % sur 943 cas. Tendance de fond baissière (-21 % vs moyenne 200 j), élan positif ; RSI 65 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 65, -21 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 7.81542,
+    "currency": "USD",
+    "resolves_at": "2027-01-03T20:46:30Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 66,
+      "sample_n": 943,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 191,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 51.7 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-27T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 64.7,
+      "sma200_gap_pct": -20.8,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261227-ondo",
+    "issued_at": "2026-12-27T20:46:30Z",
+    "asset": "ondo-finance",
+    "ticker": "ONDO",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 66,
+    "signals_used": [
+      "RSI 14 j à 28,8",
+      "Cours 56,5 % sous la moyenne 200 jours",
+      "MACD négatif",
+      "Mouvement 7 j : -31,0 % ; 30 j : -46,4 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 66 % sur 943 cas. Tendance de fond baissière (-56 % vs moyenne 200 j), élan négatif ; RSI 29 : survente. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 29, -57 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.154014,
+    "currency": "USD",
+    "resolves_at": "2027-01-03T20:46:30Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "baissier",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 66,
+      "sample_n": 943,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 191,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 51.7 % du temps (319 cas)",
+        "Évolution 30 j bas : la règle s'y est trompée 48.6 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-27T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 28.8,
+      "sma200_gap_pct": -56.5,
+      "macd": "baissier"
+    }
+  },
+  {
+    "id": "v-20261227-jup",
+    "issued_at": "2026-12-27T20:46:30Z",
+    "asset": "jupiter-exchange-solana",
+    "ticker": "JUP",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 66,
+    "signals_used": [
+      "RSI 14 j à 48,0",
+      "Cours 15,9 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : -2,5 % ; 30 j : -16,7 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 66 % sur 943 cas. Tendance de fond baissière (-16 % vs moyenne 200 j), élan positif ; RSI 48 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 48, -16 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.197134,
+    "currency": "USD",
+    "resolves_at": "2027-01-03T20:46:30Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 66,
+      "sample_n": 943,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 191,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 51.7 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-27T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 48,
+      "sma200_gap_pct": -15.9,
+      "macd": "haussier"
+    }
   }
 ]

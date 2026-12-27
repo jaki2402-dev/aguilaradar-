@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:41:37Z",
+  "updated_at": "2026-12-27T20:42:25Z",
   "method": "Cas réels : chaque favori, chaque jour avec 200 jours d'historique ; issue = cours 7 ou 14 jours plus tard (horizon de l'actif), seuil ±5 %, comme les verdicts. 60 % des jours les plus anciens pour apprendre, les plus récents pour noter.",
   "period": {
     "from": "2026-07-15",
@@ -21,91 +21,91 @@
       "train": 34,
       "valid": 30.9,
       "name": "Tendance + RSI",
-      "real_recent": 26.7
+      "real_recent": 30
     },
     "retour_moyenne_rsi": {
       "train": 39.3,
       "valid": 8,
       "name": "Retour à la moyenne (RSI)",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "retour_moyenne_marche": {
       "train": 37.6,
       "valid": 8.1,
       "name": "Retour à la moyenne + marché",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "tendance_pure": {
       "train": 26.7,
       "valid": 40.7,
       "name": "Suivi de tendance",
-      "real_recent": 16.7
+      "real_recent": 20
     },
     "marche_baissier_protege": {
       "train": 38.2,
       "valid": 9.9,
       "name": "Retour à la moyenne protégé",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "sentiment_marche": {
       "train": 39.3,
       "valid": 8,
       "name": "Sentiment de marché",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "sentiment_marche_rsi": {
       "train": 39.3,
       "valid": 8,
       "name": "Sentiment de marché + RSI",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "retour_moyenne_prudent": {
       "train": 41.2,
       "valid": 8,
       "name": "Retour à la moyenne prudent",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "regime_recent": {
       "train": 35.5,
       "valid": 67.3,
       "name": "Régime récent",
-      "real_recent": 16.7
+      "real_recent": 20
     },
     "regime_retournement": {
       "train": 33.4,
       "valid": 67.6,
       "name": "Régime récent + retournement du bitcoin",
-      "real_recent": 26.7
+      "real_recent": 30
     },
     "regime_retournement_peur": {
       "train": 35.5,
       "valid": 67.3,
       "name": "Régime récent + rebond en pleine peur",
-      "real_recent": 30
+      "real_recent": 33.3
     },
     "tendance_force": {
       "train": 26.7,
       "valid": 34.1,
       "name": "Tendance nette",
-      "real_recent": 6.7
+      "real_recent": 10
     },
     "tendance_btc": {
       "train": 31.1,
       "valid": 32.2,
       "name": "Tendance confirmée par le bitcoin",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "tendance_btc_nette": {
       "train": 29.1,
       "valid": 30.2,
       "name": "Tendance nette confirmée par le bitcoin",
-      "real_recent": 0
+      "real_recent": 3.3
     },
     "regle_apprise": {
       "train": 33.6,
       "valid": 23.7,
       "name": "Règle apprise",
-      "real_recent": 53.3
+      "real_recent": 50
     }
   },
   "learned_rule": {
