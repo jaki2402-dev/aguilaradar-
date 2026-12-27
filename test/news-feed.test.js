@@ -96,3 +96,13 @@ describe("événements de tout le marché, même sans favori cité (piratage de 
     expect(items.filter((x) => !x.event)).toHaveLength(12);
   });
 });
+
+describe("fil des médias — géopolitique (lien indirect avec la crypto)", () => {
+  it("retient Cuba/Iran/droits de douane sans mot crypto, pas un titre sans pays ni crise", async () => {
+    const { marketEventIn } = await import("../scripts/news-feed.mjs");
+    expect(marketEventIn("Cuba : Trump n'exclut pas une frappe militaire")).toBe("geopolitique");
+    expect(marketEventIn("US tariffs on China escalate, oil prices jump")).toBe("geopolitique");
+    expect(marketEventIn("Tensions musculaires : que faire après le sport ?")).toBeNull();
+    expect(marketEventIn("Binance piraté, retraits suspendus")).toBe("securite");
+  });
+});

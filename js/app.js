@@ -505,7 +505,7 @@ function ageLabel(iso, now = Date.now()) {
 
 const NEWS_FEED_SHOWN = 10;
 // Catégories d'événements de tout le marché (scripts/news-feed.mjs, MARKET_EVENTS).
-const MARKET_EVENT_LABELS = { securite: "Sécurité", plateforme: "Plateforme", stablecoin: "Stablecoin", regulation: "Régulation", macro: "Macro", marche: "Marché" };
+const MARKET_EVENT_LABELS = { securite: "Sécurité", plateforme: "Plateforme", stablecoin: "Stablecoin", regulation: "Régulation", macro: "Macro", marche: "Marché", geopolitique: "Géopolitique" };
 // Un incident de sécurité (piratage de plateforme…) reste épinglé en tête 48 h.
 const MARKET_EVENT_PINNED_HOURS = 48;
 // Au plus 4 titres sur le seul bitcoin/ether parmi ceux affichés : ils sont de loin les plus

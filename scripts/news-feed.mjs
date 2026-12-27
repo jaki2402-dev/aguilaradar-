@@ -15,6 +15,7 @@ const MAX_ITEMS = 50;
 const MAX_MAJORS_ONLY = 12;
 const MAX_PER_ALT = 5;
 const MAX_MARKET = 12;
+const MAX_GEO = 10;
 const MAX_AGE_DAYS = 7;
 
 // Deux recherches Google Actualités : le bitcoin et l'ether occupent sinon tout le fil (constaté au
@@ -25,6 +26,11 @@ const GOOGLE_ALTS = '(chainlink OR arbitrum OR celestia OR injective OR "ondo fi
 // Binance du 29/10/2026 n'est jamais entré dans le fil, ses titres ne citant aucun favori.
 const GOOGLE_MARKET = "(crypto OR cryptomonnaie OR cryptomonnaies) (piratage OR piraté OR hack OR Binance OR Coinbase OR Tether OR stablecoin OR SEC OR liquidations OR krach) when:1d";
 const GOOGLE_MARKET_EN = "(Binance OR Coinbase OR Kraken OR OKX OR Bybit OR Tether OR crypto exchange) (hack OR hacked OR exploit OR breach OR withdrawals OR insolvency) when:1d";
+// Géopolitique et macro-risque (guerres, sanctions, blocus, pétrole, droits de douane) : le lien avec la crypto
+// est INDIRECT (appétit pour le risque, dollar, énergie) mais réel — Cuba/Venezuela/Iran n'entraient jamais dans
+// le fil car aucun titre n'y cite un favori. La requête fait le tri ; le titre n'a pas besoin de dire « crypto ».
+const GOOGLE_GEO = "(Cuba OR Venezuela OR Iran OR Israël OR Ukraine OR Russie OR Taïwan OR Chine) (guerre OR frappe OR sanctions OR blocus OR embargo OR tensions OR missile) when:1d";
+const GOOGLE_GEO_EN = "(US OR Trump) (tariffs OR sanctions OR blockade OR military strike OR oil prices OR recession OR shutdown) (Cuba OR Iran OR China OR Russia OR Venezuela OR markets) when:1d";
 const google = (q, lang = "fr") =>
   lang === "en" ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en` : `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=fr&gl=FR&ceid=FR:fr`;
 export const FEEDS = [
@@ -32,6 +38,8 @@ export const FEEDS = [
   { name: "Google Actualités (fr) — autres favoris", url: google(GOOGLE_ALTS), aggregator: true },
   { name: "Google Actualités (fr) — marché", url: google(GOOGLE_MARKET), aggregator: true },
   { name: "Google News (en) — sécurité des plateformes", url: google(GOOGLE_MARKET_EN, "en"), aggregator: true },
+  { name: "Google Actualités (fr) — géopolitique", url: google(GOOGLE_GEO), aggregator: true },
+  { name: "Google News (en) — géopolitique et macro", url: google(GOOGLE_GEO_EN, "en"), aggregator: true },
   { name: "Cointribune", url: "https://www.cointribune.com/feed/" },
   { name: "Journal du Coin", url: "https://journalducoin.com/feed/" },
 ];
@@ -83,15 +91,23 @@ export const MARKET_EVENTS = [
   ["regulation", /\b(sec|cftc|mica|amf)\b|régulat|réglementation|regulat|interdiction|\bban\b/i],
   ["macro", /\bfed\b|réserve fédérale|federal reserve|\bfomc\b|taux directeurs?|powell/i],
   ["marche", /liquidations?|\bkrach\b|\bcrash\b|capitalisation (totale|du marché)|marché (crypto|des cryptos?)|crypto market/i],
+  // En dernier : un titre de sécurité/plateforme/stablecoin/régulation/macro/marché garde sa catégorie. Pas de mot
+  // « crypto » exigé (lien indirect) : seul le vocabulaire de crise ou de pays sous tension compte.
+  ["geopolitique", /\b(guerre|war|conflit|conflict|sanctions?|blocus|blockade|embargo|frappes?|strikes?|missiles?|invasion|invade|tensions?|escalat\w+|cessez-le-feu|ceasefire|droits de douane|tariffs?|pétrole|petrole|\boil\b|opep|opec|récession|recession|shutdown)\b|cuba|cubain|venezuela|iran|israël|israel|gaza|ukraine|russie|russia|taïwan|taiwan|hormuz|ormuz/i],
 ];
 const CRYPTO_WORD = /crypto|bitcoin|\bbtc\b|ether|blockchain|stablecoin|binance|coinbase|tether|usdt|usdc|jeton|token/i;
 const NEEDS_CRYPTO_WORD = new Set(["regulation", "macro", "marche"]);
+// Géopolitique : un mot isolé ne suffit pas (« tension » musculaire, « strike » au bowling) — il faut un
+// pays/zone sous tension ET un mot de crise, ou un mot de crise fort seul.
+const GEO_PLACE = /cuba|cubain|venezuela|iran|israël|israel|gaza|ukraine|russie|russia|taïwan|taiwan|chine|china|hormuz|ormuz|moyen-orient|middle east|états-unis|etats-unis|\bus\b|\busa\b|trump|otan|nato/i;
+const GEO_CRISIS = /guerre|\bwar\b|conflit|conflict|sanctions?|blocus|blockade|embargo|frappes?|strikes?|missiles?|invasion|invade|escalat|cessez-le-feu|ceasefire|droits de douane|tariffs?|pétrole|petrole|\boil\b|opep|opec|récession|recession|shutdown|tensions?/i;
 
 export function marketEventIn(text) {
   const t = String(text || "");
   for (const [kind, re] of MARKET_EVENTS) {
     if (!re.test(t)) continue;
     if (NEEDS_CRYPTO_WORD.has(kind) && !CRYPTO_WORD.test(t)) continue;
+    if (kind === "geopolitique" && !(GEO_PLACE.test(t) && GEO_CRISIS.test(t))) continue;
     return kind;
   }
   return null;
@@ -167,8 +183,8 @@ export function mergeFeed(previous, fresh, now = new Date()) {
     if (!tickers.length && !event) continue;
     const key = normTitle(it.title);
     if (seenUrl.has(it.url) || seenTitle.has(key)) continue;
-    const topic = event ? "MARCHE" : tickers.find((k) => !MAJORS.has(k)) || "MAJORS";
-    const cap = topic === "MARCHE" ? MAX_MARKET : topic === "MAJORS" ? MAX_MAJORS_ONLY : MAX_PER_ALT;
+    const topic = event === "geopolitique" ? "GEO" : event ? "MARCHE" : tickers.find((k) => !MAJORS.has(k)) || "MAJORS";
+    const cap = topic === "GEO" ? MAX_GEO : topic === "MARCHE" ? MAX_MARKET : topic === "MAJORS" ? MAX_MAJORS_ONLY : MAX_PER_ALT;
     if ((perTopic.get(topic) || 0) >= cap) continue;
     perTopic.set(topic, (perTopic.get(topic) || 0) + 1);
     seenUrl.add(it.url);
