@@ -6268,13 +6268,13 @@
     "price_at_issue": 0.223199,
     "currency": "USD",
     "resolves_at": "2026-12-27T16:34:59Z",
-    "status": "pending",
+    "status": "resolved",
     "outcome": {
-      "price_at_resolution": null,
-      "actual_move_pct": null,
-      "actual_direction": null,
-      "verdict_correct": null,
-      "resolved_at": null
+      "price_at_resolution": 0.154163,
+      "actual_move_pct": -30.93,
+      "actual_direction": "VENTE",
+      "verdict_correct": true,
+      "resolved_at": "2026-12-27T17:05:15Z"
     },
     "threshold_pct": 5,
     "regime_at_issue": "risk-off",
@@ -6324,13 +6324,13 @@
     "price_at_issue": 0.202101,
     "currency": "USD",
     "resolves_at": "2026-12-27T16:34:59Z",
-    "status": "pending",
+    "status": "resolved",
     "outcome": {
-      "price_at_resolution": null,
-      "actual_move_pct": null,
-      "actual_direction": null,
-      "verdict_correct": null,
-      "resolved_at": null
+      "price_at_resolution": 0.196884,
+      "actual_move_pct": -2.58,
+      "actual_direction": "ATTENTE",
+      "verdict_correct": false,
+      "resolved_at": "2026-12-27T17:05:15Z"
     },
     "threshold_pct": 5,
     "regime_at_issue": "risk-off",
@@ -6380,13 +6380,13 @@
     "price_at_issue": 0.0554023,
     "currency": "USD",
     "resolves_at": "2026-12-27T16:34:59Z",
-    "status": "pending",
+    "status": "resolved",
     "outcome": {
-      "price_at_resolution": null,
-      "actual_move_pct": null,
-      "actual_direction": null,
-      "verdict_correct": null,
-      "resolved_at": null
+      "price_at_resolution": 0.0591619,
+      "actual_move_pct": 6.79,
+      "actual_direction": "ACHAT",
+      "verdict_correct": false,
+      "resolved_at": "2026-12-27T17:05:15Z"
     },
     "threshold_pct": 5,
     "regime_at_issue": "risk-off",
