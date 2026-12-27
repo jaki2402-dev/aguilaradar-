@@ -1084,21 +1084,51 @@ function appendTypingIndicator() {
   return el;
 }
 
-const CHAT_SUGGESTIONS = [
-  "Où en est l'équipe de robots ?",
-  "Résume-moi la semaine",
-  "Pourquoi le marché est-il neutre en ce moment ?",
-  "Quelles sont les meilleures opportunités ?",
-  "Que penses-tu de Bitcoin ?",
-  "Comment va mon portefeuille ?",
-  "Quelles sont les dernières alertes ?",
-  "Tu connais Worldcoin ?",
+
+// Suggestions : courtes, franches et tirées des vraies données du moment (équipe, dernière alerte,
+// peur/cupidité, fiabilité du moteur). Un petit lot tourne chaque jour pour ne pas rester figé.
+const CHAT_SUGGESTION_POOL = [
+  "Quel est le plus gros risque aujourd'hui ?",
+  "Que surveiller cette semaine ?",
+  "Où je me trompe dans mon portefeuille ?",
+  "Quelle position me pèse le plus ?",
+  "Qu'est-ce que personne ne regarde ?",
+  "Les ETF achètent ou vendent ?",
 ];
+
+function buildSmartSuggestions(now = new Date()) {
+  const out = [];
+  try {
+    const e = chatEquipe;
+    if (e && Array.isArray(e.robots)) {
+      const bad = e.robots.filter((r) => r.statut !== "ok");
+      out.push(bad.length ? `${bad[0].prenom} a un souci ?` : "Équipe : tout est à jour ?");
+    }
+    const alerts = (chatData && chatData.alerts) || [];
+    const recent = alerts.slice().reverse().find((a) => a && a.type === "mouvement_jour" && Date.parse(a.triggered_at) > now.getTime() - 48 * 3600 * 1000);
+    if (recent && recent.ticker_ou_theme) out.push(`Pourquoi ${recent.ticker_ou_theme} bouge ?`);
+    const fg = chatData && chatData.marketGauges && chatData.marketGauges.fear_greed;
+    if (fg && typeof fg.value === "number") {
+      out.push(fg.value <= 25 ? "Peur extrême : j'achète ou j'attends ?" : fg.value >= 75 ? "Euphorie : je prends mes gains ?" : "On est où dans le cycle ?");
+    }
+    const gs = chatData && chatData.engineHistory && chatData.engineHistory.global_stats;
+    if (gs && typeof gs.accuracy_strict_pct === "number") {
+      out.push(typeof gs.baseline_majority_class_pct === "number" && gs.accuracy_strict_pct < gs.baseline_majority_class_pct ? "Le moteur se trompe : à quel point ?" : "Le moteur est-il fiable ?");
+    }
+  } catch (err) { /* suggestions de secours ci-dessous */ }
+  const day = Math.floor(now.getTime() / 86400000);
+  for (let i = 0; out.length < 6 && i < CHAT_SUGGESTION_POOL.length; i++) {
+    const q = CHAT_SUGGESTION_POOL[(day + i) % CHAT_SUGGESTION_POOL.length];
+    if (!out.includes(q)) out.push(q);
+  }
+  return out.slice(0, 6);
+}
 
 function renderChatSuggestions() {
   const el = document.getElementById("chat-suggestions");
   if (!el) return;
-  el.innerHTML = CHAT_SUGGESTIONS.map((s) => `<button type="button" class="chat-suggestion-chip">${escapeHtml(s)}</button>`).join("");
+  const list = buildSmartSuggestions();
+  el.innerHTML = list.map((q) => `<button type="button" class="chat-suggestion-chip">${escapeHtml(q)}</button>`).join("");
   el.querySelectorAll(".chat-suggestion-chip").forEach((btn) => {
     btn.addEventListener("click", () => submitChatQuestion(btn.textContent));
   });
@@ -1132,6 +1162,8 @@ function initAssistant() {
   if (!form || assistantInitDone) return;
   assistantInitDone = true;
   renderChatSuggestions();
+  // Une fois les données chargées, remplace les suggestions de secours par celles du moment.
+  Promise.all([ensureChatData(), ensureEquipe()]).then(renderChatSuggestions).catch(() => {});
   appendChatMessage(
     "assistant",
     "Salut, c'est Victor, le chef d'équipe des robots du radar. Je réponds à partir des dernières analyses calculées par le radar (mises à jour toutes les 2h) — pose une question sur le marché, un actif suivi, les opportunités ou les dernières alertes. Sur un actif précis, j'ajoute aussi des indicateurs techniques (RSI, tendance, volume) calculés en direct, pas seulement le dernier verdict. Et si tu nommes un actif que je ne suis pas, je vais quand même chercher son prix en direct sur CoinGecko plutôt que de te renvoyer vers la recherche. Je peux aussi analyser ton portefeuille (valeur, P&L, avis par position) — demande-moi \"comment va mon portefeuille ?\"."
