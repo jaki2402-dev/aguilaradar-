@@ -22,7 +22,9 @@ function etfMissingSessions(lastDate, now) {
   const d = new Date(lastDate + "T00:00:00Z");
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   let n = 0;
-  for (d.setUTCDate(d.getUTCDate() + 1); d < end; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w !== 0 && w !== 6) n++; }
+  // Fériés Bourse US (miroir de scripts/lib/us-market.mjs, vérifié par test).
+  const hol = ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"];
+  for (d.setUTCDate(d.getUTCDate() + 1); d < end; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w !== 0 && w !== 6 && !hol.includes(d.toISOString().slice(0, 10))) n++; }
   return n;
 }
 
