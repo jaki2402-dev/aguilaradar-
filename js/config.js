@@ -249,6 +249,7 @@ let PUSH_SUBSCRIBE_URL = "https://aguilaradar-assistant-ia.jaki2402.workers.dev/
 const GITHUB_REPO_API_BASE = "https://api.github.com/repos/jaki2402-dev/aguilaradar-";
 
 const DATA_URLS = {
+  equipeStatus: "data/equipe-status.json",
   verdicts: "data/verdicts.json",
   engineHistory: "data/engine-history.json",
   opportunities: "data/opportunities.json",

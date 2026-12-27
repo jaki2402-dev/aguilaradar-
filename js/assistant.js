@@ -40,6 +40,28 @@
 // isMarketWideQuestion.
 
 let chatData = null;
+// Victor (chef d'équipe) : compte rendu de l'équipe de robots (data/equipe-status.json, écrit par scripts/chef.mjs).
+let chatEquipe = null;
+async function ensureEquipe() {
+  if (chatEquipe) return chatEquipe;
+  try { chatEquipe = await loadJson(DATA_URLS.equipeStatus); } catch (e) { chatEquipe = null; }
+  return chatEquipe;
+}
+const EQUIPE_INTENT_RE = /(équipe|equipe|robot|victor|sophie|théo|theo|camille|fabien|clara|léa|lea|noé|noe|paul|inès|ines|max\b|éva|eva\b|alice|gaspard|en retard|en panne|rapport|tout fonctionne|tout est à jour|à jour\b)/i;
+
+// Réponse locale sourcée sur l'état de l'équipe : jamais inventée, lue telle quelle dans equipe-status.json.
+function answerTeamQuestion(question) {
+  const e = chatEquipe;
+  if (!e || !Array.isArray(e.robots)) return null;
+  const norm = question.toLowerCase();
+  const named = e.robots.filter((r) => norm.includes(String(r.prenom).toLowerCase()));
+  const lines = (r) => `${r.prenom} (${r.role}) : ${r.statut === "ok" ? "OK" : "⚠ " + (r.details || []).join(" ; ")}${r.derniere_donnee ? " — dernière donnée " + r.derniere_donnee.slice(0, 16).replace("T", " ") + " UTC" : ""}`;
+  if (named.length) return named.map(lines).join("\n");
+  const bad = e.robots.filter((r) => r.statut !== "ok");
+  const head = `Compte rendu de l'équipe (${String(e.updated_at || "").slice(0, 16).replace("T", " ")} UTC) : ${e.resume || ""}`;
+  return bad.length ? `${head}\n${bad.map(lines).join("\n")}` : head;
+}
+
 let chatDataLoading = null;
 
 async function ensureChatData() {
@@ -719,6 +741,10 @@ function buildAiContext() {
       `Régime de marché (jugement de fond du cycle, ne reflète pas un mouvement des dernières heures) : ${m.regime}${m.regimeAt ? ` (évalué le ${chatShortDate(m.regimeAt)}${m.stale ? ", PAS réévalué depuis : contexte passé" : ""})` : ""}. Peur/cupidité ${m.fearGreed ?? "—"}${m.fearGreedAt ? ` au ${chatShortDate(m.fearGreedAt)}` : ""}, dominance BTC ${m.dominance ?? "—"} %${m.dominanceAt ? ` au ${chatShortDate(m.dominanceAt)}` : ""}.${m.stale ? "" : " " + m.note}`
     );
   }
+  if (chatEquipe && chatEquipe.resume) {
+    const bad = (chatEquipe.robots || []).filter((r) => r.statut !== "ok").map((r) => `${r.prenom} : ${(r.details || []).join(" ; ")}`);
+    parts.push(`Équipe de robots (compte rendu de Victor, ${String(chatEquipe.updated_at || "").slice(0, 10)}) : ${chatEquipe.resume}${bad.length ? " Problèmes : " + bad.join(" | ") : ""}`);
+  }
   const d = chatData.digest;
   if (d && d.generated_at) parts.push(`Résumé du moment : ${d.headline} — ${d.summary}`);
 
@@ -967,7 +993,14 @@ function tryKeywordFallback(norm) {
 
 async function answerQuestion(question) {
   await ensureChatData();
+  await ensureEquipe();
   const norm = question.toLowerCase();
+
+  // Questions sur l'équipe de robots : Victor répond depuis son compte rendu, sans passer par l'IA.
+  if (EQUIPE_INTENT_RE.test(question) && !findAssetMention(question)) {
+    const team = answerTeamQuestion(question);
+    if (team) return team;
+  }
 
   // Comparaison entre 2+ favoris nommés ("INJ ou LINK ?") : DOIT passer avant le routage
   // "un seul actif nommé" juste en dessous — findAssetMention() ne renvoie jamais que LE PREMIER
@@ -1052,6 +1085,7 @@ function appendTypingIndicator() {
 }
 
 const CHAT_SUGGESTIONS = [
+  "Où en est l'équipe de robots ?",
   "Résume-moi la semaine",
   "Pourquoi le marché est-il neutre en ce moment ?",
   "Quelles sont les meilleures opportunités ?",
@@ -1100,7 +1134,7 @@ function initAssistant() {
   renderChatSuggestions();
   appendChatMessage(
     "assistant",
-    "Salut ! Je réponds à partir des dernières analyses calculées par le radar (mises à jour toutes les 2h) — pose une question sur le marché, un actif suivi, les opportunités ou les dernières alertes. Sur un actif précis, j'ajoute aussi des indicateurs techniques (RSI, tendance, volume) calculés en direct, pas seulement le dernier verdict. Et si tu nommes un actif que je ne suis pas, je vais quand même chercher son prix en direct sur CoinGecko plutôt que de te renvoyer vers la recherche. Je peux aussi analyser ton portefeuille (valeur, P&L, avis par position) — demande-moi \"comment va mon portefeuille ?\"."
+    "Salut, c'est Victor, le chef d'équipe des robots du radar. Je réponds à partir des dernières analyses calculées par le radar (mises à jour toutes les 2h) — pose une question sur le marché, un actif suivi, les opportunités ou les dernières alertes. Sur un actif précis, j'ajoute aussi des indicateurs techniques (RSI, tendance, volume) calculés en direct, pas seulement le dernier verdict. Et si tu nommes un actif que je ne suis pas, je vais quand même chercher son prix en direct sur CoinGecko plutôt que de te renvoyer vers la recherche. Je peux aussi analyser ton portefeuille (valeur, P&L, avis par position) — demande-moi \"comment va mon portefeuille ?\"."
   );
   form.addEventListener("submit", (e) => {
     e.preventDefault();
