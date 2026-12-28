@@ -3080,5 +3080,15 @@
     "sentiment": "négatif",
     "message": "JUP : -5,26 % depuis l'émission du verdict VENTE du 27/12 (0,19713 $ → 0,18677 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261228-link-seuil",
+    "ticker_ou_theme": "LINK",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-28T19:40:40Z",
+    "verdict_id": "v-20261227-link",
+    "sentiment": "négatif",
+    "message": "LINK : -5,06 % depuis l'émission du verdict VENTE du 27/12 (7,82 $ → 7,42 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
   }
 ]
