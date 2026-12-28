@@ -773,6 +773,8 @@ async function loadAllData() {
   renderMarketPulse();
   renderMacroRegime(engineHistory, marketGauges);
   renderMarketContext(marketContext, marketGauges, cryptoGlobal);
+  // Fed + liquidité (robot Fabien) : fetch isolé, un échec ne touche pas le reste.
+  loadJson(DATA_URLS.macroFed).then((m) => { if (typeof renderMacroFed === "function") renderMacroFed(m); }).catch(() => {});
   renderFavorisTechnical(technicalFavoris);
   renderTechnicalBacktest(technicalFavoris);
   renderEngineLab(engineLab);

@@ -569,3 +569,20 @@ function renderEngineLab(lab) {
     <p class="hint">% de bonnes réponses. ✓ = règle en place : la meilleure sur la période récente n'est retenue que si elle a 2 points d'avance et ne fait pas pire de 5 points sur les 30 derniers verdicts réels. Règle apprise du jour : ${escapeHtml(((lab.learned_rule && lab.learned_rule.description) || []).join(" ; ") || "—")}.</p>
     ${lab.errors && lab.errors.worst && lab.errors.worst.length ? `<p class="hint">Là où la règle en place se trompe le plus (période récente, ${pct(lab.errors.error_pct)} d'erreurs en moyenne) : ${lab.errors.worst.map((w) => `${escapeHtml(w.name)} ${w.zone === "bas" ? "bas" : "haut"} (${pct(w.error_pct)} sur ${w.n} cas)`).join(" ; ")}.</p>` : ""}`;
 }
+
+// Fed et liquidité (robot Fabien) : la morale en une ligne, les chiffres dessous. La liquidité est un PROXY américain
+// (bilan Fed - TGA - reverse repo), pas la liquidité mondiale ; contexte, jamais un signal d'achat/vente.
+function renderMacroFed(m) {
+  const el = document.getElementById("macro-fed-body");
+  if (!el) return;
+  if (!m || !m.fed_funds) { el.innerHTML = ""; return; }
+  const f = m.fed_funds, l = m.liquidity;
+  const stance = f.stance_auto === "hawkish" ? "restrictive (taux en hausse)" : f.stance_auto === "dovish" ? "accommodante (taux en baisse)" : "neutre";
+  const liqLine = l && Number.isFinite(l.net_liquidity_bn)
+    ? `Liquidité nette US : <strong>${Math.round(l.net_liquidity_bn).toLocaleString("fr-FR")} Md$</strong>, ${escapeHtml(l.trend || "tendance inconnue")} (${l.change_13w_pct > 0 ? "+" : ""}${l.change_13w_pct} % sur 13 sem.).`
+    : "Liquidité : donnée non disponible.";
+  const morale = l && l.trend === "en baisse" ? "Moins d'argent dans le système : vent contraire pour le bitcoin." : l && l.trend === "en hausse" ? "Plus d'argent dans le système : vent porteur pour le bitcoin." : "Liquidité stable : pas de signal fort.";
+  el.innerHTML = `<div class="macro-fed-card"><p><strong>${escapeHtml(morale)}</strong></p>
+    <p class="muted">Fed ${escapeHtml(f.range)} · politique ${escapeHtml(stance)}${m.treasury_10y ? ` · 10 ans ${m.treasury_10y.pct} %` : ""}.<br>${liqLine}</p>
+    <p class="hint">Proxy américain (bilan Fed − Trésor − reverse repo), pas la liquidité mondiale. Contexte, pas un ordre.</p></div>`;
+}

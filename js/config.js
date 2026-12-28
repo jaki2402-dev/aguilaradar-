@@ -257,6 +257,7 @@ const DATA_URLS = {
   news: "data/news.json",
   newsFeed: "data/news-feed.json",
   polymarket: "data/polymarket.json",
+  macroFed: "data/macro-fed.json",
   controlGroup: "data/control-group.json",
   marketContext: "data/market-context.json",
   favorisContext: "data/favoris-context.json",

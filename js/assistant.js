@@ -96,8 +96,9 @@ async function ensureChatData() {
     loadJson(DATA_URLS.technicalFavoris),
     loadJson(DATA_URLS.newsFeed),
     loadJson(DATA_URLS.polymarket),
-  ]).then(([verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket]) => {
-    chatData = { verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket };
+    loadJson(DATA_URLS.macroFed),
+  ]).then(([verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket, macroFed]) => {
+    chatData = { verdicts, opportunities, alerts, news, engineHistory, marketContext, digest, portfolio, portfolioThesis, favorisContext, marketGauges, cryptoGlobal, cmcFavoris, technicalFavoris, newsFeed, polymarket, macroFed };
     return chatData;
   });
   return chatDataLoading;
@@ -887,6 +888,12 @@ function buildAiContext() {
     }
   }
 
+  // Fed et liquidité (robot Fabien) : proxy US, contexte seulement.
+  const mf = chatData.macroFed;
+  if (mf && mf.fed_funds) {
+    const l = mf.liquidity;
+    parts.push(`Macro au ${String(mf.updated_at || "").slice(0, 10)} : Fed ${mf.fed_funds.range} (${mf.fed_funds.stance_auto || "n/d"})${mf.treasury_10y ? `, 10 ans ${mf.treasury_10y.pct} %` : ""}${l && Number.isFinite(l.net_liquidity_bn) ? `. Liquidité nette US (proxy, pas mondiale) ${Math.round(l.net_liquidity_bn)} Md$ ${l.trend || ""}, ${l.change_13w_pct} % sur 13 sem.` : ". Liquidité : donnée non disponible"}`);
+  }
   // Polymarket (robot Pia) : probabilités IMPLICITES des parieurs, datées, contexte seulement. Marchés minces exclus
   // par le robot ; variation = depuis le relevé précédent du robot. Jamais présentées comme une prévision.
   const pm = chatData.polymarket;

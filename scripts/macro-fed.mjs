@@ -20,6 +20,33 @@ export function parseFredSeries(csv, id) {
   if (lines.length < 2 || !new RegExp(id, "i").test(lines[0])) return [];
   return lines.slice(1).map((l) => { const [date, v] = l.split(","); return { date, value: Number(v), ok: v && v !== "." && Number.isFinite(Number(v)) }; }).filter((x) => x.ok).map(({ date, value }) => ({ date, value }));
 }
+// Liquidité nette américaine (proxy gratuit de la « liquidité mondiale ») = bilan de la Fed (WALCL) - compte du Trésor
+// (WTREGEN, TGA) - reverse repo (RRPONTSYD). Les unités FRED varient (millions/milliards) : on normalise par ordre de
+// grandeur ET on refuse d'écrire un résultat hors d'une fourchette plausible (2 000-12 000 Md$) plutôt que de risquer
+// une valeur fausse. Ce n'est PAS la liquidité mondiale (il manque BCE, BoJ, PBoC) et sa relation avec le bitcoin est
+// instable : contexte seulement, jamais une règle de verdict.
+export function buildLiquidity(walcl, tga, rrp) {
+  const lastLE = (arr, d) => { let r = null; for (const x of arr) { if (x.date <= d) r = x; else break; } return r; };
+  const toBn = (v, kind) => (kind === "M" ? v / 1000 : v);
+  const unit = (arr, hi) => (arr.length && arr[arr.length - 1].value > hi ? "M" : "B");
+  if (!walcl.length || !tga.length || !rrp.length) return null;
+  const uW = unit(walcl, 50000), uT = unit(tga, 20000), uR = unit(rrp, 20000);
+  const pts = [];
+  for (const w of walcl) {
+    const t = lastLE(tga, w.date), r = lastLE(rrp, w.date);
+    if (!t || !r) continue;
+    const net = toBn(w.value, uW) - toBn(t.value, uT) - toBn(r.value, uR);
+    if (!(net > 2000 && net < 12000)) continue;
+    pts.push({ date: w.date, net_bn: Math.round(net) });
+  }
+  if (pts.length < 14) return null;
+  const last = pts[pts.length - 1];
+  const chg = (n) => { const b = pts[pts.length - 1 - n]; return b ? Math.round(((last.net_bn / b.net_bn - 1) * 100) * 10) / 10 : null; };
+  const c4 = chg(4), c13 = chg(13);
+  const trend = c13 === null ? null : c13 > 1 ? "en hausse" : c13 < -1 ? "en baisse" : "stable";
+  return { net_liquidity_bn: last.net_bn, date: last.date, change_4w_pct: c4, change_13w_pct: c13, trend, components_bn: { fed_assets: Math.round(toBn(walcl[walcl.length - 1].value, uW)), tga: Math.round(toBn(tga[tga.length - 1].value, uT)), rrp: Math.round(toBn(rrp[rrp.length - 1].value, uR)) }, source: "FRED : WALCL - WTREGEN - RRPONTSYD (proxy américain, pas la liquidité mondiale)" };
+}
+
 // Variation du taux directeur plafond sur la série (points de pourcentage) et position déduite : règle, pas un avis.
 export function stanceFromChange(changePts) {
   if (!Number.isFinite(changePts)) return null;
@@ -55,6 +82,9 @@ async function main() {
   const series = async (id, days) => { try { return parseFredSeries(await text(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)}`), id); } catch (e) { errors.push(`FRED ${id} : ${e.message}`); return []; } };
   const upSeries = await series("DFEDTARU", 200), unrate = await series("UNRATE", 120), payems = await series("PAYEMS", 120);
   const change6m = upSeries.length > 1 ? Math.round((upSeries[upSeries.length - 1].value - upSeries[0].value) * 100) / 100 : null;
+  let liquidity = null;
+  try { liquidity = buildLiquidity(await series("WALCL", 140), await series("WTREGEN", 140), await series("RRPONTSYD", 140)); } catch (e) { errors.push(`liquidité : ${e.message}`); }
+  if (!liquidity) errors.push("liquidité : séries FRED indisponibles ou hors fourchette plausible");
   let press = [];
   try { press = parseRssItems(await text("https://www.federalreserve.gov/feeds/press_monetary.xml"), 6); } catch (e) { errors.push(`Fed RSS : ${e.message}`); }
   let news = [];
@@ -67,6 +97,7 @@ async function main() {
     treasury_2y: y2 ? { pct: y2.value, date: y2.date } : (prev && prev.treasury_2y) || null,
     treasury_10y: y10 ? { pct: y10.value, date: y10.date } : (prev && prev.treasury_10y) || null,
     curve_2s10s_pts: y2 && y10 ? Math.round((y10.value - y2.value) * 100) / 100 : null,
+    liquidity: liquidity || (prev && prev.liquidity) || null,
     fed_press: press.length ? press : (prev && prev.fed_press) || [],
     fed_news: news.length ? news : (prev && prev.fed_news) || [],
     source: "FRED (CSV public), federalreserve.gov (flux RSS politique monétaire), Google Actualités",
