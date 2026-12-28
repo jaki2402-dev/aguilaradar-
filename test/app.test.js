@@ -656,8 +656,8 @@ describe("app.js — renderNotifications / renderNotificationsPage", () => {
     // donc alertItem(2), entries[2] est alertItem(0).
     const entries = dom.window.document.querySelectorAll("#notifications-body .alert-entry");
     expect(entries[0].querySelectorAll(".badge")[0].textContent).toBe("Neutre");
-    expect(entries[1].querySelectorAll(".badge")[0].textContent).toContain("Bearish");
-    expect(entries[2].querySelectorAll(".badge")[0].textContent).toContain("Bullish");
+    expect(entries[1].querySelectorAll(".badge")[0].textContent).toContain("Baissier");
+    expect(entries[2].querySelectorAll(".badge")[0].textContent).toContain("Haussier");
     // Le badge de type reste présent en plus, jamais remplacé par le sentiment (alertItem()
     // par défaut : type "seuil_technique" -> "Seuil technique").
     expect(entries[0].textContent).toContain("Seuil technique");
@@ -762,7 +762,7 @@ describe("app.js — renderAvisDuJour (synthèse quotidienne mise en avant + not
 
   it("shows a sentiment badge when the routine provided one, matching the same badge used on regular alerts", () => {
     dom.window.renderAvisDuJour([avisItem({ sentiment: "positif" })]);
-    expect(dom.window.document.getElementById("avis-du-jour").textContent).toContain("Bullish");
+    expect(dom.window.document.getElementById("avis-du-jour").textContent).toContain("Haussier");
   });
 
   it("escapes the message before inserting it (trust boundary, same rule as regular alerts)", () => {

@@ -27,7 +27,7 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, deriv, 
   const state = [`Portefeuille ${nb(last.total_value_eur)} € (${last.total_pnl_pct > 0 ? "+" : ""}${nb(last.total_pnl_pct, 1)} % vs investi${day !== null ? `, ${day > 0 ? "+" : ""}${nb(day, 1)} % sur 24 h` : ""})`];
   if (typeof fg === "number") state.push(`peur/cupidité ${nb(fg)}`);
   if (etf3 !== null) state.push(`ETF BTC 3 séances ${etf3 > 0 ? "+" : ""}${nb(etf3)} M$ (${etfOk ? "entrées confirmées" : "sorties : contexte, pas un blocage"})`);
-  const lines = [head, state.join(" · ") + "."];
+  const lines = [head]; // l'action d'abord ; les chiffres d'état viennent juste après les actions (voir plus bas)
   if (lt.length) {
     const core = acc.filter((t) => t === "BTC" || t === "ETH");
     const sat = acc.filter((t) => t !== "BTC" && t !== "ETH");
@@ -71,6 +71,7 @@ export function buildAvis({ snapshots, gauges, technical, longTerm, etf, deriv, 
       lines.push(`Signal du robot : ${n}/${verdicts.length} en ${top}.`);
     }
   }
+  lines.push(state.join(" · ") + "."); // contexte chiffré en dernier : la morale et les actions passent avant
   const entry = { id: `avis-jour-${nowIso.slice(0, 10)}`, ticker_ou_theme: "PORTEFEUILLE", type: "avis_du_jour", triggered_at: nowIso, message: lines.join("\n") };
   if (sentiment) entry.sentiment = sentiment;
   return entry;

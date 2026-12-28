@@ -3,18 +3,26 @@
 // jamais d'erreur visible. Fetch isolé (son propre try/catch, hors Promise.all partagé).
 const LT_BADGE = { ACCUMULER: "lt-acc", CONSERVER: "lt-hold", "ALLÉGER": "lt-trim" };
 
+// Lecture mobile : phrases répétées d'une ligne à l'autre abrégées (le détail complet reste dans les données).
+function ltShort(r) {
+  let t = String(r);
+  if (/^les altcoins pèsent/i.test(t)) return "plafond altcoins atteint : l'argent neuf va à BTC/ETH";
+  if (/^thèse faible/i.test(t)) return t.replace(/ : un poids ne se justifie que sur une conviction.*$/i, " : alléger progressivement");
+  return t;
+}
+
 function renderLongTerm(data) {
   const el = document.getElementById("long-term-body");
   if (!el) return;
   if (!data || !Array.isArray(data.positions) || data.positions.length === 0) { el.innerHTML = ""; return; }
   const rows = data.positions.map((p) => {
-    const why = (p.reasons || []).slice(0, 2).map(escapeHtml).join(" · ");
+    const why = (p.reasons || []).slice(0, 2).map(ltShort).map(escapeHtml).join(" · ");
     const wait = p.held_back ? ' <span class="muted">(patience : changement différé)</span>' : "";
     const tr = p.tranche ? `<div class="muted">Tranche : ${escapeHtml(p.tranche)}</div>` : "";
     const pl = p.plan;
-    const plHtml = pl ? `<div class="lt-plan">${pl.paused ? "<strong>Plan en pause : santé du projet à vérifier.</strong> " : ""}Paliers : ${pl.steps.map((x) => `<span class="lt-step ${x.reached ? "lt-step-on" : ""}">${escapeHtml(String(x.n))}. ${escapeHtml(x.share)}${x.below_price ? ` sous ${escapeHtml(String(x.below_price))} $ ou dès le ${escapeHtml(x.not_before.slice(8, 10) + "/" + x.not_before.slice(5, 7))}` : " maintenant"} — ${escapeHtml(x.reason)}</span>`).join("")}</div>` : "";
+    const plHtml = pl ? `<div class="lt-plan">${pl.paused ? "<strong>Plan en pause : santé du projet à vérifier.</strong> " : ""}Paliers : ${pl.steps.map((x) => `<span class="lt-step ${x.reached ? "lt-step-on" : ""}">${escapeHtml(String(x.n))}. ${escapeHtml(x.share)}${x.below_price ? ` sous ${escapeHtml(String(x.below_price))} $ ou dès le ${escapeHtml(x.not_before.slice(8, 10) + "/" + x.not_before.slice(5, 7))}` : " maintenant"} ${x.n === 1 ? "" : "— " + escapeHtml(x.reason)}</span>`).join("")}</div>` : "";
     const h = p.health;
-    const hl = h ? `<div class="muted">Santé : <strong>${escapeHtml(h.level)}</strong>${h.signals && h.signals.length ? " — " + h.signals.map(escapeHtml).join(" ; ") : ""}</div>` : "";
+    const hl = h && (h.level !== "RIEN DE GRAVE" || (h.signals && h.signals.length)) ? `<div class="muted">Santé : <strong>${escapeHtml(h.level)}</strong>${h.signals && h.signals.length ? " — " + h.signals.map(escapeHtml).join(" ; ") : ""}</div>` : "";
     return `<tr><td><strong>${escapeHtml(p.ticker)}</strong><div class="muted">${escapeHtml(p.role)} · ${escapeHtml(String(p.weight_pct))} %</div></td>
       <td><span class="lt-badge ${LT_BADGE[p.verdict] || ""}">${escapeHtml(p.verdict)}</span>${wait}</td>
       <td>${why}${tr}${plHtml}${hl}</td></tr>`;

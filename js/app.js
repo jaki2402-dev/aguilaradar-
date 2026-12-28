@@ -244,7 +244,17 @@ function renderJournalPage() {
   const el = document.getElementById("journal-body");
   const visible = journalSorted.slice(0, journalShown);
   const remaining = journalSorted.length - visible.length;
+  // Résumé du dernier cycle en tête : quand tous les verdicts se ressemblent, la morale tient en une ligne
+  // (le détail reste dans les cartes dessous).
+  const lastDay = journalSorted.length ? String(journalSorted[0].issued_at || "").slice(0, 10) : "";
+  const lastCycle = journalSorted.filter((v) => String(v.issued_at || "").slice(0, 10) === lastDay);
+  const byVerdict = lastCycle.reduce((a, v) => ((a[v.verdict] = (a[v.verdict] || 0) + 1), a), {});
+  const kinds = Object.keys(byVerdict);
+  const journalSummary = lastCycle.length > 2
+    ? `<p class="journal-summary"><strong>Dernier cycle (${escapeHtml(lastDay.slice(8, 10) + "/" + lastDay.slice(5, 7))}) : ${kinds.map((k) => `${byVerdict[k]} ${escapeHtml(k)}`).join(", ")}.</strong>${kinds.length === 1 ? " Même verdict partout : c'est le régime de marché, pas un tri entre projets." : ""}</p>`
+    : "";
   el.innerHTML =
+    journalSummary +
     visible
       .map(
         (v, i) => `
@@ -300,6 +310,10 @@ const ALERT_TYPE_LABELS = {
   seuil_technique: "Seuil technique",
   signal_technique: "Signal technique",
   actualite_macro: "Actu macro",
+  rapport_equipe: "Équipe",
+  mouvement_jour: "Mouvement 24 h",
+  fed_communique: "Fed",
+  geopolitique: "Géopolitique",
   actualite_favori: "Actu favori",
   actualite_generale: "Actu crypto",
   avis_du_jour: "Avis du jour",
@@ -316,10 +330,17 @@ const ALERT_TYPE_LABELS = {
 // normalizeRecommendation dans portfolio.js) : la valeur vient d'un modèle via une routine,
 // jamais garantie caractère pour caractère.
 const SENTIMENT_BADGES = {
-  positif: { cls: "badge-achat", text: "▲ Bullish" },
-  negatif: { cls: "badge-vente", text: "▼ Bearish" },
+  positif: { cls: "badge-achat", text: "▲ Haussier" },
+  negatif: { cls: "badge-vente", text: "▼ Baissier" },
   neutre: { cls: "badge-neutral", text: "Neutre" },
 };
+// Date courte lisible (« 27/12 02:47 ») à la place de l'horodatage ISO brut.
+function fmtShortDate(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso || "");
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 function sentimentBadgeHtml(sentiment) {
   if (!sentiment) return "";
   const key = sentiment.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -397,8 +418,8 @@ function renderNotificationsPage() {
         return `
       <div class="alert-entry type-${a.type || ""}">
         <div class="log-header">
-          <span><strong>${a.ticker_ou_theme || a.ticker || ""}</strong> · ${a.triggered_at}</span>
-          <span class="alert-badges">${sentimentBadgeHtml(a.sentiment)}<span class="badge badge-warning">${ALERT_TYPE_LABELS[a.type] || a.type}</span></span>
+          <span><strong>${a.ticker_ou_theme || a.ticker || ""}</strong> · ${fmtShortDate(a.triggered_at)}</span>
+          <span class="alert-badges">${a.type === "rapport_equipe" ? "" : sentimentBadgeHtml(a.sentiment)}<span class="badge badge-warning">${ALERT_TYPE_LABELS[a.type] || a.type}</span></span>
         </div>
         ${renderClampableText(a.message)}
         ${a.source ? `<p class="hint">Source : ${escapeHtml(a.source)}</p>` : ""}
