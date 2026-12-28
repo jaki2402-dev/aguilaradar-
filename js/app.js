@@ -111,7 +111,7 @@ function favorisCaveat(verdicts) {
   const resolved = (verdicts || []).filter((v) => v.status === "resolved");
   const st = typeof computeEngineStats === "function" && resolved.length ? computeEngineStats(resolved) : null;
   const acc = st && Number.isFinite(st.accuracyPct) ? ` Exactitude mesurée : ${st.accuracyPct.toFixed(0)} % sur ${st.total} verdicts vérifiés.` : "";
-  return `Repères de timing court terme, pas des ordres.${acc} Pour décider, suis la Stratégie long terme (onglet Portefeuille).`;
+  return `Repères de timing, pas des ordres.${acc} Pour décider : Stratégie long terme (Portefeuille).`;
 }
 
 function renderFavorisSummary(verdicts) {
@@ -129,6 +129,7 @@ function renderFavorisSummary(verdicts) {
     }
     counts[latest.verdict] += 1;
   });
+  const uniform = FAVORIS.length > 1 && [counts.ACHAT, counts.VENTE, counts.ATTENTE].some((c) => c === FAVORIS.length - unanalyzed && c > 1);
   el.innerHTML = `
     <div class="stat-row">
       <div class="stat-card accent-teal"><div class="stat-label">Achat</div><div class="stat-value positive">${counts.ACHAT}</div></div>
@@ -136,7 +137,7 @@ function renderFavorisSummary(verdicts) {
       <div class="stat-card accent-gold"><div class="stat-label">Attente</div><div class="stat-value">${counts.ATTENTE}</div></div>
       <div class="stat-card accent-indigo"><div class="stat-label">Pas encore analysé</div><div class="stat-value">${unanalyzed}</div></div>
     </div>
-    <p class="muted verdict-caveat">${favorisCaveat(verdicts)}</p>`;
+    <p class="muted verdict-caveat">${uniform ? `<strong>Tous les favoris ont le même verdict : c'est le régime de marché, pas un tri entre projets.</strong> ` : ""}${favorisCaveat(verdicts)}</p>`;
 }
 
 const HEAT_TIER_CLASSES = ["heat-pos-1", "heat-pos-2", "heat-pos-3", "heat-neg-1", "heat-neg-2", "heat-neg-3"];

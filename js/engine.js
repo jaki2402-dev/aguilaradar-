@@ -315,12 +315,12 @@ function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGrou
     const selfAssessment = !enoughForVerdict
       ? `Encore trop peu de verdicts vérifiés (${stats.total} sur un minimum de ${MIN_RESOLVED_FOR_SELF_ASSESSMENT} recommandé) pour juger la performance du moteur. Avec un échantillon aussi petit, un seul verdict faux ou juste fait basculer l'exactitude entre 0 % et 100 % sans que ça reflète une vraie tendance — les chiffres bruts ci-dessous restent exacts et affichés en toute transparence, mais aucun jugement global ("bat la référence", "pire que le hasard"...) n'est fiable avant ce seuil.`
       : edge > 15
-        ? `Le moteur bat nettement la référence (${edge.toFixed(0)} points d'avance) — avantage réel sur cet échantillon, à confirmer dans la durée.`
+        ? `Le moteur bat nettement la référence (${edge.toFixed(0)} points). À confirmer dans la durée.`
         : edge > 3
-        ? `Le moteur bat la référence de ${edge.toFixed(0)} points — un avantage réel mais modeste, qui se joue sur la répétition, jamais sur un seul verdict.`
+        ? `Le moteur bat la référence de ${edge.toFixed(0)} points : avantage modeste.`
         : edge > -3
-        ? `Le moteur ne fait pas mieux qu'une supposition naïve pour l'instant (écart de ${edge.toFixed(0)} points). Ses verdicts ne doivent pas être suivis mécaniquement tant que ça reste vrai.`
-        : `Le moteur fait actuellement moins bien que le hasard (${edge.toFixed(0)} points) — un vrai problème que la correction automatique doit adresser en priorité, pas un détail.`;
+        ? `Le moteur ne fait pas mieux qu'une supposition naïve (écart de ${edge.toFixed(0)} points). Ne suis pas ses verdicts à la lettre.`
+        : `Le moteur fait moins bien que le hasard (${edge.toFixed(0)} points). Ne te fie pas à ses verdicts courts ; il se corrige.`;
     const selfAssessmentBlock = !enoughForVerdict
       ? `<div class="empty-state">${renderClampableText(selfAssessment)}</div>`
       : `<div class="detail-opinion" style="margin-bottom:16px;">
@@ -336,7 +336,7 @@ function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGrou
         <div class="stat-card accent-indigo"><div class="stat-label">Taux de couverture</div><div class="stat-value">${stats.coveragePct.toFixed(0)} %</div></div>
         <div class="stat-card accent-violet"><div class="stat-label">F1 macro</div><div class="stat-value">${stats.f1Macro !== null ? stats.f1Macro.toFixed(0) : "—"}</div></div>
       </div>
-      <p class="hint">Couverture = part des verdicts où le moteur a vraiment tranché (Achat/Vente) plutôt que de s'abriter derrière Attente. Seuil de mouvement directionnel : chaque verdict enregistre le seuil qui a réellement servi à le juger (±${THRESHOLDS.directionalMovePct} % par défaut), jamais rétroactif — une calibration par actif reste possible à l'avenir, mais aucune variation réelle n'apparaît encore dans l'historique actuel.</p>`;
+      <p class="hint">Couverture = part des verdicts qui tranchent (Achat/Vente) au lieu d'attendre.</p>`;
     wireClampToggles(matrixEl);
 
     matrixTableEl.innerHTML = `
@@ -372,7 +372,7 @@ function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGrou
           }).join("")}
         </tbody>
       </table>
-      <p class="hint">Précision = fiabilité d'un verdict quand il est émis. Rappel = capacité à ne pas rater les vrais mouvements. F1 = équilibre entre les deux (0 à 100).</p>`;
+      <p class="hint">Précision = verdicts justes quand il parle. Rappel = mouvements réels repérés. F1 = équilibre (0 à 100).</p>`;
   }
 
   const log = (engineHistory && engineHistory.correction_log) || [];
