@@ -86,3 +86,19 @@ describe("santé du projet", () => {
     expect(health({ change_pct: { "90d": -12 }, drawdown_from_365d_high_pct: -50, supply: { market_cap_usd: 100, fdv_usd: 100, volume_24h_usd: 10 } }, btc).level).toBe("RIEN DE GRAVE");
   });
 });
+
+describe("plan d'achat par paliers", () => {
+  it("ancré sur le prix d'émission, palier 2 par prix OU délai, pause si santé dégradée, rien hors ACCUMULER", async () => {
+    const { buildPlan } = await import("../scripts/long-term.mjs");
+    const base = { verdict: "ACCUMULER", priceAtIssue: 100, issuedAt: "2026-12-21T00:00:00Z", healthLevel: "RIEN DE GRAVE" };
+    const a = buildPlan({ ...base, priceNow: 90, nowIso: "2026-12-27T00:00:00Z" });
+    expect(a.steps.map((s) => s.reached)).toEqual([true, false, false]);
+    expect(a.steps[1].below_price).toBe(85);
+    const b = buildPlan({ ...base, priceNow: 84, nowIso: "2026-12-27T00:00:00Z" });
+    expect(b.steps[1]).toMatchObject({ reached: true, reason: "prix atteint" });
+    const c = buildPlan({ ...base, priceNow: 99, nowIso: "2027-01-25T00:00:00Z" });
+    expect(c.steps[1]).toMatchObject({ reached: true, reason: "délai écoulé" });
+    expect(buildPlan({ ...base, healthLevel: "SIGNAL À SURVEILLER", priceNow: 90, nowIso: "2026-12-27T00:00:00Z" }).paused).toBe(true);
+    expect(buildPlan({ ...base, verdict: "CONSERVER", priceNow: 90, nowIso: "2026-12-27T00:00:00Z" })).toBeNull();
+  });
+});

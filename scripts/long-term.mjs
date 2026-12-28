@@ -102,6 +102,26 @@ function resolveHorizons(entry, price, btcPrice, btcAtIssue, nowIso) {
 }
 
 // Fonction pure : retourne le nouveau contenu du fichier.
+// Plan d'achat par paliers (verdict ACCUMULER seulement) : RÈGLE DE PATIENCE ancrée sur le prix et la date d'émission
+// du verdict (le plan ne dérive donc pas d'un jour à l'autre) — ce n'est ni une prévision ni un niveau « magique » :
+// palier 1 maintenant, palier 2 si le prix recule de 15 % OU après 30 jours, palier 3 à -30 % OU 60 jours.
+// Un projet dont la santé n'est plus « RIEN DE GRAVE » met le plan en pause (la baisse seule n'est pas une preuve,
+// mais un signal de santé oui). `state` est calculé ici : le site n'affiche que le résultat.
+export function buildPlan({ verdict, priceAtIssue, issuedAt, priceNow, healthLevel, nowIso }) {
+  if (verdict !== "ACCUMULER" || !Number.isFinite(priceAtIssue) || priceAtIssue <= 0 || !issuedAt) return null;
+  const steps = [
+    { n: 1, share: "1/3", below_price: null, not_before: issuedAt },
+    { n: 2, share: "1/3", below_price: priceAtIssue * 0.85, not_before: addDays(issuedAt, 30) },
+    { n: 3, share: "1/3", below_price: priceAtIssue * 0.7, not_before: addDays(issuedAt, 60) },
+  ].map((x) => {
+    const byPrice = x.below_price !== null && Number.isFinite(priceNow) && priceNow <= x.below_price;
+    const byDate = Date.parse(nowIso) >= Date.parse(x.not_before);
+    return { n: x.n, share: x.share, below_price: x.below_price === null ? null : Number(x.below_price.toPrecision(4)), not_before: x.not_before.slice(0, 10), reached: x.n === 1 ? true : byPrice || byDate, reason: x.n === 1 ? "maintenant" : byPrice ? "prix atteint" : byDate ? "délai écoulé" : "à venir" };
+  });
+  const paused = healthLevel && healthLevel !== "RIEN DE GRAVE";
+  return { basis: "règle de patience, pas une prévision", paused: !!paused, steps };
+}
+
 export function build({ favoris, portfolio, technical, thesis, gauges, previous, nowIso }) {
   const fg = gauges && gauges.fear_greed && Number.isFinite(gauges.fear_greed.value) ? gauges.fear_greed.value : null;
   const held = (portfolio.positions || []).filter((p) => p.qty > 0);
@@ -143,6 +163,7 @@ export function build({ favoris, portfolio, technical, thesis, gauges, previous,
       rule_v: RULE_VERSION, quality: q.label, conviction: q.conviction, zone_score: zone.score,
       measures: { drawdown_365d_pct: t.drawdown_from_365d_high_pct ?? null, sma200_gap_pct: t.sma200_gap_pct ?? null, valuation_score: t.valuation ? t.valuation.score : null, fear_greed: fg },
       issued_at, price_at_issue, btc_at_issue, held_back, horizons };
+    entry.plan = buildPlan({ verdict, priceAtIssue: price_at_issue, issuedAt: issued_at, priceNow: t.price_usd, healthLevel: entry.health && entry.health.level, nowIso });
     resolveHorizons(entry, t.price_usd, btcNow, btc_at_issue, nowIso);
     return entry;
   });
