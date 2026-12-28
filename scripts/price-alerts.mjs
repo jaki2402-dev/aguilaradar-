@@ -84,7 +84,7 @@ export function buildPriceAlerts(verdicts, alerts, prices, now = new Date()) {
 
 async function fetchPrices(ids) {
   const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids.join(",")}&vs_currencies=eur,usd`;
-  const res = await fetchRetry(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, { headers: { accept: "application/json" } }, 5);
   if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
   const body = await res.json();
   const pick = (cur) => Object.fromEntries(Object.entries(body).map(([id, v]) => [id, v && v[cur]]));
@@ -108,7 +108,8 @@ async function main() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
-    console.error(err.message);
-    process.exit(1);
+    // Panne passagère (ex. CoinGecko 429) : ce passage est sauté, le suivant (≤ 6 h) rattrape ; ne jamais bloquer les étapes suivantes.
+    console.error(`Passage sauté : ${err.message}`);
+    process.exit(0);
   });
 }
