@@ -3,7 +3,8 @@
 function etfBarsSvg(series) {
   const pts = (series || []).slice(-22);
   if (pts.length < 2) return "";
-  const w = 320, h = 110, padX = 6, mid = h / 2;
+  const p0 = pts[0], p1 = pts[pts.length - 1];
+  const w = 320, h = 80, padX = 6, mid = h / 2;
   const maxAbs = Math.max(...pts.map((p) => Math.abs(p.net_musd)), 1);
   const slot = (w - 2 * padX) / pts.length;
   const bw = Math.max(3, slot * 0.7);
@@ -14,7 +15,7 @@ function etfBarsSvg(series) {
     const lab = `${p.date.slice(8, 10)}/${p.date.slice(5, 7)} : ${p.net_musd > 0 ? "+" : ""}${String(p.net_musd).replace(".", ",")} M$`;
     return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hh, 0.8).toFixed(1)}" class="${p.net_musd >= 0 ? "etf-in" : "etf-out"}"><title>${escapeHtml(lab)}</title></rect>`;
   }).join("");
-  return `<svg class="etf-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Flux nets quotidiens"><line x1="0" y1="${mid}" x2="${w}" y2="${mid}" class="etf-axis" />${bars}</svg>`;
+  return `<svg class="etf-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Flux nets quotidiens"><line x1="0" y1="${mid}" x2="${w}" y2="${mid}" class="etf-axis" />${bars}</svg><div class="etf-dates"><span>${p0.date.slice(8, 10)}/${p0.date.slice(5, 7)}</span><span>${p1.date.slice(8, 10)}/${p1.date.slice(5, 7)}</span></div>`;
 }
 
 // Séances US (lun-ven) manquantes entre le dernier relevé et aujourd'hui (jour courant exclu).
