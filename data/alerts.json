@@ -3050,5 +3050,35 @@
     "sentiment": "négatif",
     "message": "GRT : -6,12 % depuis l'émission du verdict VENTE du 27/12 (0,014074 $ → 0,013212 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261228-ondo-seuil",
+    "ticker_ou_theme": "ONDO",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-28T19:30:28Z",
+    "verdict_id": "v-20261227-ondo",
+    "sentiment": "négatif",
+    "message": "ONDO : -6,28 % depuis l'émission du verdict VENTE du 27/12 (0,15401 $ → 0,14434 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261228-tia-seuil",
+    "ticker_ou_theme": "TIA",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-28T19:30:28Z",
+    "verdict_id": "v-20261227-tia",
+    "sentiment": "négatif",
+    "message": "TIA : -5,84 % depuis l'émission du verdict VENTE du 27/12 (0,24213 $ → 0,22799 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261228-jup-seuil",
+    "ticker_ou_theme": "JUP",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-28T19:30:28Z",
+    "verdict_id": "v-20261227-jup",
+    "sentiment": "négatif",
+    "message": "JUP : -5,26 % depuis l'émission du verdict VENTE du 27/12 (0,19713 $ → 0,18677 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
   }
 ]
