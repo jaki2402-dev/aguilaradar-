@@ -105,6 +105,15 @@ function updateFavorisVerdicts(verdicts) {
 // calcul "dernier verdict par actif" que updateFavorisVerdicts juste au-dessus (une seule
 // source de vérité), pour ne jamais afficher un chiffre qui contredirait les badges déjà
 // visibles sur les tuiles.
+// Honnêteté d'affichage : ces verdicts sont un repère de TIMING à court terme, pas une consigne. On affiche leur
+// exactitude mesurée (même calcul en direct que l'onglet Moteur) et on renvoie vers la stratégie long terme.
+function favorisCaveat(verdicts) {
+  const resolved = (verdicts || []).filter((v) => v.status === "resolved");
+  const st = typeof computeEngineStats === "function" && resolved.length ? computeEngineStats(resolved) : null;
+  const acc = st && Number.isFinite(st.accuracyPct) ? ` Exactitude mesurée : ${st.accuracyPct.toFixed(0)} % sur ${st.total} verdicts vérifiés.` : "";
+  return `Repères de timing court terme, pas des ordres.${acc} Pour décider, suis la Stratégie long terme (onglet Portefeuille).`;
+}
+
 function renderFavorisSummary(verdicts) {
   const el = document.getElementById("favoris-summary");
   if (!el) return;
@@ -126,7 +135,8 @@ function renderFavorisSummary(verdicts) {
       <div class="stat-card accent-gray"><div class="stat-label">Vente</div><div class="stat-value negative">${counts.VENTE}</div></div>
       <div class="stat-card accent-gold"><div class="stat-label">Attente</div><div class="stat-value">${counts.ATTENTE}</div></div>
       <div class="stat-card accent-indigo"><div class="stat-label">Pas encore analysé</div><div class="stat-value">${unanalyzed}</div></div>
-    </div>`;
+    </div>
+    <p class="muted verdict-caveat">${favorisCaveat(verdicts)}</p>`;
 }
 
 const HEAT_TIER_CLASSES = ["heat-pos-1", "heat-pos-2", "heat-pos-3", "heat-neg-1", "heat-neg-2", "heat-neg-3"];
