@@ -224,19 +224,34 @@
           "funding_pct": 0.00488
         }
       }
+    },
+    {
+      "at": "2026-12-28T03:07:13Z",
+      "assets": {
+        "BTC": {
+          "price": 48455.3,
+          "oi_usd": 1662458189,
+          "funding_pct": 0.00609
+        },
+        "ETH": {
+          "price": 1556.72,
+          "oi_usd": 1069061315,
+          "funding_pct": 0.0020099999999999996
+        }
+      }
     }
   ],
-  "updated_at": "2026-12-27T20:46:31Z",
+  "updated_at": "2026-12-28T03:07:13Z",
   "source": "OKX API publique (ticker, funding-rate, open-interest, liquidation-orders) — signal indirect, échantillon des liquidations récentes",
   "assets": {
     "BTC": {
       "ticker": "BTC",
-      "price": 49950.4,
-      "change24h": 1.06,
-      "funding_pct": 0.004690000000000001,
-      "oi_usd": 1759300426,
-      "liq_short_usd": 871313,
-      "liq_long_usd": 585274,
+      "price": 48455.3,
+      "change24h": -1.58,
+      "funding_pct": 0.00609,
+      "oi_usd": 1662458189,
+      "liq_short_usd": 0,
+      "liq_long_usd": 658206,
       "verdict": {
         "label": "Rien d'anormal",
         "code": "calme",
@@ -245,12 +260,12 @@
     },
     "ETH": {
       "ticker": "ETH",
-      "price": 1597.87,
-      "change24h": 1.15,
-      "funding_pct": 0.00488,
-      "oi_usd": 1123872909,
-      "liq_short_usd": 852351,
-      "liq_long_usd": 221932,
+      "price": 1556.72,
+      "change24h": -1.26,
+      "funding_pct": 0.0020099999999999996,
+      "oi_usd": 1069061315,
+      "liq_short_usd": 0,
+      "liq_long_usd": 628130,
       "verdict": {
         "label": "Rien d'anormal",
         "code": "calme",

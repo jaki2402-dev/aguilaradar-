@@ -6436,13 +6436,13 @@
     "price_at_issue": 0.110024,
     "currency": "USD",
     "resolves_at": "2026-12-28T00:45:44Z",
-    "status": "pending",
+    "status": "resolved",
     "outcome": {
-      "price_at_resolution": null,
-      "actual_move_pct": null,
-      "actual_direction": null,
-      "verdict_correct": null,
-      "resolved_at": null
+      "price_at_resolution": 0.100167,
+      "actual_move_pct": -8.96,
+      "actual_direction": "VENTE",
+      "verdict_correct": true,
+      "resolved_at": "2026-12-28T03:01:04Z"
     },
     "threshold_pct": 5,
     "regime_at_issue": "risk-off",
@@ -6494,13 +6494,13 @@
     "price_at_issue": 4.90717,
     "currency": "USD",
     "resolves_at": "2026-12-28T00:45:44Z",
-    "status": "pending",
+    "status": "resolved",
     "outcome": {
-      "price_at_resolution": null,
-      "actual_move_pct": null,
-      "actual_direction": null,
-      "verdict_correct": null,
-      "resolved_at": null
+      "price_at_resolution": 5.03102,
+      "actual_move_pct": 2.52,
+      "actual_direction": "ATTENTE",
+      "verdict_correct": false,
+      "resolved_at": "2026-12-28T03:01:04Z"
     },
     "threshold_pct": 5,
     "regime_at_issue": "risk-off",
@@ -7159,6 +7159,180 @@
       "source": "technical-favoris",
       "rsi14": 48,
       "sma200_gap_pct": -15.9,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261228-aioz",
+    "issued_at": "2026-12-28T03:07:12Z",
+    "asset": "aioz-network",
+    "ticker": "AIOZ",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 63,
+    "signals_used": [
+      "RSI 14 j à 52,4",
+      "Cours 17,7 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : 6,9 % ; 30 j : -19,0 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 63 % sur 959 cas. Tendance de fond baissière (-18 % vs moyenne 200 j), élan positif ; RSI 52 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 52, -18 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.0582226,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T03:07:12Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 63,
+      "sample_n": 959,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 207,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 55.5 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-28T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 52.4,
+      "sma200_gap_pct": -17.7,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261228-arb",
+    "issued_at": "2026-12-28T03:07:12Z",
+    "asset": "arbitrum",
+    "ticker": "ARB",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 63,
+    "signals_used": [
+      "RSI 14 j à 53,1",
+      "Cours 18,7 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : -8,1 % ; 30 j : -12,2 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 63 % sur 959 cas. Tendance de fond baissière (-19 % vs moyenne 200 j), élan positif ; RSI 53 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 53, -19 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 0.101059,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T03:07:12Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 63,
+      "sample_n": 959,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 207,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 55.5 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-28T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 53.1,
+      "sma200_gap_pct": -18.7,
+      "macd": "haussier"
+    }
+  },
+  {
+    "id": "v-20261228-inj",
+    "issued_at": "2026-12-28T03:07:12Z",
+    "asset": "injective-protocol",
+    "ticker": "INJ",
+    "verdict": "VENTE",
+    "horizon_days": 7,
+    "confidence_pct": 63,
+    "signals_used": [
+      "RSI 14 j à 56,4",
+      "Cours 14,8 % sous la moyenne 200 jours",
+      "MACD positif",
+      "Mouvement 7 j : 3,2 % ; 30 j : -20,0 %"
+    ],
+    "reasoning": "Verdict émis automatiquement (robot GitHub, sans IA) : règle regime_recent, proposition du robot VENTE, confiance mesurée 63 % sur 959 cas. Tendance de fond baissière (-15 % vs moyenne 200 j), élan positif ; RSI 56 neutre. Aucune actualité ni analyse fondamentale prise en compte (non évalué).",
+    "resume": "Règle regime_recent : VENTE, RSI 56, -15 % vs moyenne 200 j (automatique).",
+    "price_at_issue": 5.06305,
+    "currency": "USD",
+    "resolves_at": "2027-01-04T03:07:12Z",
+    "status": "pending",
+    "outcome": {
+      "price_at_resolution": null,
+      "actual_move_pct": null,
+      "actual_direction": null,
+      "verdict_correct": null,
+      "resolved_at": null
+    },
+    "threshold_pct": 5,
+    "regime_at_issue": "risk-off",
+    "signal_consensus": {
+      "technique": "neutre",
+      "fondamental": "non évalué",
+      "macro": "baissier",
+      "accord_count": 1
+    },
+    "decision_rule": "regime_recent",
+    "proposed_at_issue": {
+      "rule": "regime_recent",
+      "verdict": "VENTE",
+      "raw_verdict": "VENTE",
+      "corrected": false,
+      "confidence_pct": 63,
+      "sample_n": 959,
+      "context": "bitcoin en élan positif, peur (< 45)",
+      "context_n": 207,
+      "basis": "Régime récent : VENTE",
+      "vigilance": [
+        "Bitcoin vs sa moyenne 200 j bas : la règle s'y est trompée 55.5 % du temps (319 cas)"
+      ]
+    },
+    "technical_at_issue": {
+      "as_of": "2026-12-28T00:00:00Z",
+      "source": "technical-favoris",
+      "rsi14": 56.4,
+      "sma200_gap_pct": -14.8,
       "macd": "haussier"
     }
   }

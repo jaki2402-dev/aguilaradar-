@@ -1,21 +1,23 @@
 {
-  "updated_at": "2026-12-27T20:46:39Z",
-  "resume": "Les 15 robots sont à jour.",
+  "updated_at": "2026-12-28T03:07:21Z",
+  "resume": "3 robot(s) à surveiller sur 15 : Léa, Paul, Fabien.",
   "robots": [
     {
       "prenom": "Léa",
       "role": "Alertes de seuil, mouvements 24 h, peur/cupidité (notifications), jauges",
       "workflow": "price-alerts.yml",
-      "statut": "ok",
-      "details": [],
+      "statut": "erreur",
+      "details": [
+        "dernier passage du workflow price-alerts.yml en échec"
+      ],
       "derniere_donnee": "2026-12-27T17:07:06Z",
-      "age_h": 3.7,
+      "age_h": 10,
       "dernier_passage": {
-        "conclusion": "success",
-        "at": "2026-12-27T17:05:03Z"
+        "conclusion": "failure",
+        "at": "2026-12-28T02:20:49Z"
       },
-      "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jours_de_probleme": 1,
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Noé",
@@ -23,29 +25,31 @@
       "workflow": "news-feed.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T19:44:40Z",
-      "age_h": 1,
+      "derniere_donnee": "2026-12-28T01:37:43Z",
+      "age_h": 1.5,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T19:44:25Z"
+        "at": "2026-12-28T01:37:31Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Paul",
       "role": "Valeur du portefeuille (1 point par jour)",
       "workflow": "price-alerts.yml",
-      "statut": "ok",
-      "details": [],
-      "derniere_donnee": "2026-12-27T09:23:13Z",
-      "age_h": 11.4,
+      "statut": "erreur",
+      "details": [
+        "dernier passage du workflow price-alerts.yml en échec"
+      ],
+      "derniere_donnee": "2026-12-27T22:21:39Z",
+      "age_h": 4.8,
       "dernier_passage": {
-        "conclusion": "success",
-        "at": "2026-12-27T17:05:03Z"
+        "conclusion": "failure",
+        "at": "2026-12-28T02:20:49Z"
       },
-      "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jours_de_probleme": 1,
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Inès",
@@ -55,10 +59,10 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T19:09:44Z"
+        "at": "2026-12-27T23:16:36Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Max",
@@ -66,14 +70,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T20:46:30Z",
+      "derniere_donnee": "2026-12-28T03:07:12Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Éva",
@@ -81,14 +85,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T20:46:43.017Z",
+      "derniere_donnee": "2026-12-28T03:07:26.841Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Théo",
@@ -96,14 +100,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T20:46:31Z",
+      "derniere_donnee": "2026-12-28T03:07:13Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Sophie",
@@ -112,13 +116,13 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-27T20:46:39Z",
-      "age_h": 0,
+      "age_h": 6.3,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Pia",
@@ -126,14 +130,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T20:46:33Z",
+      "derniere_donnee": "2026-12-28T03:07:15Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Alice",
@@ -141,14 +145,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T02:47:13Z",
-      "age_h": 18,
+      "derniere_donnee": "2026-12-28T03:07:21Z",
+      "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Camille",
@@ -156,29 +160,31 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-27T20:46:39Z",
+      "derniere_donnee": "2026-12-28T03:07:21Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Fabien",
       "role": "Fed et macro : taux directeurs, courbe des taux, communiqués de la Fed",
       "workflow": "price-alerts.yml",
-      "statut": "ok",
-      "details": [],
+      "statut": "erreur",
+      "details": [
+        "dernier passage du workflow price-alerts.yml en échec"
+      ],
       "derniere_donnee": "2026-12-27T17:08:12Z",
-      "age_h": 3.6,
+      "age_h": 10,
       "dernier_passage": {
-        "conclusion": "success",
-        "at": "2026-12-27T17:05:03Z"
+        "conclusion": "failure",
+        "at": "2026-12-28T02:20:49Z"
       },
-      "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jours_de_probleme": 1,
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Clara",
@@ -187,13 +193,13 @@
       "statut": "ok",
       "details": [],
       "derniere_donnee": "2026-12-27T23:59:00Z",
-      "age_h": -3.2,
+      "age_h": 3.1,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Gaspard",
@@ -203,10 +209,10 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T20:42:16Z"
+        "at": "2026-12-28T00:55:47Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     },
     {
       "prenom": "Victor",
@@ -216,11 +222,15 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-27T02:41:19Z"
+        "at": "2026-12-27T20:42:15Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2026-12-27"
+      "jour": "2026-12-28"
     }
   ],
-  "a_ameliorer": []
+  "a_ameliorer": [
+    "Léa : dernier passage du workflow price-alerts.yml en échec. À surveiller (1er jour).",
+    "Paul : dernier passage du workflow price-alerts.yml en échec. À surveiller (1er jour).",
+    "Fabien : dernier passage du workflow price-alerts.yml en échec. À surveiller (1er jour)."
+  ]
 }
