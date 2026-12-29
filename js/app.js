@@ -200,7 +200,7 @@ async function refreshPrices() {
   } catch (err) {
     console.error("Erreur de rafraîchissement des prix :", err);
     document.getElementById("last-price-update").textContent =
-      "Prix indisponibles pour l'instant (nouvel essai automatique sous peu).";
+      "Prix indisponibles — nouvel essai bientôt";
   }
 }
 
@@ -382,7 +382,7 @@ function renderAvisDuJour(alerts) {
   el.innerHTML = `
     <div class="hero-card avis-du-jour-card">
       <div class="avis-du-jour-head"><span class="hint">Avis du jour</span>${sentimentBadgeHtml(latest.sentiment)}</div>
-      <div class="avis-du-jour-text"><p>${highlightKeyInfo(latest.message || "").replace(/\n/g, "<br>")}</p></div>
+      <div class="avis-du-jour-text"><p>${highlightKeyInfo(latest.message || "").split("\n").filter((l) => l.trim()).map((l, i) => `<span class="${i === 0 ? "avis-lead" : "avis-line"}">${l}</span>`).join("")}</p></div>
       <div class="hint">${new Date(latest.triggered_at).toLocaleString("fr-FR")}${staleHint}</div>
     </div>`;
 }

@@ -1527,3 +1527,24 @@ nav.tabs button[data-tab="assistant"].active { background: rgba(242,119,179,0.13
 
 .etf-dates { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-faint, #7e8ba3); margin-top: 2px; }
 .etf-next { display: block; margin-top: 4px; font-size: 12px; }
+
+/* ---- Passe design du 29/12/2026 : moins de hauteur avant le contenu, hiérarchie de l'avis du jour ---- */
+.meta { max-width: 100%; }
+.meta .live-pill, #last-deep-cycle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.section-head h2 { font-size: 1.22rem; }
+.section-icon { width: 32px; height: 32px; border-radius: 10px; }
+.section-icon svg { width: 17px; height: 17px; }
+.section-head + .section-sub, .section-head ~ .section-sub:first-of-type { margin-top: 6px; margin-bottom: 12px; font-size: 0.8rem; }
+.stat-row { gap: 8px; margin-bottom: 12px; }
+.stat-card { padding: 10px 12px; }
+.stat-label { font-size: 0.66rem; }
+.stat-value { font-size: 1.15rem; margin-top: 2px; }
+/* Avis du jour : la première ligne est la morale (grande), les suivantes sont des actions repérables. */
+.avis-du-jour-text { font-weight: 400; }
+.avis-du-jour-text .avis-lead { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
+.avis-du-jour-text .avis-line { display: block; font-size: 0.93rem; line-height: 1.5; padding: 6px 0 6px 10px; border-left: 2px solid var(--border); margin-top: 6px; color: var(--text); }
+.avis-du-jour-text .avis-line:first-of-type { border-left-color: var(--accent); }
+.alloc-rank-ticker { width: auto; min-width: 46px; font-size: 1rem; }
+.alloc-rank-row > .hint:first-of-type { margin-left: auto; }
+.alloc-reason { font-size: 0.8rem; line-height: 1.45; margin: 4px 0 0; }
+.alloc-caveat { font-size: 0.78rem; }
