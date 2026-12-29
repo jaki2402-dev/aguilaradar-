@@ -85,6 +85,14 @@ natif (colonne « Test réel », onglet Moteur) — voir P14 dans « Résolu » 
 
 ## Journal des sessions (le plus récent en haut)
 
+### 28–29/12/2026 — pannes, Victor, moteur, design visuel
+- `price-alerts` : 5 essais puis passage sauté (exit 0) + `continue-on-error` ; il relance aussi le workflow `news-feed` (GitHub espaçait le cron de 4–10 h). Cause du 28/12 : CoinGecko 429.
+- Victor (`js/assistant.js`) : mémoire des 3 derniers échanges, réponses long terme tirées de `data/long-term.json`. Incident : `const frPct` en collision avec `insights.js` → assistant.js ne se chargeait plus ; renommé `chatFrPct`, test `scripts-together.test.js` (tous les scripts ensemble).
+- Moteur : précision par période vs référence naïve (`js/engine.js`). Avant 11/10 : 25 % vs 30 % ; 11/10→22/12 (ACHAT par défaut) : 8 % vs 82 % ; depuis 22/12 (`regime_recent`) : 0 résolu, premiers résultats début janvier. Aucune règle ajoutée (18 candidates figées, risque de surapprentissage).
+- Design : `js/viz.js` (jauge, barre répartie, frise par jour, barres par paire, sparkline). Visuels sur Accueil (climat + portefeuille 30 j), Portefeuille (cœur/satellites, plafond 30 %), Favoris, Opportunités, Journal, Alertes, Moteur. Accueil réordonné (contexte élargi en haut).
+- Portefeuille : ETF avec « prochain relevé » (férié US/week-end). Flux ETF complétés à la main (Farside renvoie 403 au robot).
+- À suivre : décision sur la règle « jamais ATTENTE » après les premiers résultats de `regime_recent` ; satellites 46 % vs plafond 30 % (arbitrage de l'utilisateur) ; test corrélation liquidité↔BTC (accord requis).
+
 - 27/12/2026 — Victor surveille maintenant Clara (date de son rapport, tolérance 48 h) et Inès (âge de son dernier passage, 30 h) ; tests ajoutés. Victor devient l'assistant de l'onglet (persona dans le Worker, suggestions dynamiques, ligne équipe placée EN FIN de contexte : le relais coupe à 20 000 car. par la fin). Consignes relais : fiabilité mesurée des verdicts citée, trancher les hésitations, dire ce qui manque. Éva : jours fériés US. Sophie : repli GitHub Models → Gemini (si clé) → service sans clé. Ouvert : flux ETF BTC (Farside bloque le robot, clé `SOSOVALUE_API_KEY` facultative), graphiques TVL à préciser par capture, précision stricte du moteur 18,6 % (baseline 45,6 %).
 
 - 2026-12-22 (suite) : textes digest/macro/thèses/actus rafraîchis au 22/12 (prix CoinGecko, flux ETF semaine au 18/12 ; flux 19-22/12 non trouvés). Push app fermée : cause probable = abonnement jamais écrit dans le KV du Worker (créé avant `POST /subscribe`) ou lié à l'ancienne clé VAPID ; `js/notify.js` renvoie maintenant l'abonnement à chaque ouverture et le recrée si la clé diffère. NON vérifié de bout en bout (KV illisible d'ici) : l'utilisateur doit ouvrir l'app installée une fois, puis on observe le prochain push. `control-group.json` (58 j) non traité.

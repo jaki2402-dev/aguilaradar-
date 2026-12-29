@@ -1576,3 +1576,7 @@ nav.tabs button[data-tab="assistant"].active { background: rgba(242,119,179,0.13
 .viz-climate-item .viz-split, .viz-climate-item .viz-gauge { margin: 4px 0 0; }
 .viz-climate-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.86rem; color: var(--text-dim); margin-bottom: 6px; }
 .viz-climate-head b { font-family: var(--font-mono); font-size: 1.1rem; color: var(--text); }
+
+.viz-key i.viz-a, .viz-key i.viz-b { display: inline-block; width: 9px; height: 9px; }
+.viz-spark { display: block; width: 100%; height: 54px; margin-top: 4px; }
+.viz-climate-head small { font-size: 0.72rem; font-weight: 500; color: var(--text-dim); }

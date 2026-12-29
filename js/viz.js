@@ -55,3 +55,18 @@ function vizGroupByDay(items, keys, n) {
   }
   return Object.keys(byDay).sort().slice(-n).map((d) => ({ date: d, parts: keys.map((k) => ({ value: byDay[d][k.id] || 0, color: k.color })) }));
 }
+
+// Courbe compacte (sparkline) : values = nombres, renvoie "" si < 2 points
+function vizSparkline(values, opts) {
+  const v = (values || []).filter((x) => Number.isFinite(x));
+  if (v.length < 2) return "";
+  const o = opts || {};
+  const w = 300, h = 54, pad = 4;
+  const min = Math.min(...v), max = Math.max(...v), span = max - min || 1;
+  const pts = v.map((x, i) => [pad + (i * (w - 2 * pad)) / (v.length - 1), pad + (h - 2 * pad) * (1 - (x - min) / span)]);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const last = pts[pts.length - 1];
+  const up = v[v.length - 1] >= v[0];
+  const col = up ? "#34d399" : "#f87171";
+  return `<svg class="viz-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(o.aria || "Évolution")}" preserveAspectRatio="none"><path d="${d} L${last[0].toFixed(1)} ${h} L${pad} ${h} Z" fill="${col}" opacity="0.12"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="${col}"/></svg>`;
+}

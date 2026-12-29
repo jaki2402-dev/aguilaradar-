@@ -351,7 +351,7 @@ function sentimentBadgeHtml(sentiment) {
 // notification push reçue au même moment (le Worker Cloudflare pousse déjà toute nouvelle
 // entrée d'alerts.json sans filtrer par type, voir cloudflare-worker/worker.js) : ce bloc est
 // simplement la version "je suis déjà dans l'app" de la même information.
-function renderClimate(gauges, longTerm) {
+function renderClimate(gauges, portfolioHistory) {
   const el = document.getElementById("viz-climate");
   if (!el) return;
   const fg = gauges && gauges.fear_greed;
@@ -359,6 +359,13 @@ function renderClimate(gauges, longTerm) {
   const parts = [];
   if (fg && Number.isFinite(fg.value)) parts.push(`<div class="viz-climate-item"><div class="viz-climate-head"><span>Peur / cupidité</span><b>${fg.value}</b></div>${vizGauge(fg.value, "Indice peur et cupidité")}</div>`);
   if (dom && Number.isFinite(dom.pct)) parts.push(`<div class="viz-climate-item"><div class="viz-climate-head"><span>Poids du Bitcoin dans le marché</span><b>${String(dom.pct).replace(".", ",")} %</b></div>${vizSplitBar([{ label: "Bitcoin", value: dom.pct, color: "var(--c-opportunities)" }, { label: "Autres", value: 100 - dom.pct, color: "var(--bg-elevated)" }], { aria: "Dominance du Bitcoin" })}</div>`);
+  const snaps = ((portfolioHistory && portfolioHistory.snapshots) || []).filter((x) => Number.isFinite(x.total_value_eur)).slice(-30);
+  if (snaps.length >= 2) {
+    const first = snaps[0].total_value_eur, last = snaps[snaps.length - 1].total_value_eur;
+    const chg = first ? ((last - first) / first) * 100 : 0;
+    const eur = Math.round(last).toLocaleString("fr-FR");
+    parts.push(`<div class="viz-climate-item"><div class="viz-climate-head"><span>Mon portefeuille · ${snaps.length} jours</span><b>${eur} € <small>${chg >= 0 ? "▲" : "▼"} ${String(chg.toFixed(1)).replace(".", ",").replace("-", "")} %</small></b></div>${vizSparkline(snaps.map((x) => x.total_value_eur), { aria: "Valeur du portefeuille" })}</div>`);
+  }
   el.innerHTML = parts.length ? `<div class="card viz-climate">${parts.join("")}</div>` : "";
 }
 
@@ -799,7 +806,7 @@ async function loadAllData() {
   renderFavorisSummary(verdicts || []);
   if (window.renderPortfolio) renderPortfolio(portfolio, verdicts || [], portfolioThesis, portfolioHistory);
 
-  try { renderClimate(marketGauges); } catch (e) { /* visuel facultatif : jamais bloquant */ }
+  try { renderClimate(marketGauges, portfolioHistory); } catch (e) { /* visuel facultatif : jamais bloquant */ }
   updateFreshnessIndicator(engineHistory, opportunities, news, portfolioHistory, marketGauges, newsFeed);
 }
 
