@@ -286,6 +286,58 @@ function renderCorrectionLogEntry(entry) {
   </div>`;
 }
 
+
+// Précision par période + comparaison à une référence honnête (ajouté le 29/12/2026).
+// Le chiffre global (≈ 19 %) mélange des règles très différentes ; et une règle qui suit simplement
+// l'issue dominante des 14 derniers jours (sans aucune analyse) est la vraie barre à battre dans un
+// marché qui a un sens. Référence = issue la plus fréquente parmi les verdicts dont le résultat était
+// DÉJÀ connu le jour de l'émission (resolved_at ≤ issued_at, ≤ 14 j avant), au moins 10 résultats.
+const ENGINE_ERAS = [
+  { id: "origine", label: "Avant le 11/10 (règle d'origine)", from: "0000", to: "2026-10-11" },
+  { id: "achat_defaut", label: "11/10 → 22/12 (ACHAT par défaut)", from: "2026-10-11", to: "2026-12-22" },
+  { id: "adaptative", label: "Depuis le 22/12 (règle qui s'adapte)", from: "2026-12-22", to: "9999" },
+];
+function recentRegimeBenchmark(verdict, resolved) {
+  const t = Date.parse(verdict.issued_at);
+  const lo = t - 14 * 86400000;
+  const counts = {};
+  let n = 0;
+  for (const o of resolved) {
+    const r = Date.parse(o.outcome && o.outcome.resolved_at);
+    if (!(r <= t && r >= lo) || !o.outcome.actual_direction) continue;
+    counts[o.outcome.actual_direction] = (counts[o.outcome.actual_direction] || 0) + 1;
+    n++;
+  }
+  if (n < 10) return null;
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+}
+function computeEngineEras(resolved) {
+  const rows = resolved.filter((v) => v.outcome && v.outcome.actual_direction && v.issued_at);
+  return ENGINE_ERAS.map((era) => {
+    const inEra = rows.filter((v) => v.issued_at.slice(0, 10) >= era.from && v.issued_at.slice(0, 10) < era.to);
+    const okEngine = inEra.filter((v) => v.outcome.verdict_correct).length;
+    let nb = 0, okBench = 0, okEngineOnBench = 0;
+    for (const v of inEra) {
+      const b = recentRegimeBenchmark(v, rows);
+      if (!b) continue;
+      nb++;
+      if (b === v.outcome.actual_direction) okBench++;
+      if (v.outcome.verdict_correct) okEngineOnBench++;
+    }
+    const pct = (a, n) => (n ? (a / n) * 100 : null);
+    return { ...era, n: inEra.length, enginePct: pct(okEngine, inEra.length), nBench: nb, engineOnBenchPct: pct(okEngineOnBench, nb), benchPct: pct(okBench, nb) };
+  });
+}
+function renderEngineEras(resolved) {
+  const eras = computeEngineEras(resolved).filter((e) => e.n > 0);
+  if (!eras.length) return "";
+  const f = (v) => (v === null ? "—" : v.toFixed(0) + " %");
+  const rows = eras.map((e) => `<tr><td>${escapeHtml(e.label)}</td><td>${e.n}</td><td>${f(e.enginePct)}</td><td>${e.nBench ? f(e.benchPct) + " <span class=\"hint\">(sur " + e.nBench + ")</span>" : "—"}</td></tr>`).join("");
+  return `<div style="margin-top:14px;"><strong>Précision par période</strong>
+    <table class="matrix-table"><thead><tr><th>Période d'émission</th><th>Verdicts</th><th>Moteur</th><th>Référence « issue des 14 j précédents »</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="hint">Le chiffre global mélange des règles différentes. La référence n'analyse rien : elle répète l'issue la plus fréquente des 14 jours d'avant. Un moteur utile doit la battre ; tant qu'il ne le fait pas, ne le suis pas à la lettre.</p></div>`;
+}
+
 function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGroup) {
   const resolved = verdicts.filter((v) => v.status === "resolved");
   const pending = verdicts.filter((v) => v.status === "pending");
@@ -336,7 +388,8 @@ function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGrou
         <div class="stat-card accent-indigo"><div class="stat-label">Taux de couverture</div><div class="stat-value">${stats.coveragePct.toFixed(0)} %</div></div>
         <div class="stat-card accent-violet"><div class="stat-label">F1 macro</div><div class="stat-value">${stats.f1Macro !== null ? stats.f1Macro.toFixed(0) : "—"}</div></div>
       </div>
-      <p class="hint">Couverture = part des verdicts qui tranchent (Achat/Vente) au lieu d'attendre.</p>`;
+      <p class="hint">Couverture = part des verdicts qui tranchent (Achat/Vente) au lieu d'attendre.</p>
+      ${renderEngineEras(resolved)}`;
     wireClampToggles(matrixEl);
 
     matrixTableEl.innerHTML = `

@@ -378,3 +378,23 @@ describe("engine.js — computePaperPortfolio (calculé en direct, plus lu dans 
     expect(dom.window.computeBtcBuyHoldPct(vs)).toBeCloseTo(18.59, 2); // même chiffre que la routine au 13/09
   });
 });
+
+describe("engine.js — précision par période et référence des 14 jours précédents", () => {
+  const dom = loadPage(["config.js", "engine.js"]);
+  const mk = (issued, resolvedAt, dir, ok) => ({ status: "resolved", issued_at: issued, outcome: { actual_direction: dir, verdict_correct: ok, resolved_at: resolvedAt } });
+  it("compte par période, et la référence n'utilise que des issues déjà connues", () => {
+    const known = Array.from({ length: 12 }, (_, i) => mk(`2026-10-0${(i % 9) + 1}T00:00:00Z`, `2026-10-${String(11 + (i % 3)).padStart(2, "0")}T00:00:00Z`, "VENTE", false));
+    const v = mk("2026-10-20T00:00:00Z", "2026-11-03T00:00:00Z", "VENTE", false);
+    const eras = dom.window.computeEngineEras([...known, v]);
+    const era2 = eras.find((e) => e.id === "achat_defaut");
+    expect(era2.n).toBe(1);
+    expect(era2.nBench).toBe(1);
+    expect(era2.benchPct).toBe(100); // 12 issues VENTE connues avant le 20/10 → référence = VENTE, juste
+    expect(era2.enginePct).toBe(0);
+    expect(eras.find((e) => e.id === "adaptative").n).toBe(0);
+  });
+  it("pas de référence quand moins de 10 issues connues (jamais inventée)", () => {
+    const v = mk("2026-10-20T00:00:00Z", "2026-11-03T00:00:00Z", "VENTE", false);
+    expect(dom.window.computeEngineEras([v]).find((e) => e.id === "achat_defaut").nBench).toBe(0);
+  });
+});
