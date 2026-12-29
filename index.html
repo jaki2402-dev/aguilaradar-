@@ -136,22 +136,22 @@
         <div id="macro-regime-banner"></div>
       </div>
       <div class="digest-panel" id="digest-panel"></div>
-      <div class="hero-card">
-        <div class="hint">État du radar</div>
-        <div class="hero-stats">
-          <div><div class="hero-stat-value">15</div><div class="hero-stat-label">Favoris suivis</div></div>
-          <div><div class="hero-stat-value" id="hero-verdicts">0</div><div class="hero-stat-label">Verdicts émis</div></div>
-          <div><div class="hero-stat-value" id="hero-alerts">0</div><div class="hero-stat-label">Alertes actives</div></div>
-          <div><div class="hero-stat-value">2h</div><div class="hero-stat-label">Cycle d'analyse</div></div>
-        </div>
-      </div>
-      <div class="empty-state">
-        Les robots tournent automatiquement (cycle profond toutes les 8 h). Dernière analyse, alertes en cours et résumé du moteur se mettent à jour automatiquement ici après chaque passage.
-      </div>
 
       <details class="accueil-section" open>
-        <summary>Résumé des 7 derniers jours</summary>
-        <div class="accueil-section-body" id="weekly-digest"></div>
+        <summary>Contexte marché élargi</summary>
+        <div class="accueil-section-body">
+          <p class="section-sub">Argent frais, emploi US, ETF : le contexte du marché.</p>
+          <div id="macro-fed-body"></div>
+          <div id="market-context-body"></div>
+        </div>
+      </details>
+
+      <details class="accueil-section" open>
+        <summary>Ce qui bouge</summary>
+        <div class="accueil-section-body">
+          <p class="section-sub">Les titres de presse qui comptent pour tes projets et le marché.</p>
+          <div id="news-body"></div>
+        </div>
       </details>
 
       <details class="accueil-section" open>
@@ -163,12 +163,19 @@
       </details>
 
       <details class="accueil-section" open>
-        <summary>Ce qui bouge</summary>
-        <div class="accueil-section-body">
-          <p class="section-sub">Les titres de presse qui comptent pour tes projets et le marché.</p>
-          <div id="news-body"></div>
-        </div>
+        <summary>Résumé des 7 derniers jours</summary>
+        <div class="accueil-section-body" id="weekly-digest"></div>
       </details>
+
+      <div class="hero-card">
+        <div class="hint">État du radar</div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-value">15</div><div class="hero-stat-label">Favoris suivis</div></div>
+          <div><div class="hero-stat-value" id="hero-verdicts">0</div><div class="hero-stat-label">Verdicts émis</div></div>
+          <div><div class="hero-stat-value" id="hero-alerts">0</div><div class="hero-stat-label">Alertes actives</div></div>
+          <div><div class="hero-stat-value">8 h</div><div class="hero-stat-label">Cycle d'analyse</div></div>
+        </div>
+      </div>
 
       <details class="accueil-section accueil-more">
         <summary>Voir plus d'analyse</summary>
@@ -192,15 +199,6 @@
                 <dt>Signal précoce</dt><dd>Un mouvement de prix qui va déjà à l'encontre d'un verdict avant même son échéance — un avertissement, pas un résultat final.</dd>
                 <dt>Backtest</dt><dd>La vérification honnête des performances passées du moteur — la matrice de confusion et le taux de réussite dans l'onglet Moteur.</dd>
               </dl>
-            </div>
-          </details>
-
-          <details class="accueil-section">
-            <summary>Contexte marché élargi</summary>
-            <div class="accueil-section-body">
-              <p class="section-sub">Argent frais, emploi US, ETF : le contexte du marché.</p>
-              <div id="macro-fed-body"></div>
-              <div id="market-context-body"></div>
             </div>
           </details>
 
