@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:06:17Z",
+  "updated_at": "2026-12-29T04:23:49Z",
   "fed_funds": {
     "lower_pct": 4,
     "upper_pct": 4.25,
@@ -17,22 +17,22 @@
   },
   "treasury_2y": {
     "pct": 4.85,
-    "date": "2026-12-22"
+    "date": "2026-12-24"
   },
   "treasury_10y": {
-    "pct": 5.02,
-    "date": "2026-12-22"
+    "pct": 5.04,
+    "date": "2026-12-24"
   },
-  "curve_2s10s_pts": 0.17,
+  "curve_2s10s_pts": 0.19,
   "liquidity": {
-    "net_liquidity_bn": 5890,
-    "date": "2026-12-16",
-    "change_4w_pct": 1.1,
-    "change_13w_pct": 0.4,
-    "trend": "stable",
+    "net_liquidity_bn": 5856,
+    "date": "2026-12-23",
+    "change_4w_pct": 0.4,
+    "change_13w_pct": 1.5,
+    "trend": "en hausse",
     "components_bn": {
-      "fed_assets": 6750,
-      "tga": 850,
+      "fed_assets": 6758,
+      "tga": 900,
       "rrp": 1
     },
     "source": "FRED : WALCL - WTREGEN - RRPONTSYD (proxy américain, pas la liquidité mondiale)"
