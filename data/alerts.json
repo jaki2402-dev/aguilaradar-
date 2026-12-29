@@ -3090,5 +3090,32 @@
     "sentiment": "négatif",
     "message": "LINK : -5,06 % depuis l'émission du verdict VENTE du 27/12 (7,82 $ → 7,42 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
     "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
+  },
+  {
+    "id": "alert-20261229-eth-rsi-surachat",
+    "ticker_ou_theme": "ETH",
+    "type": "signal_technique",
+    "signal_kind": "rsi_surachat",
+    "triggered_at": "2026-12-29T04:47:34Z",
+    "sentiment": "neutre",
+    "message": "ETH entre en zone de surachat (RSI 14 j à 70) : hausse déjà étirée, le risque de repli augmente. Tendance de fond : −23 % vs moyenne 200 j. Mesure automatique sur les cours, pas un conseil.",
+    "source": "Calcul automatique (GitHub Action technical-daily) : lecture technique du jour comparée à celle de la veille, historique CoinGecko"
+  },
+  {
+    "id": "avis-jour-2026-12-29",
+    "ticker_ou_theme": "PORTEFEUILLE",
+    "type": "avis_du_jour",
+    "triggered_at": "2026-12-29T04:52:55Z",
+    "message": "PATIENCE : acheter par petites tranches, ne rien vendre dans la panique.\nACHETER 1/3 de la mise maintenant : BTC (2e tranche sous 40 000 $ ou dans 30 j) ; ETH (2e tranche sous 1 300 $ ou dans 30 j).\nTROP D'ALTCOINS : 46 % du portefeuille (plafond 30 %). Pas d'argent neuf dedans ; finance le cœur BTC/ETH en allégeant les plus faibles.\nMoteur court terme : 16/16 en VENTE = il constate la baisse en cours sur 14 j, ce n'est pas un ordre de vente. Le long terme achète par tranches parce que le prix baisse.\nPOURQUOI (IA, certitude faible) : Le marché crypto montre une légère hausse malgré un indice peur/cupidité extrême à 12/100, les flux ETF bitcoin devenant positifs le 24 décembre après deux jours négatifs.\nGARDER sans argent neuf : FET, TIA, LINK, GRT, PEAQ, INJ, JUP, TAO.\nALLÉGER si tu as besoin de liquidités : CTSI, AIOZ, FLUX.\nPortefeuille 5 218 € (-49,1 % vs investi, +2,6 % sur 24 h) · peur/cupidité 12 · ETF BTC 3 séances +224 M$ (sorties : contexte, pas un blocage).",
+    "sentiment": "positif"
+  },
+  {
+    "id": "alert-20261229-equipe",
+    "ticker_ou_theme": "ÉQUIPE",
+    "type": "rapport_equipe",
+    "triggered_at": "2026-12-29T04:52:55Z",
+    "sentiment": "négatif",
+    "message": "Victor : 1 robot(s) à surveiller sur 15 : Éva. Éva : dernière donnée il y a 125 h (tolérance 30 h). À surveiller (1er jour).",
+    "source": "data/equipe-status.json (robot Victor)"
   }
 ]

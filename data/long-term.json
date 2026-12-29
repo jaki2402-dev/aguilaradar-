@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T03:07:12Z",
+  "updated_at": "2026-12-29T04:52:45Z",
   "method": "Moteur long terme : qualité de la thèse d'abord, prix ensuite, taille enfin ; verdict stable 14 jours minimum ; évalué à 3, 6 et 12 mois. Ce n'est pas une prévision de cours ni un conseil en investissement.",
   "market": {
-    "fear_greed": 16,
+    "fear_greed": 12,
     "note": "Peur extrême : historiquement les acheteurs patients s'y renforcent par tranches, jamais en une fois."
   },
   "portfolio": {
-    "core_weight_pct": 53.4,
-    "satellite_weight_pct": 46.6,
+    "core_weight_pct": 53.7,
+    "satellite_weight_pct": 46.3,
     "satellite_cap_pct": 8,
     "satellite_total_cap_pct": 30,
     "verdict_counts": {
@@ -40,12 +40,12 @@
       "ticker": "BTC",
       "cgId": "bitcoin",
       "role": "cœur",
-      "weight_pct": 25.3,
+      "weight_pct": 25.4,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 49.2 % depuis le plus haut 1 an (+3)",
+        "repli de 49.4 % depuis le plus haut 1 an (+3)",
         "valorisation relative 9/10 (+2)",
-        "peur/cupidité 16 (+2)",
+        "peur/cupidité 12 (+2)",
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -54,10 +54,10 @@
       "conviction": 6,
       "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -49.2,
-        "sma200_gap_pct": -27.9,
+        "drawdown_365d_pct": -49.4,
+        "sma200_gap_pct": -28.2,
         "valuation_score": 9,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 47042.9,
@@ -120,12 +120,12 @@
       "ticker": "ETH",
       "cgId": "ethereum",
       "role": "cœur",
-      "weight_pct": 28.1,
+      "weight_pct": 28.3,
       "verdict": "ACCUMULER",
       "reasons": [
-        "repli de 52.9 % depuis le plus haut 1 an (+3)",
+        "repli de 53.1 % depuis le plus haut 1 an (+3)",
         "valorisation relative 6/10 (+1)",
-        "peur/cupidité 16 (+2)",
+        "peur/cupidité 12 (+2)",
         "cœur du portefeuille : zone d'achat progressif"
       ],
       "tranche": "1/3 de la mise prévue, puis réévaluer dans 30 jours (jamais tout d'un coup)",
@@ -134,10 +134,10 @@
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -52.9,
-        "sma200_gap_pct": -22.5,
+        "drawdown_365d_pct": -53.1,
+        "sma200_gap_pct": -22.7,
         "valuation_score": 6,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 1563.25,
@@ -195,14 +195,14 @@
       "health": {
         "level": "RIEN DE GRAVE",
         "signals": [
-          "fait -24.5 points de moins que le bitcoin sur 90 jours"
+          "fait -24.7 points de moins que le bitcoin sur 90 jours"
         ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
       "ticker": "FET",
       "cgId": "fetch-ai",
       "role": "satellite",
-      "weight_pct": 6.8,
+      "weight_pct": 6.7,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -212,10 +212,10 @@
       "conviction": 3,
       "zone_score": 9,
       "measures": {
-        "drawdown_365d_pct": -73.7,
-        "sma200_gap_pct": -50.7,
+        "drawdown_365d_pct": -74.4,
+        "sma200_gap_pct": -51.8,
         "valuation_score": 10,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0901858,
@@ -249,7 +249,7 @@
       "ticker": "TIA",
       "cgId": "celestia",
       "role": "satellite",
-      "weight_pct": 5.8,
+      "weight_pct": 5.9,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -259,10 +259,10 @@
       "conviction": 3,
       "zone_score": 8,
       "measures": {
-        "drawdown_365d_pct": -65.7,
-        "sma200_gap_pct": -38.1,
-        "valuation_score": 5,
-        "fear_greed": 16
+        "drawdown_365d_pct": -65.5,
+        "sma200_gap_pct": -37.8,
+        "valuation_score": 4,
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.256103,
@@ -299,17 +299,17 @@
       "weight_pct": 8.8,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 46.6 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 46.3 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 6,
       "zone_score": 5,
       "measures": {
-        "drawdown_365d_pct": -50.1,
-        "sma200_gap_pct": -22,
+        "drawdown_365d_pct": -50.9,
+        "sma200_gap_pct": -23.2,
         "valuation_score": 1,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 7.90212,
@@ -343,7 +343,7 @@
       "ticker": "GRT",
       "cgId": "the-graph",
       "role": "satellite",
-      "weight_pct": 3.4,
+      "weight_pct": 3.3,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -353,10 +353,10 @@
       "conviction": 3,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -68.8,
-        "sma200_gap_pct": -26.8,
+        "drawdown_365d_pct": -69.3,
+        "sma200_gap_pct": -27.9,
         "valuation_score": 0,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0148371,
@@ -384,13 +384,15 @@
     {
       "health": {
         "level": "RIEN DE GRAVE",
-        "signals": [],
+        "signals": [
+          "valeur totale 1.7 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
+        ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
       "ticker": "PEAQ",
       "cgId": "peaq-2",
       "role": "satellite",
-      "weight_pct": 2.5,
+      "weight_pct": 2.6,
       "verdict": "CONSERVER",
       "reasons": [
         "pas de nouvel argent : thèse non validée (3/10)"
@@ -400,10 +402,10 @@
       "conviction": 3,
       "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -63.2,
-        "sma200_gap_pct": -32.3,
+        "drawdown_365d_pct": -62.6,
+        "sma200_gap_pct": -31.1,
         "valuation_score": 2,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0173146,
@@ -440,17 +442,17 @@
       "weight_pct": 3,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 46.6 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 46.3 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -43.4,
-        "sma200_gap_pct": -14.8,
+        "drawdown_365d_pct": -44.1,
+        "sma200_gap_pct": -15.9,
         "valuation_score": 3,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-23T10:39:59Z",
       "price_at_issue": 5.04145,
@@ -495,10 +497,10 @@
       "conviction": 2,
       "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -61.2,
-        "sma200_gap_pct": -32.1,
+        "drawdown_365d_pct": -62.2,
+        "sma200_gap_pct": -33.8,
         "valuation_score": 1,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0172316,
@@ -526,7 +528,9 @@
     {
       "health": {
         "level": "RIEN DE GRAVE",
-        "signals": [],
+        "signals": [
+          "valeur totale 2 × la capitalisation : beaucoup de jetons restent à débloquer (dilution)"
+        ],
         "note": "La baisse du prix seule n'est pas une preuve. Ces signaux ne remplacent pas l'étude du projet (équipe, usage réel, revenus)."
       },
       "ticker": "JUP",
@@ -535,17 +539,17 @@
       "weight_pct": 2.2,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 46.6 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 46.3 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 4,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -48.3,
-        "sma200_gap_pct": -17.3,
-        "valuation_score": 6,
-        "fear_greed": 16
+        "drawdown_365d_pct": -48.8,
+        "sma200_gap_pct": -18.3,
+        "valuation_score": 5,
+        "fear_greed": 12
       },
       "issued_at": "2026-12-23T10:39:59Z",
       "price_at_issue": 0.198251,
@@ -590,10 +594,10 @@
       "conviction": 2,
       "zone_score": 7,
       "measures": {
-        "drawdown_365d_pct": -58.5,
-        "sma200_gap_pct": -17.7,
-        "valuation_score": 8,
-        "fear_greed": 16
+        "drawdown_365d_pct": -58.6,
+        "sma200_gap_pct": -17.8,
+        "valuation_score": 9,
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.0554023,
@@ -627,7 +631,7 @@
       "ticker": "FLUX",
       "cgId": "zelcash",
       "role": "satellite",
-      "weight_pct": 2.8,
+      "weight_pct": 2.7,
       "verdict": "ALLÉGER",
       "reasons": [
         "thèse faible (2/10) : un poids ne se justifie que sur une conviction",
@@ -638,10 +642,10 @@
       "conviction": 2,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -66.9,
-        "sma200_gap_pct": -24.3,
+        "drawdown_365d_pct": -68.4,
+        "sma200_gap_pct": -27.6,
         "valuation_score": 2,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-21T13:18:46Z",
       "price_at_issue": 0.039608,
@@ -675,20 +679,20 @@
       "ticker": "TAO",
       "cgId": "bittensor",
       "role": "satellite",
-      "weight_pct": 6.4,
+      "weight_pct": 6.3,
       "verdict": "CONSERVER",
       "reasons": [
-        "les altcoins pèsent 46.6 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
+        "les altcoins pèsent 46.3 % du portefeuille (plafond 30 %) : l'argent neuf va au cœur BTC/ETH, pas ici"
       ],
       "rule_v": 2,
       "quality": "thèse validée",
       "conviction": 5,
       "zone_score": 6,
       "measures": {
-        "drawdown_365d_pct": -47.4,
-        "sma200_gap_pct": -17.5,
+        "drawdown_365d_pct": -48.7,
+        "sma200_gap_pct": -19.5,
         "valuation_score": 3,
-        "fear_greed": 16
+        "fear_greed": 12
       },
       "issued_at": "2026-12-23T10:39:59Z",
       "price_at_issue": 167.501,

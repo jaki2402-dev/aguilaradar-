@@ -1,9 +1,59 @@
 {
-  "last_scan_at": "2026-12-27T02:46:52Z",
+  "last_scan_at": "2026-12-29T04:52:45Z",
   "scanned_count": 200,
   "excluded_meme_count": 10,
-  "methodology": "Criblage automatique du 2026-12-27 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "methodology": "Criblage automatique du 2026-12-29 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 1 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261229-apepe",
+      "ticker": "APEPE",
+      "name": "Ape and Pepe",
+      "cgId": "ape-and-pepe",
+      "image": "https://coin-images.coingecko.com/coins/images/39614/large/APEPE_200.png?1723142351",
+      "price_eur": 0.00000146,
+      "market_cap": 307502585,
+      "market_cap_rank": 113,
+      "change_24h_pct": -1.72,
+      "change_7d_pct": -13.66,
+      "change_30d_pct": 7.54,
+      "ath_change_pct": -77.74,
+      "opportunity_score": 5.2,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -13,7 % sur 7 j, à -77,7 % de son plus haut historique, rang 113, liquidité normale. Repère mesuré sur les cours du 2026-12-29 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-29T04:52:45Z",
+      "price_at_flag": 0.00000146,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-29T04:52:45Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-30T04:52:45Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-01T04:52:45Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-05T04:52:45Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-12T04:52:45Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-27T04:52:45Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261227-gno",
       "ticker": "GNO",
@@ -479,8 +529,13 @@
         },
         "j3": {
           "check_at": "2026-12-28T23:38:57Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.6656324054808564,
+            "move_pct": 0.54,
+            "validated": false,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j7": {
           "check_at": "2027-01-01T23:38:57Z",
@@ -534,8 +589,13 @@
         },
         "j3": {
           "check_at": "2026-12-28T23:24:06Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.0032153026021659874,
+            "move_pct": 4.45,
+            "validated": false,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j7": {
           "check_at": "2027-01-01T23:24:06Z",
@@ -589,8 +649,13 @@
         },
         "j3": {
           "check_at": "2026-12-28T23:24:06Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.32062208524178837,
+            "move_pct": -3.63,
+            "validated": false,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j7": {
           "check_at": "2027-01-01T23:24:06Z",
@@ -644,8 +709,13 @@
         },
         "j3": {
           "check_at": "2026-12-28T23:24:06Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.30594243141449007,
+            "move_pct": 0.53,
+            "validated": false,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j7": {
           "check_at": "2027-01-01T23:24:06Z",
@@ -1009,8 +1079,13 @@
         },
         "j7": {
           "check_at": "2026-12-29T00:16:57Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 2.6151920740024712,
+            "move_pct": 15.21,
+            "validated": true,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j14": {
           "check_at": "2027-01-05T00:16:57Z",
@@ -1069,8 +1144,13 @@
         },
         "j7": {
           "check_at": "2026-12-29T00:16:57Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.16866788938418073,
+            "move_pct": -6,
+            "validated": false,
+            "checked_at": "2026-12-29T04:46:58Z"
+          }
         },
         "j14": {
           "check_at": "2027-01-05T00:16:57Z",
@@ -5866,5 +5946,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-27T02:46:52Z"
+  "last_checked_at": "2026-12-29T04:52:45Z"
 }
