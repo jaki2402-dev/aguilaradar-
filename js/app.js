@@ -188,8 +188,7 @@ async function refreshPrices() {
     // Recalcule valeur/P&L de l'onglet Portefeuille sur ce même tick de prix (60s) — sans
     // argument : réutilise les positions/verdicts déjà chargés par le dernier loadAllData(),
     // voir portfolio.js.
-    try { renderClimate(marketGauges); } catch (e) { /* visuel facultatif : jamais bloquant */ }
-  if (window.renderPortfolio) renderPortfolio();
+    if (window.renderPortfolio) renderPortfolio();
     renderMarketPulse();
     document.getElementById("last-price-update").textContent =
       "Prix à l'instant : " + new Date().toLocaleTimeString("fr-FR");
@@ -800,6 +799,7 @@ async function loadAllData() {
   renderFavorisSummary(verdicts || []);
   if (window.renderPortfolio) renderPortfolio(portfolio, verdicts || [], portfolioThesis, portfolioHistory);
 
+  try { renderClimate(marketGauges); } catch (e) { /* visuel facultatif : jamais bloquant */ }
   updateFreshnessIndicator(engineHistory, opportunities, news, portfolioHistory, marketGauges, newsFeed);
 }
 
