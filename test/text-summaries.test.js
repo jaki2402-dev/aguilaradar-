@@ -84,7 +84,7 @@ describe("textes longs : aperçu + « Lire plus »", () => {
   const LONG = "Mise a jour Ethereum Glamsterdam : activation prevue sur le testnet Sepolia le 6 octobre 2026, integrant EIP-7732 et EIP-7928 — plus gros changement d'architecture depuis The Merge selon plusieurs sources ; date de mainnet non fixee (Q4 2026 vise).";
 
   it("actualité longue : 2 lignes dans le lien, bouton « Lire plus » hors du lien", () => {
-    const dom = loadPage(["config.js", "app.js"], { html: "<!doctype html><html><body><div id='news-body'></div></body></html>" });
+    const dom = loadPage(["config.js", "viz.js", "app.js"], { html: "<!doctype html><html><body><div id='news-body'></div></body></html>" });
     dom.window.renderNews({ items: [{ title: LONG, url: "https://example.com/a", source: "X" }, { title: "Court titre", url: "https://example.com/b", source: "Y" }] });
     const body = dom.window.document.getElementById("news-body");
     const [longItem, shortItem] = [...body.querySelectorAll(".news-item")].reverse(); // affichage du plus récent au plus ancien
@@ -97,7 +97,7 @@ describe("textes longs : aperçu + « Lire plus »", () => {
   });
 
   it("note longue du contexte marché : titre visible, aperçu + « Lire plus »", () => {
-    const dom = loadPage(["config.js", "prices.js", "cards.js", "insights.js"], { html: "<!doctype html><html><body><div id='market-context-body'></div></body></html>" });
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "insights.js"], { html: "<!doctype html><html><body><div id='market-context-body'></div></body></html>" });
     dom.window.renderMarketContext({ last_computed_at: "2026-10-10T08:50:00Z", employment_us: { unemployment_rate_pct: 4.2, market_reaction_note: LONG } });
     const note = dom.window.document.querySelector("#market-context-body .context-note");
     expect(note.querySelector("strong").textContent).toBe("Emploi");
@@ -109,7 +109,7 @@ describe("textes longs : aperçu + « Lire plus »", () => {
 
 describe("Journal : date lisible", () => {
   it("affiche « 10/10/2026 16:20 » plutôt que l'horodatage brut", () => {
-    const dom = loadPage(["config.js", "app.js"]);
+    const dom = loadPage(["config.js", "viz.js", "app.js"]);
     expect(dom.window.formatIssuedAt("2026-10-10T16:20:00Z")).toMatch(/^10\/10\/2026 \d{2}:20$/);
     expect(dom.window.formatIssuedAt("pas une date")).toBe("pas une date");
   });
@@ -137,7 +137,7 @@ describe("champ resume écrit par les routines (ajout du 10/10/2026) : en tête,
   });
 
   it("actualité : le résumé devient le lien, le texte complet est replié et l'alerte « À surveiller » lit toujours le texte complet", () => {
-    const dom = loadPage(["config.js", "app.js"], { html: "<!doctype html><html><body><div id='news-body'></div></body></html>" });
+    const dom = loadPage(["config.js", "viz.js", "app.js"], { html: "<!doctype html><html><body><div id='news-body'></div></body></html>" });
     const long = "Hack majeur sur une plateforme d'échange : 120 M$ dérobés selon plusieurs sources, retraits suspendus, enquête en cours et remboursement promis aux utilisateurs touchés.";
     dom.window.renderNews({ items: [{ title: long, resume: "Hack de 120 M$ sur une plateforme d'échange, retraits suspendus.", url: "https://example.com/a", source: "X" }] });
     const item = dom.window.document.querySelector("#news-body .news-item");
@@ -147,7 +147,7 @@ describe("champ resume écrit par les routines (ajout du 10/10/2026) : en tête,
   });
 
   it("note du contexte marché et thèse long terme : résumé en tête", () => {
-    const dom = loadPage(["config.js", "prices.js", "cards.js", "insights.js"], { html: "<!doctype html><html><body><div id='market-context-body'></div></body></html>" });
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "insights.js"], { html: "<!doctype html><html><body><div id='market-context-body'></div></body></html>" });
     dom.window.renderMarketContext({ last_computed_at: "2026-10-10T08:50:00Z", employment_us: { unemployment_rate_pct: 4.2, market_reaction_note: "Note longue.", resume: "Emploi faible, chômage à 4,2 %." } });
     const note = dom.window.document.querySelector("#market-context-body .context-note");
     expect(note.querySelector(".text-resume").textContent).toBe("Emploi faible, chômage à 4,2 %.");
@@ -157,7 +157,7 @@ describe("champ resume écrit par les routines (ajout du 10/10/2026) : en tête,
 
 describe("régime de marché : resume transmis par macroView", () => {
   it("expose le resume écrit par le cycle à côté de la note", () => {
-    const dom = loadPage(["config.js", "app.js"]);
+    const dom = loadPage(["config.js", "viz.js", "app.js"]);
     const m = dom.window.macroView({ macro_regime: { regime: "neutre", last_computed_at: new Date().toISOString(), note: "Note longue.", resume: "Régime neutre : Fed restrictive, emploi qui ralentit." } }, null);
     expect(m.resume).toBe("Régime neutre : Fed restrictive, emploi qui ralentit.");
     expect(m.note).toBe("Note longue.");

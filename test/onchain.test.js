@@ -5,7 +5,7 @@ const DAY = 86400000;
 const daysAgo = (n) => new Date(Date.now() - n * DAY).toISOString().slice(0, 10);
 
 function loadOnchainPage() {
-  return loadPage(["config.js", "prices.js", "cards.js", "onchain.js"]);
+  return loadPage(["config.js", "viz.js", "prices.js", "cards.js", "onchain.js"]);
 }
 
 describe("onchain.js — fetchBtcTvlLive", () => {

@@ -302,7 +302,7 @@ describe("detail.js — renderOpportunityHorizonsSection", () => {
 describe("detail.js — signal on-chain du Contexte élargi : phrase courte d'abord, journal replié", () => {
   const longNote = "ERC-20 sur Ethereum (contrat 0xaea46A60368A7bD060eec7Df8CBa43b7EF41Ad85). " + "Fenêtre des 48h précédant le 11/10. ".repeat(12);
   function render(onchain) {
-    const dom = loadPage(["config.js", "data-integrity.js", "prices.js", "detail.js", "app.js"]);
+    const dom = loadPage(["config.js", "viz.js", "data-integrity.js", "prices.js", "detail.js", "app.js"]);
     setGlobal(dom, "latestFavorisContext", { assets: { FET: { last_computed_at: "2026-10-11T08:23:00Z", onchain_signal: onchain } } });
     const host = dom.window.document.createElement("div");
     host.innerHTML = dom.window.renderFavorisContextSection("FET");

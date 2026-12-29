@@ -50,7 +50,7 @@ describe("Victor — ne détourne jamais une question d'investissement", () => {
 });
 
 describe("Victor — comprend le texte libre, pas seulement des questions", () => {
-  const dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "search.js", "assistant.js"]);
+  const dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "search.js", "assistant.js"]);
   const m = (q) => dom.window.detectResponseMode(q);
   it("une hésitation entre deux projets est une comparaison, même sans point d'interrogation ni 2e actif suivi", () => {
     expect(m("J'hésite entre INJ et Worldcoin pour mes 100 € de la semaine")).toBe("comparison");

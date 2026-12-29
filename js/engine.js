@@ -332,9 +332,9 @@ function renderEngineEras(resolved) {
   const eras = computeEngineEras(resolved).filter((e) => e.n > 0);
   if (!eras.length) return "";
   const f = (v) => (v === null ? "—" : v.toFixed(0) + " %");
-  const rows = eras.map((e) => `<tr><td>${escapeHtml(e.label)}</td><td>${e.n}</td><td>${f(e.enginePct)}</td><td>${e.nBench ? f(e.benchPct) + " <span class=\"hint\">(sur " + e.nBench + ")</span>" : "—"}</td></tr>`).join("");
+  const chart = vizPairBars(eras.map((e) => ({ label: `${e.label} — ${e.n} verdicts`, a: e.enginePct, b: e.nBench ? e.benchPct : null })), ["Moteur", "Référence : issue des 14 jours précédents"]);
   return `<div style="margin-top:14px;"><strong>Précision par période</strong>
-    <table class="matrix-table"><thead><tr><th>Période d'émission</th><th>Verdicts</th><th>Moteur</th><th>Référence « issue des 14 j précédents »</th></tr></thead><tbody>${rows}</tbody></table>
+    ${chart}
     <p class="hint">Le chiffre global mélange des règles différentes. La référence n'analyse rien : elle répète l'issue la plus fréquente des 14 jours d'avant. Un moteur utile doit la battre ; tant qu'il ne le fait pas, ne le suis pas à la lettre.</p></div>`;
 }
 

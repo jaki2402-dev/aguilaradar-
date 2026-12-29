@@ -131,12 +131,7 @@ function renderFavorisSummary(verdicts) {
   });
   const uniform = FAVORIS.length > 1 && [counts.ACHAT, counts.VENTE, counts.ATTENTE].some((c) => c === FAVORIS.length - unanalyzed && c > 1);
   el.innerHTML = `
-    <div class="stat-row">
-      <div class="stat-card accent-teal"><div class="stat-label">Achat</div><div class="stat-value positive">${counts.ACHAT}</div></div>
-      <div class="stat-card accent-gray"><div class="stat-label">Vente</div><div class="stat-value negative">${counts.VENTE}</div></div>
-      <div class="stat-card accent-gold"><div class="stat-label">Attente</div><div class="stat-value">${counts.ATTENTE}</div></div>
-      <div class="stat-card accent-indigo"><div class="stat-label">Pas encore analysé</div><div class="stat-value">${unanalyzed}</div></div>
-    </div>
+    ${vizSplitBar([{ label: "Achat", value: counts.ACHAT, color: VIZ_COLORS.ACHAT }, { label: "Vente", value: counts.VENTE, color: VIZ_COLORS.VENTE }, { label: "Attente", value: counts.ATTENTE, color: VIZ_COLORS.ATTENTE }, { label: "Pas encore analysé", value: unanalyzed, color: VIZ_COLORS.AUTRE }], { aria: "Répartition des verdicts des favoris" })}
     <p class="muted verdict-caveat">${uniform ? `<strong>Tous les favoris ont le même verdict : c'est le régime de marché, pas un tri entre projets.</strong> ` : ""}${favorisCaveat(verdicts)}</p>`;
 }
 
@@ -193,7 +188,8 @@ async function refreshPrices() {
     // Recalcule valeur/P&L de l'onglet Portefeuille sur ce même tick de prix (60s) — sans
     // argument : réutilise les positions/verdicts déjà chargés par le dernier loadAllData(),
     // voir portfolio.js.
-    if (window.renderPortfolio) renderPortfolio();
+    try { renderClimate(marketGauges); } catch (e) { /* visuel facultatif : jamais bloquant */ }
+  if (window.renderPortfolio) renderPortfolio();
     renderMarketPulse();
     document.getElementById("last-price-update").textContent =
       "Prix à l'instant : " + new Date().toLocaleTimeString("fr-FR");
@@ -248,12 +244,14 @@ function renderJournalPage() {
   // (le détail reste dans les cartes dessous).
   const lastDay = journalSorted.length ? String(journalSorted[0].issued_at || "").slice(0, 10) : "";
   const lastCycle = journalSorted.filter((v) => String(v.issued_at || "").slice(0, 10) === lastDay);
+  const journalStrip = vizDayStrip(vizGroupByDay(journalSorted.map((v) => ({ date: v.issued_at, key: v.verdict })), [{ id: "VENTE", color: VIZ_COLORS.VENTE }, { id: "ACHAT", color: VIZ_COLORS.ACHAT }, { id: "ATTENTE", color: VIZ_COLORS.ATTENTE }], 21), { aria: "Verdicts émis par jour", caption: "Verdicts émis par jour (rouge = vente, vert = achat, orange = attente)." });
   const byVerdict = lastCycle.reduce((a, v) => ((a[v.verdict] = (a[v.verdict] || 0) + 1), a), {});
   const kinds = Object.keys(byVerdict);
   const journalSummary = lastCycle.length > 2
     ? `<p class="journal-summary"><strong>Dernier cycle (${escapeHtml(lastDay.slice(8, 10) + "/" + lastDay.slice(5, 7))}) : ${kinds.map((k) => `${byVerdict[k]} ${escapeHtml(k)}`).join(", ")}.</strong>${kinds.length === 1 ? " Même verdict partout : c'est le régime de marché, pas un tri entre projets." : ""}</p>`
     : "";
   el.innerHTML =
+    journalStrip +
     journalSummary +
     visible
       .map(
@@ -354,6 +352,17 @@ function sentimentBadgeHtml(sentiment) {
 // notification push reçue au même moment (le Worker Cloudflare pousse déjà toute nouvelle
 // entrée d'alerts.json sans filtrer par type, voir cloudflare-worker/worker.js) : ce bloc est
 // simplement la version "je suis déjà dans l'app" de la même information.
+function renderClimate(gauges, longTerm) {
+  const el = document.getElementById("viz-climate");
+  if (!el) return;
+  const fg = gauges && gauges.fear_greed;
+  const dom = gauges && gauges.btc_dominance;
+  const parts = [];
+  if (fg && Number.isFinite(fg.value)) parts.push(`<div class="viz-climate-item"><div class="viz-climate-head"><span>Peur / cupidité</span><b>${fg.value}</b></div>${vizGauge(fg.value, "Indice peur et cupidité")}</div>`);
+  if (dom && Number.isFinite(dom.pct)) parts.push(`<div class="viz-climate-item"><div class="viz-climate-head"><span>Poids du Bitcoin dans le marché</span><b>${String(dom.pct).replace(".", ",")} %</b></div>${vizSplitBar([{ label: "Bitcoin", value: dom.pct, color: "var(--c-opportunities)" }, { label: "Autres", value: 100 - dom.pct, color: "var(--bg-elevated)" }], { aria: "Dominance du Bitcoin" })}</div>`);
+  el.innerHTML = parts.length ? `<div class="card viz-climate">${parts.join("")}</div>` : "";
+}
+
 function renderAvisDuJour(alerts) {
   const el = document.getElementById("avis-du-jour");
   if (!el) return;
@@ -408,7 +417,9 @@ function renderNotificationsPage() {
   const el = document.getElementById("notifications-body");
   const visible = notificationsSorted.slice(0, notificationsShown);
   const remaining = notificationsSorted.length - visible.length;
+  const alertStrip = vizDayStrip(vizGroupByDay(notificationsSorted.map((a) => ({ date: a.triggered_at, key: "n" })), [{ id: "n", color: VIZ_COLORS.NEUTRE }], 21), { aria: "Alertes par jour", caption: "Alertes reçues par jour." });
   el.innerHTML =
+    alertStrip +
     visible
       .map((a) => {
         // Croise le mouvement de prix avec la thèse hebdo déjà connue (allocation.js,

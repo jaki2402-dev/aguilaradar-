@@ -56,7 +56,7 @@ const SEARCH_FIXTURE_HTML = `<!doctype html><html><body>
 // Ordre index.html : config, prices, charts (mountTradingViewChart, no-op sans window.TradingView
 // réel), cards (renderOpportunityCard), detail (attachDetailToggle), app (loadJson/DATA_URLS), search.
 function loadSearchPage() {
-  return loadPage(["config.js", "prices.js", "charts.js", "cards.js", "detail.js", "app.js", "search.js"], {
+  return loadPage(["config.js", "viz.js", "prices.js", "charts.js", "cards.js", "detail.js", "app.js", "search.js"], {
     html: SEARCH_FIXTURE_HTML,
   });
 }
@@ -115,7 +115,7 @@ describe("search.js — renderTrackedVerdictResult (actif suivi avec verdict du 
   });
 
   it("does not throw when attachDetailToggle is unavailable (detail.js not loaded, guarded by window.attachDetailToggle)", () => {
-    const bareDom = loadPage(["config.js", "prices.js", "charts.js", "app.js", "search.js"], { html: SEARCH_FIXTURE_HTML });
+    const bareDom = loadPage(["config.js", "viz.js", "prices.js", "charts.js", "app.js", "search.js"], { html: SEARCH_FIXTURE_HTML });
     expect(() => bareDom.window.renderTrackedVerdictResult(coin, verdict)).not.toThrow();
   });
 });

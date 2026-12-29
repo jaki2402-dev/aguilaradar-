@@ -19,7 +19,7 @@ function fiveVerdictFixture() {
 }
 
 describe("engine.js — classifyActualMove", () => {
-  const dom = loadPage(["engine.js"]);
+  const dom = loadPage(["viz.js", "engine.js"]);
   const { classifyActualMove } = dom.window;
 
   it("returns null for a missing move", () => {
@@ -43,7 +43,7 @@ describe("engine.js — classifyActualMove", () => {
 });
 
 describe("engine.js — computeConfusionMatrix / computeClassMetrics / computeEngineStats", () => {
-  const dom = loadPage(["engine.js"]);
+  const dom = loadPage(["viz.js", "engine.js"]);
   const { computeConfusionMatrix, computeClassMetrics, computeEngineStats } = dom.window;
 
   it("returns null on an empty resolved list", () => {
@@ -93,7 +93,7 @@ describe("engine.js — computeConfusionMatrix / computeClassMetrics / computeEn
 });
 
 describe("engine.js — computeCalibrationBuckets", () => {
-  const dom = loadPage(["engine.js"]);
+  const dom = loadPage(["viz.js", "engine.js"]);
   const { computeCalibrationBuckets } = dom.window;
 
   it("assigns verdicts to [min, max) buckets by confidence_pct and drops empty buckets", () => {
@@ -116,7 +116,7 @@ describe("engine.js — computeCalibrationBuckets", () => {
 });
 
 describe("engine.js — computeAccuracyByRegime", () => {
-  const dom = loadPage(["engine.js"]);
+  const dom = loadPage(["viz.js", "engine.js"]);
   const { computeAccuracyByRegime } = dom.window;
 
   it("groups by regime_at_issue and separately counts verdicts issued before regime tracking existed", () => {
@@ -137,7 +137,7 @@ describe("engine.js — computeAccuracyByRegime", () => {
 });
 
 describe("engine.js — computeOpportunitiesStats (régression 7409c45)", () => {
-  const dom = loadPage(["engine.js"]);
+  const dom = loadPage(["viz.js", "engine.js"]);
   const { computeOpportunitiesStats } = dom.window;
 
   it("returns null when every opportunity's j14 horizon is still pending — the exact real-world scenario that shipped broken", () => {
@@ -191,7 +191,7 @@ describe("engine.js — renderEngineTab / renderEnginePin (régression 062374d :
     // qui ne doit PLUS jamais s'afficher tel quel comme un "verdict du moteur sur lui-même".
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     const verdicts = [
       { status: "resolved", verdict: "VENTE", outcome: { actual_direction: "ACHAT" } },
       ...Array.from({ length: 15 }, () => ({ status: "pending", verdict: "ATTENTE" })),
@@ -216,7 +216,7 @@ describe("engine.js — renderEngineTab / renderEnginePin (régression 062374d :
   it("once 10 resolved verdicts are reached, the gate opens and a real judgment + numeric edge appear", () => {
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     const verdicts = [
       ...Array.from({ length: 4 }, () => ({ status: "resolved", verdict: "ACHAT", outcome: { actual_direction: "ACHAT" } })),
       ...Array.from({ length: 3 }, () => ({ status: "resolved", verdict: "VENTE", outcome: { actual_direction: "VENTE" } })),
@@ -258,7 +258,7 @@ describe("engine.js — renderEngineTab (journal des corrections)", () => {
   it("shows the empty-state message when correction_log is empty or absent", () => {
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     dom.window.renderEngineTab([], {}, null, null);
     expect(dom.window.document.getElementById("engine-log").textContent).toContain("Aucune correction tentée");
   });
@@ -266,7 +266,7 @@ describe("engine.js — renderEngineTab (journal des corrections)", () => {
   it("renders the real fields of a rejected attempt (what/why/action/trigger), not blank", () => {
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     const engineHistory = {
       correction_log: [
         {
@@ -297,7 +297,7 @@ describe("engine.js — renderEngineTab (journal des corrections)", () => {
   it("highlights key figures inside the diagnostic/why/decision/trigger text (long self-correction prose, hard to scan without it)", () => {
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     const engineHistory = {
       correction_log: [
         {
@@ -322,7 +322,7 @@ describe("engine.js — renderEngineTab (journal des corrections)", () => {
   it("renders an accepted attempt with the success badge and a before → after score", () => {
     // app.js : renderClampableText/wireClampToggles (auto-évaluation + journal de corrections
     // clampés, voir renderEngineTab) sont définis dans app.js, jamais engine.js lui-même.
-    const dom = loadPage(["config.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
+    const dom = loadPage(["config.js", "viz.js", "engine.js", "app.js"], { html: CONTAINER_HTML });
     const engineHistory = {
       correction_log: [
         {
@@ -357,19 +357,19 @@ describe("engine.js — computePaperPortfolio (calculé en direct, plus lu dans 
       .filter((v) => v.status === "resolved" && v.outcome.resolved_at <= "2026-09-14T00:00")
       .map((v) => (v.outcome.currency_correction ? { ...v, outcome: { ...v.outcome, actual_move_pct: v.outcome.currency_correction.original_actual_move_pct } } : v));
     expect(asOf.length).toBe(41);
-    const dom = loadPage(["config.js", "prices.js", "engine.js", "insights.js"]);
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "engine.js", "insights.js"]);
     expect(dom.window.computePaperPortfolio(asOf).cumulative_return_pct).toBeCloseTo(-5.1, 1);
   });
 
   it("weights each position by confidence, ATTENTE counts as no position", () => {
-    const dom = loadPage(["config.js", "prices.js", "engine.js", "insights.js"]);
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "engine.js", "insights.js"]);
     const vs = [mk("ACHAT", 60, 10), mk("VENTE", 40, 10), ...Array.from({ length: 8 }, () => mk("ATTENTE", 50, 30))];
     // (60*10 - 40*10 + 0) / (60+40+400) = 0.4
     expect(dom.window.computePaperPortfolio(vs).cumulative_return_pct).toBeCloseTo(0.4, 6);
   });
 
   it("returns no figure below 10 resolved verdicts, and no BTC benchmark without a live price", () => {
-    const dom = loadPage(["config.js", "prices.js", "engine.js", "insights.js"]);
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "engine.js", "insights.js"]);
     expect(dom.window.computePaperPortfolio([mk("ACHAT", 60, 10)]).cumulative_return_pct).toBeNull();
     const vs = Array.from({ length: 10 }, () => mk("ACHAT", 50, 5));
     vs.push({ asset: "bitcoin", issued_at: "2026-08-07T10:00:00Z", price_at_issue: 55800, status: "pending" });
@@ -380,7 +380,7 @@ describe("engine.js — computePaperPortfolio (calculé en direct, plus lu dans 
 });
 
 describe("engine.js — précision par période et référence des 14 jours précédents", () => {
-  const dom = loadPage(["config.js", "engine.js"]);
+  const dom = loadPage(["config.js", "viz.js", "engine.js"]);
   const mk = (issued, resolvedAt, dir, ok) => ({ status: "resolved", issued_at: issued, outcome: { actual_direction: dir, verdict_correct: ok, resolved_at: resolvedAt } });
   it("compte par période, et la référence n'utilise que des issues déjà connues", () => {
     const known = Array.from({ length: 12 }, (_, i) => mk(`2026-10-0${(i % 9) + 1}T00:00:00Z`, `2026-10-${String(11 + (i % 3)).padStart(2, "0")}T00:00:00Z`, "VENTE", false));

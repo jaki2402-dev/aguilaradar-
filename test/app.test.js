@@ -17,7 +17,7 @@ describe("app.js — updateFreshnessIndicator (régression 4d520ad, puis régres
   let dom, el;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: `<!doctype html><html><body><div id="last-deep-cycle"></div></body></html>` });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: `<!doctype html><html><body><div id="last-deep-cycle"></div></body></html>` });
     freezeNow(dom, NOW_ISO);
     el = dom.window.document.getElementById("last-deep-cycle");
   });
@@ -161,7 +161,7 @@ describe("app.js — switchTab", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("activates the target tab panel and nav button, deactivating the previously active ones", () => {
@@ -228,7 +228,7 @@ describe("app.js — renderFavorisGrid", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("renders exactly one tile per tracked favori", () => {
@@ -271,7 +271,7 @@ describe("app.js — refreshPrices (flash de prix quand le prix vient réellemen
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
     dom.window.renderFavorisGrid();
   });
 
@@ -318,7 +318,7 @@ describe("app.js — applyHeatTint (teinte de fond des tuiles Favoris selon la v
   let dom, tile;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: `<!doctype html><html><body><div class="favori-tile"></div></body></html>` });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: `<!doctype html><html><body><div class="favori-tile"></div></body></html>` });
     tile = dom.window.document.querySelector(".favori-tile");
   });
 
@@ -359,7 +359,7 @@ describe("app.js — updateFavorisVerdicts", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
     dom.window.renderFavorisGrid();
   });
 
@@ -414,7 +414,7 @@ describe("app.js — renderOpportunities", () => {
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
     // constellationControllers est normalement déclaré par background-fx.js (canvas décoratif,
     // hors périmètre des tests — voir CLAUDE.md) : on stub juste l'objet que renderOpportunities lit.
     runScript(dom, "var constellationControllers = {};", "stub constellationControllers");
@@ -480,7 +480,7 @@ describe("app.js — renderOpportunityTiles (grille dense #opportunities-body, e
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "app.js"], { html: APP_FIXTURE_HTML });
     runScript(dom, "var constellationControllers = {};", "stub constellationControllers");
   });
 
@@ -542,7 +542,7 @@ describe("app.js — renderJournal / renderJournalPage", () => {
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "insights.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "insights.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("shows the empty state and does not throw with no verdicts", () => {
@@ -624,7 +624,7 @@ describe("app.js — renderNotifications / renderNotificationsPage", () => {
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("shows the empty state for no alerts, whether null or an empty array", () => {
@@ -714,7 +714,7 @@ describe("app.js — renderNotifications, note contextuelle croisée avec la th�
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "portfolio.js", "allocation.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "portfolio.js", "allocation.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("shows the cross-referenced note under the alert when the price move diverges from the weekly thesis", () => {
@@ -740,7 +740,7 @@ describe("app.js — renderAvisDuJour (synthèse quotidienne mise en avant + not
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("renders nothing (not even an empty card) when no avis_du_jour entry exists yet", () => {
@@ -815,7 +815,7 @@ describe("app.js — couleur repère (verdict/type) et aperçu tronqué (renderC
   }
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "insights.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "insights.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("colors each journal entry by its verdict (achat/vente/attente)", () => {
@@ -869,7 +869,7 @@ describe("app.js — renderMacroRegime", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("shows the not-yet-classified empty state when there is no regime, without throwing on a null engineHistory", () => {
@@ -917,7 +917,7 @@ describe("app.js — renderMacroRegime", () => {
 describe("app.js — renderMacroRegime : jauges fraîches et régime daté (figé du 14/09 au 04/10/2026)", () => {
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
     dom.window.Date.now = () => new Date("2026-10-05T12:00:00Z").getTime();
   });
   const eh = { macro_regime: { last_computed_at: "2026-09-14T16:20:00Z", regime: "risk-on", fear_greed_value: 58, btc_dominance_pct: 58.6, note: "Note du 14/09" } };
@@ -965,7 +965,7 @@ describe("app.js — fil des médias (data/news-feed.json, robot 4×/jour)", () 
   };
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
     freezeNow(dom, "2026-10-12T23:00:00Z");
   });
 
@@ -1005,7 +1005,7 @@ describe("app.js — fil des médias (data/news-feed.json, robot 4×/jour)", () 
 
   it("indicateur de fraîcheur : fil relevé il y a plus de 26 h → bloqué", () => {
     const html = `<!doctype html><html><body><div id="last-deep-cycle"></div></body></html>`;
-    const d = loadPage(["config.js", "app.js"], { html });
+    const d = loadPage(["config.js", "viz.js", "app.js"], { html });
     freezeNow(d, "2026-10-12T23:00:00Z");
     d.window.updateFreshnessIndicator({}, {}, {}, {}, {}, { updated_at: "2026-10-11T20:00:00Z" });
     const el = d.window.document.getElementById("last-deep-cycle");
@@ -1026,7 +1026,7 @@ describe("app.js — pouls du marché en direct (29/10/2026 : régime « Neutre 
   const HACK = { title: "Binance pauses withdrawals as hackers suspected of stealing billions in crypto", url: "https://techcrunch.com/x", source: "TechCrunch", published_at: "2026-10-29T18:00:00Z", tickers: [], event: "securite" };
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "app.js"], { html: "<!doctype html><html><body><div id='market-pulse'></div><div id='news-body'></div></body></html>" });
+    dom = loadPage(["config.js", "viz.js", "prices.js", "app.js"], { html: "<!doctype html><html><body><div id='market-pulse'></div><div id='news-body'></div></body></html>" });
     freezeNow(dom, "2026-10-29T21:00:00Z");
   });
 
@@ -1080,7 +1080,7 @@ describe("app.js — renderNews", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("shows the empty state when there are no news items, without throwing when newsData itself is null", () => {
@@ -1161,7 +1161,7 @@ describe("app.js — renderNews", () => {
 });
 
 describe("app.js — isNewsImportant (repérage de mots-clés, jamais une lecture bullish/bearish)", () => {
-  const dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+  const dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   const { isNewsImportant } = dom.window;
 
   it("matches on regulatory, security, macro/Fed and token-unlock keywords, case-insensitively", () => {
@@ -1186,7 +1186,7 @@ describe("app.js — updateHeroStats", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: APP_FIXTURE_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: APP_FIXTURE_HTML });
   });
 
   it("sets the verdict and alert counts as plain text", () => {
@@ -1222,7 +1222,7 @@ describe("app.js — initExclusiveAccordion", () => {
   let dom, accs;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "app.js"], { html: ACCORDION_HTML });
+    dom = loadPage(["config.js", "viz.js", "app.js"], { html: ACCORDION_HTML });
     const container = dom.window.document.getElementById("engine-accordion");
     dom.window.initExclusiveAccordion(container);
     accs = Array.from(container.querySelectorAll(".engine-acc"));

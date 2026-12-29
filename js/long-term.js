@@ -34,6 +34,7 @@ function renderLongTerm(data) {
   el.innerHTML = `<div class="card long-term-card">
     <h3>Stratégie long terme <span class="tag">patience · pas du trading</span></h3>
     <p class="muted">${escapeHtml(data.method || "")}</p>
+    ${data.portfolio && Number.isFinite(data.portfolio.core_weight_pct) ? vizSplitBar([{ label: "Cœur (BTC, ETH, LINK…)", value: data.portfolio.core_weight_pct, color: "var(--accent)" }, { label: "Satellites", value: data.portfolio.satellite_weight_pct, color: "var(--c-opportunities)" }], { percent: true, markerPct: data.portfolio.satellite_total_cap_pct ? 100 - data.portfolio.satellite_total_cap_pct : null, markerLabel: "Plafond des satellites : " + data.portfolio.satellite_total_cap_pct + " %", aria: "Répartition cœur et satellites", caption: Number.isFinite(data.portfolio.satellite_total_cap_pct) ? "Trait blanc : limite voulue pour les satellites (" + data.portfolio.satellite_total_cap_pct + " %)." : "" }) : ""}
     <p>${m.fear_greed != null ? `Peur/cupidité : <strong>${escapeHtml(String(m.fear_greed))}</strong>. ` : ""}${escapeHtml(m.note || "")}</p>
     <div class="table-scroll"><table class="lt-table"><thead><tr><th>Actif</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${pdHtml}<details><summary>Ce que disent les données sur les perdants et les baleines</summary><ul>${ev}</ul></details>

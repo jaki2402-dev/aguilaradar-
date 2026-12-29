@@ -489,7 +489,7 @@ function personalPositionLine(cgId) {
   const summary = computePortfolioSummary(chatData.portfolio, prices, chatData.verdicts || [], chatData.portfolioThesis);
   const p = summary.positions.find((pos) => pos.cgId === cgId && !pos.pending);
   if (!p) return null;
-  let line = `Ta position : ${frNum(p.qty, 4)} ${p.ticker}, ${formatPrice(p.invested, "EUR")} investis, valeur actuelle ${p.value !== null ? formatPrice(p.value, "EUR") : "—"} (${p.pnlPct !== null ? (p.pnlPct > 0 ? "▲ " : "▼ ") + frPct(p.pnlPct) : "—"}).`;
+  let line = `Ta position : ${chatFrNum(p.qty, 4)} ${p.ticker}, ${formatPrice(p.invested, "EUR")} investis, valeur actuelle ${p.value !== null ? formatPrice(p.value, "EUR") : "—"} (${p.pnlPct !== null ? (p.pnlPct > 0 ? "▲ " : "▼ ") + chatFrPct(p.pnlPct) : "—"}).`;
   // Thèse hebdo (data/portfolio-thesis.json, recherche web réelle) : distincte du verdict
   // technique à 14 jours déjà cité au-dessus — jamais générée par le chat lui-même.
   if (p.recommendationRaw || p.constat) {
@@ -1028,8 +1028,8 @@ function tryKeywordFallback(norm) {
 // FLUX, et « Pourquoi ? » partait à l'IA sans rien — réponse « il manque des informations ».
 let lastAssetMention = null;
 let convoMemory = []; // [{q, a}] — les 3 derniers échanges seulement (économie de tokens)
-const frNum = (v, d = 1) => (Number.isFinite(v) ? v.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: d }) : "—");
-const frPct = (v) => (Number.isFinite(v) ? `${v > 0 ? "+" : ""}${v.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %` : "—");
+const chatFrNum = (v, d = 1) => (Number.isFinite(v) ? v.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: d }) : "—");
+const chatFrPct = (v) => (Number.isFinite(v) ? `${v > 0 ? "+" : ""}${v.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %` : "—");
 const LONG_TERM_RE = /(long terme|long-terme|garder|garderais|garde\b|conserver|conserverais|réalloue|realoue|réallouer|reallouer|réalouer|realouer|alléger|alleger|vendre|vendrais|mérite|merite|à terme|a terme|plusieurs années|plusieurs annees|investir sur)/i;
 const FOLLOWUP_RE = /(pourquoi|sur quoi|qu'?est[- ]ce qui|qu'?es qui|tu te bases|et si|et lui|et elle|le garder|la garder|tu le|tu la|oui ou non|juste oui|ta raison|justifie|explique|détaille|detaille|alors|donc|et à long|et a long|vraiment)/i;
 
@@ -1057,16 +1057,16 @@ function answerLongTermAsset(mention, question) {
   const m = pos.measures || {};
   let out = "";
   if (yn) out += bad ? "Non, pas en l'état." : good ? "Oui." : "Ça dépend.";
-  out += `${out ? "\n\n" : ""}Long terme sur ${mention.name} (${mention.ticker}) : le moteur long terme dit ${pos.verdict}${pos.quality ? ` (${pos.quality}` : ""}${Number.isFinite(pos.conviction) ? `, conviction ${pos.conviction}/10` : ""}${pos.quality ? ")" : ""}${Number.isFinite(pos.weight_pct) ? `, ${frNum(pos.weight_pct)} % du portefeuille` : ""}.`;
+  out += `${out ? "\n\n" : ""}Long terme sur ${mention.name} (${mention.ticker}) : le moteur long terme dit ${pos.verdict}${pos.quality ? ` (${pos.quality}` : ""}${Number.isFinite(pos.conviction) ? `, conviction ${pos.conviction}/10` : ""}${pos.quality ? ")" : ""}${Number.isFinite(pos.weight_pct) ? `, ${chatFrNum(pos.weight_pct)} % du portefeuille` : ""}.`;
   if (Array.isArray(pos.reasons) && pos.reasons.length) out += `\n\nPourquoi : ${pos.reasons.join(" ; ")}.`;
   const bits = [];
-  if (Number.isFinite(m.drawdown_365d_pct)) bits.push(`repli sur 1 an ${frPct(m.drawdown_365d_pct)}`);
-  if (Number.isFinite(m.sma200_gap_pct)) bits.push(`écart à la moyenne 200 j ${frPct(m.sma200_gap_pct)}`);
+  if (Number.isFinite(m.drawdown_365d_pct)) bits.push(`repli sur 1 an ${chatFrPct(m.drawdown_365d_pct)}`);
+  if (Number.isFinite(m.sma200_gap_pct)) bits.push(`écart à la moyenne 200 j ${chatFrPct(m.sma200_gap_pct)}`);
   if (Number.isFinite(m.valuation_score)) bits.push(`valorisation relative ${m.valuation_score}/10`);
   if (bits.length) out += `\nMesures : ${bits.join(", ")}.`;
   if (bad) out += `\n\nLa baisse du prix seule n'est pas la raison : c'est la faiblesse de la thèse qui pèse. L'idée du moteur : redéployer progressivement vers le cœur du portefeuille, sans vendre d'un coup.`;
   else if (pos.verdict === "ACCUMULER") out += `\n\nZone d'achat progressif : par tranches, jamais en une fois.`;
-  if (pos.plan && Array.isArray(pos.plan.steps) && pos.plan.steps.length && !pos.plan.paused) out += `\nPlan : ${pos.plan.steps.slice(0, 3).map((st) => `${st.share} ${st.reached ? "maintenant" : st.below_price ? "sous " + frNum(st.below_price, 2) + " $" : "après le " + st.not_before}`).join(" → ")}.`;
+  if (pos.plan && Array.isArray(pos.plan.steps) && pos.plan.steps.length && !pos.plan.paused) out += `\nPlan : ${pos.plan.steps.slice(0, 3).map((st) => `${st.share} ${st.reached ? "maintenant" : st.below_price ? "sous " + chatFrNum(st.below_price, 2) + " $" : "après le " + st.not_before}`).join(" → ")}.`;
   out += `\n\nC'est une règle de patience, pas une prévision de cours. Détail dans l'onglet Portefeuille.`;
   const position = personalPositionLine(mention.cgId);
   if (position) out += `\n\n${position}`;

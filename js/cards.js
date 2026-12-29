@@ -165,7 +165,8 @@ function renderOpportunitiesSummary(containerId, opportunities) {
       <div class="stat-card accent-teal"><div class="stat-label">Confiance moyenne</div><div class="stat-value">${avgConfidence.toFixed(0)} %</div></div>
       <div class="stat-card accent-violet"><div class="stat-label">Confiance ≥ 75 %</div><div class="stat-value">${highConfidence}</div></div>
       <div class="stat-card accent-gray"><div class="stat-label">Hausse / baisse 24h</div><div class="stat-value"><span class="positive">${up}</span> / <span class="negative">${down}</span></div></div>
-    </div>`;
+    </div>
+    ${vizSplitBar([{ label: "En hausse 24 h", value: up, color: VIZ_COLORS.ACHAT }, { label: "En baisse 24 h", value: down, color: VIZ_COLORS.VENTE }], { aria: "Hausse et baisse sur 24 heures" })}`;
 }
 
 // limit optionnel (même convention que renderOpportunityCards juste au-dessus) : ajouté le

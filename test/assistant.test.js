@@ -92,7 +92,7 @@ describe("assistant.js — findAssetMention / answerQuestion (bout en bout)", ()
   // dépendances réelles de assistant.js — même ordre que index.html.
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "search.js", "assistant.js"]);
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "search.js", "assistant.js"]);
     dom.window.aguilaradarData = {
       verdicts: [
         {
@@ -615,7 +615,7 @@ describe("assistant.js — intégration du portefeuille personnel", () => {
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
     dom.window.aguilaradarData = {
       verdicts: [
         {
@@ -701,7 +701,7 @@ describe("assistant.js — intégration du portefeuille personnel", () => {
 describe("assistant.js — detectResponseMode + routage d'une comparaison entre favoris", () => {
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
   });
 
   it("détecte allocation / comparaison / thèse / portfolio / market / quick à partir du seul texte de la question", () => {
@@ -765,7 +765,7 @@ describe("assistant.js — detectResponseMode + routage d'une comparaison entre 
 describe("assistant.js — thèse fondamentale long terme ciblée (favoris-context.json, section 7)", () => {
   let dom;
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
   });
 
   function baseData(overrides) {
@@ -835,7 +835,7 @@ describe("assistant.js — thèse hebdomadaire (data/portfolio-thesis.json)", ()
   let dom;
 
   beforeEach(() => {
-    dom = loadPage(["config.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
+    dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "detail.js", "portfolio.js", "allocation.js", "search.js", "assistant.js"]);
     dom.window.aguilaradarData = {
       verdicts: [
         {
@@ -1022,7 +1022,7 @@ describe("assistant.js — fil des médias dans le contexte de l'IA", () => {
 describe("assistant.js — « pourquoi le marché baisse ? » : ce qui bouge maintenant avant le régime (30/10/2026)", () => {
   const HACK = { title: "Binance pauses withdrawals as hackers suspected of stealing billions in crypto", url: "https://techcrunch.com/x", source: "TechCrunch", published_at: "2026-10-29T18:00:00Z", tickers: [], event: "securite" };
   function setup() {
-    const dom = loadPage(["config.js", "prices.js", "app.js", "assistant.js"]);
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "app.js", "assistant.js"]);
     const p = { bitcoin: { eur: 1, eur_24h_change: -6.2 }, ethereum: { eur: 1, eur_24h_change: -8 } };
     getGlobal(dom, "FAVORIS").slice(2, 7).forEach((f) => (p[f.cgId] = { eur: 1, eur_24h_change: -8 }));
     setGlobal(dom, "latestFavorisPrices", p);

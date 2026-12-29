@@ -64,7 +64,7 @@ describe("insights.js — renderWeeklyDigest (fenêtre glissante de 7 jours)", (
 
 describe("insights.js — renderMarketContext (contexte macro : stablecoins/emploi/ETF/or/Fed)", () => {
   function pageWithContext() {
-    return loadPage(["config.js", "prices.js", "cards.js", "insights.js"], { html: `<!doctype html><html><body><div id="market-context-body"></div></body></html>` });
+    return loadPage(["config.js", "viz.js", "prices.js", "cards.js", "insights.js"], { html: `<!doctype html><html><body><div id="market-context-body"></div></body></html>` });
   }
 
   it("valeurs de secours du robot : Trésor 10 ans (FRED) et stablecoins sur 7 jours (DefiLlama), relevés réels du 11/10", () => {
@@ -252,7 +252,7 @@ describe("insights.js — initDayReplay (régression 3caff5e : accumulation d'é
 describe("insights.js — verdictCurrency (prix d'émission en $ ou en €)", () => {
   it("compares a USD-issued verdict with the USD price, not the EUR one", async () => {
     const { loadPage, setGlobal } = await import("./helpers/loadPage.js");
-    const dom = loadPage(["config.js", "prices.js", "cards.js", "insights.js"]);
+    const dom = loadPage(["config.js", "viz.js", "prices.js", "cards.js", "insights.js"]);
     setGlobal(dom, "latestFavorisPrices", { "the-graph": { usd: 0.0352, eur: 0.0306 } });
     const v = { asset: "the-graph", verdict: "ATTENTE", price_at_issue: 0.0352, threshold_pct: 5, issued_at: "2026-09-28T00:20:00Z" };
     expect(dom.window.verdictCurrency(v)).toBe("usd");

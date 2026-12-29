@@ -30,7 +30,7 @@ describe("assistant.js — mémoire de conversation et réponse long terme", () 
   });
 
   it("formats français pour les nombres", () => {
-    expect(getGlobal(dom, "frNum")(4075.85, 4)).toBe("4\u202f075,85");
-    expect(getGlobal(dom, "frPct")(-71.7)).toBe("-71,7 %");
+    expect(getGlobal(dom, "chatFrNum")(4075.85, 4)).toBe("4\u202f075,85");
+    expect(getGlobal(dom, "chatFrPct")(-71.7)).toBe("-71,7 %");
   });
 });

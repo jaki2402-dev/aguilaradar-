@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { loadPage } from "./helpers/loadPage.js";
 
 describe("cards.js — computeConfidence", () => {
-  const dom = loadPage(["prices.js", "cards.js"]);
+  const dom = loadPage(["viz.js", "prices.js", "cards.js"]);
   const { computeConfidence } = dom.window;
 
   it("starts at a base of 40 with no signals", () => {
@@ -39,7 +39,7 @@ describe("cards.js — computeConfidence", () => {
 });
 
 describe("cards.js — sparklinePoints", () => {
-  const dom = loadPage(["prices.js", "cards.js"]);
+  const dom = loadPage(["viz.js", "prices.js", "cards.js"]);
   const { sparklinePoints } = dom.window;
 
   it("returns an empty string for missing/short series", () => {
@@ -61,7 +61,7 @@ describe("cards.js — sparklinePoints", () => {
 });
 
 describe("cards.js — formatMarketCap", () => {
-  const dom = loadPage(["prices.js", "cards.js"]);
+  const dom = loadPage(["viz.js", "prices.js", "cards.js"]);
   const { formatMarketCap, formatPrice } = dom.window;
 
   it("returns an em dash for null/undefined", () => {

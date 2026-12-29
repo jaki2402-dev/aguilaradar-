@@ -1548,3 +1548,31 @@ nav.tabs button[data-tab="assistant"].active { background: rgba(242,119,179,0.13
 .alloc-rank-row > .hint:first-of-type { margin-left: auto; }
 .alloc-reason { font-size: 0.8rem; line-height: 1.45; margin: 4px 0 0; }
 .alloc-caveat { font-size: 0.78rem; }
+
+/* ---- Visuels (viz.js) ---- */
+.viz-split, .viz-strip, .viz-gauge, .viz-pairs { margin: 8px 0 12px; }
+.viz-bar { position: relative; display: flex; height: 14px; border-radius: 8px; overflow: hidden; background: var(--bg-elevated); gap: 2px; }
+.viz-seg { min-width: 4px; }
+.viz-marker { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); box-shadow: 0 0 0 1px var(--bg); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 0.78rem; color: var(--text-dim); }
+.viz-key i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.viz-key b { color: var(--text); font-family: var(--font-mono); font-weight: 600; }
+.viz-caption { margin: 6px 0 0; }
+.viz-gauge-scale { position: relative; height: 12px; border-radius: 8px; background: linear-gradient(90deg, #d8453c 0%, #e8932f 30%, #e8c63a 50%, #7fc46a 75%, #2fd3b0 100%); }
+.viz-gauge-scale span { position: absolute; top: -4px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); }
+.viz-gauge-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-faint); margin-top: 5px; }
+.viz-cols { display: flex; align-items: flex-end; gap: 3px; height: 54px; }
+.viz-col { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+.viz-col-bar { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 3px; overflow: hidden; }
+.viz-strip-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-faint); margin-top: 4px; }
+.viz-pair { margin-bottom: 10px; }
+.viz-pair-label { font-size: 0.8rem; margin-bottom: 4px; }
+.viz-pair-line { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.viz-pair-track { flex: 1; height: 9px; background: var(--bg-elevated); border-radius: 6px; overflow: hidden; }
+.viz-pair-track span, i.viz-a, i.viz-b { display: block; height: 100%; border-radius: 6px; }
+.viz-a { background: var(--accent); } .viz-b { background: var(--text-faint); }
+.viz-pair-line b { width: 42px; text-align: right; font-family: var(--font-mono); font-size: 0.78rem; }
+.viz-climate { display: grid; gap: 14px; padding: 14px 16px; }
+.viz-climate-item .viz-split, .viz-climate-item .viz-gauge { margin: 4px 0 0; }
+.viz-climate-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.86rem; color: var(--text-dim); margin-bottom: 6px; }
+.viz-climate-head b { font-family: var(--font-mono); font-size: 1.1rem; color: var(--text); }
