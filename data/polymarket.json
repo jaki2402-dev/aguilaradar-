@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T03:40:17Z",
+  "updated_at": "2026-12-30T11:00:02Z",
   "source": "Polymarket (API publique Gamma)",
   "note": "Probabilité implicite des parieurs, pas une prévision. Marchés < 50 000 $ de volume exclus.",
   "themes": [
@@ -11,7 +11,7 @@
           "id": "3215013",
           "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
           "yes_pct": 87.5,
-          "volume_usd": 8576728,
+          "volume_usd": 8612142,
           "end_date": "2027-01-28",
           "url": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
           "change_pts": 1,
@@ -20,21 +20,21 @@
         {
           "id": "3215012",
           "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-          "yes_pct": 11.5,
-          "volume_usd": 6795987,
+          "yes_pct": 12.5,
+          "volume_usd": 6833053,
           "end_date": "2027-01-28",
           "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-          "change_pts": 0,
+          "change_pts": 1,
           "since": "2026-12-29"
         },
         {
           "id": "3215011",
           "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
-          "yes_pct": 0.4,
-          "volume_usd": 5473187,
+          "yes_pct": 0.3,
+          "volume_usd": 5707457,
           "end_date": "2027-01-28",
           "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
-          "change_pts": 0,
+          "change_pts": -0.1,
           "since": "2026-12-29"
         }
       ]
@@ -46,32 +46,68 @@
         {
           "id": "1144471",
           "question": "Will Satoshi move any Bitcoin in 2026?",
-          "yes_pct": 0.5,
-          "volume_usd": 25059557,
+          "yes_pct": 0.3,
+          "volume_usd": 25131544,
           "end_date": "2027-01-01",
           "url": "https://polymarket.com/market/will-satoshi-move-any-bitcoin-in-2026",
-          "change_pts": 0.1,
+          "change_pts": -0.1,
           "since": "2026-12-29"
         },
         {
           "id": "1339768",
           "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-          "yes_pct": 0.7,
-          "volume_usd": 9529469,
+          "yes_pct": 0.5,
+          "volume_usd": 9539667,
           "end_date": "2027-01-01",
           "url": "https://polymarket.com/market/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
-          "change_pts": -0.6,
+          "change_pts": -0.8,
           "since": "2026-12-29"
         },
         {
-          "id": "701503",
-          "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+          "id": "701504",
+          "question": "Will Bitcoin dip to $25,000 by December 31, 2026?",
           "yes_pct": 0.2,
-          "volume_usd": 8660214,
+          "volume_usd": 3737834,
           "end_date": "2027-01-01",
-          "url": "https://polymarket.com/market/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
-          "change_pts": -0.6,
-          "since": "2026-12-28"
+          "url": "https://polymarket.com/market/will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
+          "change_pts": null,
+          "since": null
+        }
+      ]
+    },
+    {
+      "key": "ethereum",
+      "label": "Prix de l'ether",
+      "markets": [
+        {
+          "id": "7612115",
+          "question": "Will Ethereum dip to $1,300 in December?",
+          "yes_pct": 1.6,
+          "volume_usd": 216549,
+          "end_date": "2027-01-01",
+          "url": "https://polymarket.com/market/will-ethereum-dip-to-1300-in-december-2026-from-december-5",
+          "change_pts": null,
+          "since": null
+        },
+        {
+          "id": "7704688",
+          "question": "Will Ethereum dip to $1,250 by December 31, 2026?",
+          "yes_pct": 0.9,
+          "volume_usd": 205297,
+          "end_date": "2027-01-01",
+          "url": "https://polymarket.com/market/will-ethereum-dip-to-1250-by-december-31-2026-from-december-9",
+          "change_pts": null,
+          "since": null
+        },
+        {
+          "id": "7494911",
+          "question": "Will Ethereum dip to $1,000 in December?",
+          "yes_pct": 0.4,
+          "volume_usd": 194568,
+          "end_date": "2027-01-01",
+          "url": "https://polymarket.com/market/will-ethereum-dip-to-1000-in-december-2026",
+          "change_pts": null,
+          "since": null
         }
       ]
     },
@@ -83,7 +119,7 @@
           "id": "665374",
           "question": "Will the U.S. invade Iran before 2027?",
           "yes_pct": 0.3,
-          "volume_usd": 86412133,
+          "volume_usd": 86440856,
           "end_date": "2027-01-01",
           "url": "https://polymarket.com/market/will-the-us-invade-iran-before-2027",
           "change_pts": -0.1,
@@ -93,7 +129,7 @@
           "id": "567621",
           "question": "Will China invade Taiwan by end of 2026?",
           "yes_pct": 0.2,
-          "volume_usd": 50940941,
+          "volume_usd": 51032738,
           "end_date": "2027-01-01",
           "url": "https://polymarket.com/market/will-china-invade-taiwan-before-2027",
           "change_pts": -0.1,
@@ -102,11 +138,11 @@
         {
           "id": "1107878",
           "question": "Will the U.S. invade Cuba in 2026?",
-          "yes_pct": 2.2,
-          "volume_usd": 9873517,
+          "yes_pct": 1.9,
+          "volume_usd": 9965730,
           "end_date": "2027-01-01",
           "url": "https://polymarket.com/market/will-the-us-invade-cuba-in-2026",
-          "change_pts": -1.8,
+          "change_pts": -2.1,
           "since": "2026-12-29"
         }
       ]
@@ -169,6 +205,12 @@
         "p": 0.2
       }
     ],
+    "701504": [
+      {
+        "d": "2026-12-30",
+        "p": 0.2
+      }
+    ],
     "1107582": [
       {
         "d": "2026-12-27",
@@ -186,7 +228,7 @@
       },
       {
         "d": "2026-12-30",
-        "p": 2.2
+        "p": 1.9
       }
     ],
     "1144471": [
@@ -204,7 +246,7 @@
       },
       {
         "d": "2026-12-30",
-        "p": 0.5
+        "p": 0.3
       }
     ],
     "1163699": [
@@ -228,7 +270,7 @@
       },
       {
         "d": "2026-12-30",
-        "p": 0.7
+        "p": 0.5
       }
     ],
     "1345531": [
@@ -254,7 +296,7 @@
       },
       {
         "d": "2026-12-30",
-        "p": 0.4
+        "p": 0.3
       }
     ],
     "3215012": [
@@ -272,7 +314,7 @@
       },
       {
         "d": "2026-12-30",
-        "p": 11.5
+        "p": 12.5
       }
     ],
     "3215013": [
@@ -303,6 +345,24 @@
       {
         "d": "2026-12-28",
         "p": 0.5
+      }
+    ],
+    "7494911": [
+      {
+        "d": "2026-12-30",
+        "p": 0.4
+      }
+    ],
+    "7612115": [
+      {
+        "d": "2026-12-30",
+        "p": 1.6
+      }
+    ],
+    "7704688": [
+      {
+        "d": "2026-12-30",
+        "p": 0.9
       }
     ],
     "7882487": [

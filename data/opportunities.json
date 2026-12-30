@@ -1,9 +1,159 @@
 {
-  "last_scan_at": "2026-12-29T04:52:45Z",
+  "last_scan_at": "2026-12-30T10:59:59Z",
   "scanned_count": 200,
-  "excluded_meme_count": 10,
-  "methodology": "Criblage automatique du 2026-12-29 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 1 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "excluded_meme_count": 11,
+  "methodology": "Criblage automatique du 2026-12-30 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20261230-xdc",
+      "ticker": "XDC",
+      "name": "XDC Network",
+      "cgId": "xdce-crowd-sale",
+      "image": "https://coin-images.coingecko.com/coins/images/2912/large/xdc-icon.png?1696503661",
+      "price_eur": 0.02199699,
+      "market_cap": 496475348,
+      "market_cap_rank": 93,
+      "change_24h_pct": -1.71,
+      "change_7d_pct": -8.16,
+      "change_30d_pct": -6.82,
+      "ath_change_pct": -86.65,
+      "opportunity_score": 5.4,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -8,2 % sur 7 j, à -86,7 % de son plus haut historique, rang 93, liquidité normale. Repère mesuré sur les cours du 2026-12-30 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-30T10:59:59Z",
+      "price_at_flag": 0.02199699,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-30T10:59:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-31T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-02T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-06T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-13T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-28T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261230-btse",
+      "ticker": "BTSE",
+      "name": "BTSE Token",
+      "cgId": "btse-token",
+      "image": "https://coin-images.coingecko.com/coins/images/10807/large/BTSE_logo_Square.jpeg?1696510765",
+      "price_eur": 1.29,
+      "market_cap": 209246107,
+      "market_cap_rank": 136,
+      "change_24h_pct": 2.35,
+      "change_7d_pct": -9.65,
+      "change_30d_pct": 19.26,
+      "ath_change_pct": -84.57,
+      "opportunity_score": 4.6,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -9,7 % sur 7 j, à -84,6 % de son plus haut historique, rang 136, liquidité normale. Repère mesuré sur les cours du 2026-12-30 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-30T10:59:59Z",
+      "price_at_flag": 1.29,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-30T10:59:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-31T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-02T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-06T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-13T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-28T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20261230-zbcn",
+      "ticker": "ZBCN",
+      "name": "Zebec Network",
+      "cgId": "zebec-network",
+      "image": "https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241",
+      "price_eur": 0.00123713,
+      "market_cap": 123711526,
+      "market_cap_rank": 182,
+      "change_24h_pct": 1.65,
+      "change_7d_pct": -8.37,
+      "change_30d_pct": -17.51,
+      "ath_change_pct": -79.94,
+      "opportunity_score": 4.4,
+      "recognized": false,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -8,4 % sur 7 j, à -79,9 % de son plus haut historique, rang 182, liquidité normale. Repère mesuré sur les cours du 2026-12-30 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2026-12-30T10:59:59Z",
+      "price_at_flag": 0.00123713,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2026-12-30T10:59:59Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2026-12-31T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-02T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-06T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-13T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-06-28T10:59:59Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261229-apepe",
       "ticker": "APEPE",
@@ -6001,5 +6151,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-29T04:52:45Z"
+  "last_checked_at": "2026-12-30T10:59:59Z"
 }

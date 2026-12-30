@@ -1,14 +1,196 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-30T10:55:53Z",
   "horizon_days": 3,
   "threshold_pct": 2.5,
-  "rule": null,
+  "rule": {
+    "id": "regime_recent",
+    "name": "Régime récent",
+    "lab_valid": 43,
+    "lab_baseline": 48.4
+  },
   "stats": {
     "resolved": 0,
     "correct": 0,
     "pct": null,
     "baseline_pct": null,
-    "pending": 0
+    "pending": 16
   },
-  "calls": []
+  "calls": [
+    {
+      "id": "BTC-20817",
+      "ticker": "BTC",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 48039.53012901402,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ETH-20817",
+      "ticker": "ETH",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 1536.5789422455653,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "FET-20817",
+      "ticker": "FET",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.07246557987249726,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "GRT-20817",
+      "ticker": "GRT",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.012969688291996226,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "TIA-20817",
+      "ticker": "TIA",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.23642221343415112,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "CTSI-20817",
+      "ticker": "CTSI",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.01592302020079403,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "PEAQ-20817",
+      "ticker": "PEAQ",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.016590715966689304,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "LINK-20817",
+      "ticker": "LINK",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 7.404154950396243,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ONDO-20817",
+      "ticker": "ONDO",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.14636732696494764,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "JUP-20817",
+      "ticker": "JUP",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.18989895509323013,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "LPT-20817",
+      "ticker": "LPT",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.6524773703680214,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "AIOZ-20817",
+      "ticker": "AIOZ",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.05699915297426872,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "FLUX-20817",
+      "ticker": "FLUX",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.037214283507250076,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ARB-20817",
+      "ticker": "ARB",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 0.09465612309001627,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "INJ-20817",
+      "ticker": "INJ",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 4.922548387006421,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "TAO-20817",
+      "ticker": "TAO",
+      "issued_day": 20817,
+      "issued_at": "2026-12-30T10:55:53Z",
+      "price_at_issue": 177.14641537591373,
+      "call": "ATTENTE",
+      "resolves_day": 20820,
+      "status": "pending",
+      "outcome": null
+    }
+  ]
 }
