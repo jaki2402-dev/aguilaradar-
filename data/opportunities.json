@@ -29,8 +29,13 @@
       "horizons": {
         "j1": {
           "check_at": "2026-12-30T04:52:45Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.0000014161146872752117,
+            "move_pct": -3.01,
+            "validated": false,
+            "checked_at": "2026-12-30T09:54:09Z"
+          }
         },
         "j3": {
           "check_at": "2027-01-01T04:52:45Z",
