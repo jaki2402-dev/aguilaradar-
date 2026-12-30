@@ -338,6 +338,19 @@ function renderEngineEras(resolved) {
     <p class="hint">Le chiffre global mélange des règles différentes. La référence n'analyse rien : elle répète l'issue la plus fréquente des 14 jours d'avant. Un moteur utile doit la battre ; tant qu'il ne le fait pas, ne le suis pas à la lettre.</p></div>`;
 }
 
+function renderShortTrack(st) {
+  if (!st || !st.stats) return "";
+  const s = st.stats;
+  const r = st.rule || {};
+  const pct = (v) => (Number.isFinite(v) ? String(v.toFixed(0)) + " %" : "—");
+  const chart = s.resolved >= 5 ? vizPairBars([{ label: `${s.resolved} appels résolus`, a: s.pct, b: s.baseline_pct }], ["Moteur 3 jours", "Référence : issue la plus fréquente"]) : "";
+  const verdict = s.resolved < 30 ? "Trop tôt pour conclure : il faut au moins 30 appels résolus." : s.pct > s.baseline_pct ? "Il bat la référence sur ces appels." : "Il ne bat pas encore la référence : ne pas le suivre.";
+  return `<div style="margin-top:14px;"><strong>Court terme (3 jours) : un appel par favori chaque jour</strong>
+    <p class="hint">Résultat connu en 3 jours au lieu de 7 à 14 : le moteur apprend plus vite. Seuil ±${escapeHtml(String(st.threshold_pct).replace(".", ","))} %. ${s.pending} en attente.</p>
+    ${chart}
+    <p class="hint"><b>${escapeHtml(verdict)}</b>${r.name ? ` Règle : ${escapeHtml(r.name)} (test sur l'historique : ${pct(r.lab_valid)} contre ${pct(r.lab_baseline)} pour la référence).` : ""}</p></div>`;
+}
+
 function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGroup) {
   const resolved = verdicts.filter((v) => v.status === "resolved");
   const pending = verdicts.filter((v) => v.status === "pending");
@@ -389,7 +402,8 @@ function renderEngineTab(verdicts, engineHistory, opportunitiesData, controlGrou
         <div class="stat-card accent-violet"><div class="stat-label">F1 macro</div><div class="stat-value">${stats.f1Macro !== null ? stats.f1Macro.toFixed(0) : "—"}</div></div>
       </div>
       <p class="hint">Couverture = part des verdicts qui tranchent (Achat/Vente) au lieu d'attendre.</p>
-      ${renderEngineEras(resolved)}`;
+      ${renderEngineEras(resolved)}
+      ${renderShortTrack(window.aguilaradarData && window.aguilaradarData.shortTerm)}`;
     wireClampToggles(matrixEl);
 
     matrixTableEl.innerHTML = `

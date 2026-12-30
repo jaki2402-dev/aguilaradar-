@@ -377,3 +377,82 @@ export function situationConfidence(valid, finalCall, f, rawCallFn, corrections)
   const p = (ctx.filter((s) => s.actual === finalCall).length + 10 * base) / (ctx.length + 10);
   return { pct: round(p * 100, 0), n: same.length, situation_n: ctx.length };
 }
+
+// --- Laboratoire court terme (29/12/2026, demande de l'utilisateur) : même méthode, mais issue à 3 jours
+// (seuil ±2,5 % ≈ ±5 % à 14 j ramené à 3 j par la racine du temps). Les issues se connaissent chaque jour
+// (pas d'attente de 14 j) : le moteur voit beaucoup plus de cas et de changements de régime. Ne change PAS la
+// règle de décision des verdicts : mesure et documente seulement. Jamais présenté comme une garantie.
+export const SHORT_HORIZON_DAYS = 3;
+export const SHORT_THRESHOLD_PCT = 2.5;
+export function shortTermLab(assets, btc, fngByDay, deps, rules) {
+  const short = assets.map((a) => ({ ...a, horizon: SHORT_HORIZON_DAYS }));
+  const shortBtc = short.find((a) => a.cgId === btc.cgId) || btc;
+  const samples = attachRegimePrior(buildSamples(short, shortBtc, fngByDay, deps, SHORT_THRESHOLD_PCT), 7, SHORT_HORIZON_DAYS);
+  if (samples.length < 200) return null;
+  const { cutDay, train, valid } = splitByTime(samples);
+  const scores = evaluateRules(rules, train, valid);
+  const share = (subset, label) => (subset.length ? round((subset.filter((x) => x.actual === label).length / subset.length) * 100, 1) : null);
+  const actual = { ACHAT: share(valid, "ACHAT"), ATTENTE: share(valid, "ATTENTE"), VENTE: share(valid, "VENTE") };
+  const baseline = Math.max(...Object.values(actual).filter(Number.isFinite));
+  const best = Object.entries(scores).filter(([, v]) => Number.isFinite(v.valid)).sort((a, b) => b[1].valid - a[1].valid)[0];
+  const day = (d) => new Date(d * DAY_MS).toISOString().slice(0, 10);
+  const summary = {
+    horizon_days: SHORT_HORIZON_DAYS,
+    threshold_pct: SHORT_THRESHOLD_PCT,
+    samples: { total: samples.length, train: train.length, valid: valid.length },
+    period: { from: day(Math.min(...samples.map((x) => x.day))), cut: day(cutDay), to: day(Math.max(...samples.map((x) => x.day))) },
+    actual_valid_pct: actual,
+    baseline_valid: baseline,
+    rules: Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, { ...v, name: rules[k].name }])),
+    best: best ? { id: best[0], name: rules[best[0]].name, valid: best[1].valid, beats_baseline: best[1].valid > baseline } : null,
+  };
+  return { summary, samples, short };
+}
+
+// Suivi réel court terme : chaque jour, 1 appel à 3 jours par favori (règle la mieux notée du labo court
+// terme), résolu tout seul 3 jours plus tard sur le cours de clôture. Fichier à part (data/short-term.json) :
+// ne touche ni aux verdicts 7/14 j ni à leurs statistiques. Ajout seulement ; jamais d'issue inventée.
+export function updateShortTrack(prev, lab, rule, assets, btc, fngByDay, deps, nowIso) {
+  const calls = prev && Array.isArray(prev.calls) ? prev.calls.map((c) => ({ ...c })) : [];
+  const byAsset = new Map(assets.map((a) => [a.ticker, a]));
+  for (const c of calls) {
+    if (c.status !== "pending") continue;
+    const a = byAsset.get(c.ticker);
+    const px = a && a.closes.find((x) => x.day === c.resolves_day);
+    if (!px) continue;
+    const move = (px.value / c.price_at_issue - 1) * 100;
+    const actual = classify(move, SHORT_THRESHOLD_PCT);
+    c.status = "resolved";
+    c.outcome = { price: px.value, move_pct: round(move, 2), actual, correct: actual === c.call };
+  }
+  btc.cache = btc.cache || [];
+  const regime = currentRegimePrior(lab.samples, 7);
+  const btcIndexByDay = new Map(btc.closes.map((c, i) => [c.day, i]));
+  const have = new Set(calls.map((c) => `${c.ticker}#${c.issued_day}`));
+  for (const a of lab.short) {
+    const i = a.closes.length - 1;
+    const day = a.closes[i].day;
+    if (have.has(`${a.ticker}#${day}`)) continue;
+    const f = featuresAt(a, i, btcIndexByDay, btc, fngByDay, deps);
+    if (!f || f.rsi14 === null || f.sma200_gap_pct === null) continue;
+    f.regime_prior = regime;
+    const { ind, market } = asRuleInput(f);
+    const call = rule.call(null, ind, market, f);
+    calls.push({ id: `${a.ticker}-${day}`, ticker: a.ticker, issued_day: day, issued_at: nowIso, price_at_issue: a.closes[i].value, call, resolves_day: day + SHORT_HORIZON_DAYS, status: "pending", outcome: null });
+  }
+  const cut = Math.floor(Date.parse(nowIso) / DAY_MS) - 90;
+  const kept = calls.filter((c) => c.status === "pending" || c.issued_day >= cut);
+  const done = kept.filter((c) => c.status === "resolved");
+  const ok = done.filter((c) => c.outcome.correct).length;
+  const cnt = {};
+  for (const c of done) cnt[c.outcome.actual] = (cnt[c.outcome.actual] || 0) + 1;
+  const baseline = done.length ? round((Math.max(...Object.values(cnt)) / done.length) * 100, 1) : null;
+  return {
+    updated_at: nowIso,
+    horizon_days: SHORT_HORIZON_DAYS,
+    threshold_pct: SHORT_THRESHOLD_PCT,
+    rule: { id: lab.summary.best.id, name: lab.summary.best.name, lab_valid: lab.summary.best.valid, lab_baseline: lab.summary.baseline_valid },
+    stats: { resolved: done.length, correct: ok, pct: done.length ? round((ok / done.length) * 100, 1) : null, baseline_pct: baseline, pending: kept.length - done.length },
+    calls: kept,
+  };
+}

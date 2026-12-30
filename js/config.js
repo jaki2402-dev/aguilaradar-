@@ -273,6 +273,7 @@ const DATA_URLS = {
   cmcFavoris: "data/cmc-favoris.json",
   technicalFavoris: "data/technical-favoris.json",
   engineLab: "data/engine-lab.json",
+  shortTerm: "data/short-term.json",
   onchainHistory: "data/onchain-history.json",
 };
 

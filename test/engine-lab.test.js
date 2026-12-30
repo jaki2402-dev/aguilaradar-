@@ -203,3 +203,38 @@ describe("règles de retournement (25/12/2026)", () => {
     expect(r({}, ind(0), { regime_prior: "VENTE", macd_histogram: -1 }, { fng: 15 })).toBe("VENTE");
   });
 });
+
+import { shortTermLab, updateShortTrack, SHORT_HORIZON_DAYS } from "../scripts/engine-lab.mjs";
+describe("laboratoire court terme (3 jours)", () => {
+  const mk = (n, f) => Array.from({ length: n }, (_, i) => ({ day: T0 / DAY + i, value: f(i) }));
+  const wave = (i) => 100 + 8 * Math.sin(i / 5) + i * 0.05;
+  const asset = (t, closes) => ({ ticker: t, cgId: t === "BTC" ? "bitcoin" : t.toLowerCase(), closes, volByDay: new Map(closes.map((c) => [c.day, 1e6])), valuation: [], horizon: 14 });
+  const closes = mk(420, wave);
+  const btc = asset("BTC", closes);
+  const assets = [btc, asset("AAA", mk(420, (i) => wave(i + 2)))];
+
+  it("issue à 3 jours, seuil ±2,5 %, plus de cas que le labo 14 j", () => {
+    const lab = shortTermLab(assets, btc, null, deps, CANDIDATE_RULES);
+    expect(lab.summary.horizon_days).toBe(SHORT_HORIZON_DAYS);
+    expect(lab.summary.threshold_pct).toBe(2.5);
+    expect(lab.samples.length).toBe(2 * (420 - 3 - 199));
+    expect(lab.summary.best).not.toBeNull();
+  });
+
+  it("suivi réel : un appel par favori et par jour, résolu 3 jours plus tard, sans doublon", () => {
+    const lab = shortTermLab(assets, btc, null, deps, CANDIDATE_RULES);
+    const rule = CANDIDATE_RULES[lab.summary.best.id];
+    const now = new Date((T0 / DAY + 419) * DAY + 3600000).toISOString();
+    const t1 = updateShortTrack(null, lab, rule, assets, btc, null, deps, now);
+    expect(t1.calls).toHaveLength(2);
+    expect(t1.stats.pending).toBe(2);
+    const again = updateShortTrack(t1, lab, rule, assets, btc, null, deps, now);
+    expect(again.calls).toHaveLength(2); // pas de doublon
+    // 3 jours plus tard : séries prolongées, les appels pendants se résolvent
+    const longer = assets.map((a) => ({ ...a, closes: [...a.closes, ...mk(4, (i) => wave(420 + i)).map((c, i) => ({ day: a.closes[a.closes.length - 1].day + 1 + i, value: c.value }))] }));
+    const lab2 = shortTermLab(longer, longer[0], null, deps, CANDIDATE_RULES);
+    const t2 = updateShortTrack(again, lab2, rule, longer, longer[0], null, deps, new Date(Date.parse(now) + 4 * DAY).toISOString());
+    expect(t2.stats.resolved).toBe(2);
+    expect(t2.calls.filter((c) => c.status === "resolved").every((c) => typeof c.outcome.correct === "boolean")).toBe(true);
+  });
+});

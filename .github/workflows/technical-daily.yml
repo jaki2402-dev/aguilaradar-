@@ -86,8 +86,8 @@ jobs:
       - name: Commit si quelque chose a changé
         run: |
           RESOLVED="data/verdicts.json data/engine-history.json data/opportunities.json data/control-group.json"
-          git add -N data/technical-favoris.json data/engine-lab.json data/long-term.json data/engine-lab-cases.json data/etf-flows.json data/derivatives.json data/equipe-status.json data/analyse-ia.json 2>/dev/null || true
-          git diff --quiet -- data/engine-lab-cases.json data/technical-favoris.json data/alerts.json data/engine-lab.json data/long-term.json data/etf-flows.json data/derivatives.json data/market-context.json data/digest.json data/news.json data/equipe-status.json data/analyse-ia.json rapports $RESOLVED && exit 0
+          git add -N data/technical-favoris.json data/engine-lab.json data/short-term.json data/long-term.json data/engine-lab-cases.json data/etf-flows.json data/derivatives.json data/equipe-status.json data/analyse-ia.json 2>/dev/null || true
+          git diff --quiet -- data/short-term.json data/engine-lab-cases.json data/technical-favoris.json data/alerts.json data/engine-lab.json data/long-term.json data/etf-flows.json data/derivatives.json data/market-context.json data/digest.json data/news.json data/equipe-status.json data/analyse-ia.json rapports $RESOLVED && exit 0
           for f in $RESOLVED; do python3 -m json.tool "$f" >/dev/null; done
           python3 -m json.tool data/technical-favoris.json >/dev/null
           python3 -m json.tool data/alerts.json >/dev/null
@@ -97,6 +97,7 @@ jobs:
           git add data/technical-favoris.json data/alerts.json $RESOLVED
           [ ! -f data/engine-lab.json ] || git add data/engine-lab.json
           [ ! -f data/engine-lab-cases.json ] || git add data/engine-lab-cases.json
+          [ ! -f data/short-term.json ] || { python3 -m json.tool data/short-term.json >/dev/null && git add data/short-term.json; }
           [ ! -f data/etf-flows.json ] || { python3 -m json.tool data/etf-flows.json >/dev/null && git add data/etf-flows.json; }
           [ ! -d rapports ] || git add rapports; for f in derivatives polymarket market-context digest news equipe-status analyse-ia; do [ ! -f data/$f.json ] || { python3 -m json.tool data/$f.json >/dev/null && git add data/$f.json; }; done
           [ ! -f data/long-term.json ] || { python3 -m json.tool data/long-term.json >/dev/null && git add data/long-term.json; }

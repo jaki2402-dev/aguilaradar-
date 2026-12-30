@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { fetchCmcQuotes, crossCheck } from "./cmc-crosscheck.mjs";
-import { dailySeries, buildSamples, attachRegimePrior, currentRegimePrior, splitByTime, evaluateRules, learnTree, treeCall, describeTree, featureReport, errorAnalysis, riskFlags, labCalibration, featuresAt, asRuleInput, TRAIN_SHARE, learnCorrections, correctedCall, evaluateCorrections, situationConfidence, situationKey, describeSituation, CORRECTION_MIN_N, CORRECTION_MARGIN } from "./engine-lab.mjs";
+import { dailySeries, buildSamples, attachRegimePrior, currentRegimePrior, splitByTime, evaluateRules, learnTree, treeCall, describeTree, featureReport, shortTermLab, updateShortTrack, errorAnalysis, riskFlags, labCalibration, featuresAt, asRuleInput, TRAIN_SHARE, learnCorrections, correctedCall, evaluateCorrections, situationConfidence, situationKey, describeSituation, CORRECTION_MIN_N, CORRECTION_MARGIN } from "./engine-lab.mjs";
 
 const OUT_PATH = "data/technical-favoris.json";
 const DAY_MS = 86400000;
@@ -710,6 +710,17 @@ async function main() {
     const learned = { standalone: true, name: "Règle apprise", label: `Apprise chaque soir sur la période ancienne : ${describeTree(tree).join(" ; ")}`, call: (v, ind, market, f) => (f ? treeCall(tree, f) : "ATTENTE") };
     rules = { ...CANDIDATE_RULES, regle_apprise: learned };
     const labScores = evaluateRules(rules, train, valid);
+    let shortLab = null;
+    try {
+      const sl = shortTermLab(assets, btc, fngByDay, deps, rules);
+      if (sl && sl.summary.best) {
+        shortLab = sl.summary;
+        let prevShort = null;
+        try { prevShort = JSON.parse(readFileSync("data/short-term.json", "utf-8")); } catch (e) { /* premier passage */ }
+        const track = updateShortTrack(prevShort, sl, rules[sl.summary.best.id], assets, btc, fngByDay, deps, out.updated_at);
+        writeFileSync("data/short-term.json", JSON.stringify(track, null, 2) + "\n");
+      }
+    } catch (e) { out.errors.push(`labo court terme : ${e.message}`); }
     // Indicateurs complets des verdicts réels (pour noter la règle apprise sur eux aussi).
     const btcIndexByDay = new Map(btc.closes.map((c, i) => [c.day, i]));
     for (const r of rows) {
@@ -744,6 +755,7 @@ async function main() {
       samples: { total: samples.length, train: train.length, valid: valid.length },
       actual_valid: { ACHAT: valid.filter((x) => x.actual === "ACHAT").length, ATTENTE: valid.filter((x) => x.actual === "ATTENTE").length, VENTE: valid.filter((x) => x.actual === "VENTE").length },
       rules: Object.fromEntries(Object.entries(labScores).map(([k, v]) => [k, { ...v, name: rules[k].name, real_recent: real.scores[k] ?? null }])),
+      short_term: shortLab,
       learned_rule: { tree, description: describeTree(tree) },
       selected: choice.id,
       features: featureReport(samples, train, valid),
