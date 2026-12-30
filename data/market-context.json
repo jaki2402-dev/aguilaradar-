@@ -1,12 +1,12 @@
 {
-  "last_computed_at": "2026-12-29T04:52:55Z",
+  "last_computed_at": "2026-12-30T03:40:23Z",
   "stablecoins": {
-    "total_market_cap_usd": 278729961959,
+    "total_market_cap_usd": 278670605195,
     "dominance_pct": null,
-    "supply_trend_7d_pct": -0.06,
-    "note": "Relevé automatique du 29/12/2026 (robot market-gauges).",
+    "supply_trend_7d_pct": 0.06,
+    "note": "Relevé automatique du 30/12/2026 (robot market-gauges).",
     "source": "data/market-gauges.json (DefiLlama /stablecoincharts/all)",
-    "resume": "Les stablecoins pèsent environ 278,7 Md$, en recul de 0,06 % sur 7 jours."
+    "resume": "Les stablecoins pèsent environ 278,7 Md$, en hausse de 0,06 % sur 7 jours."
   },
   "employment_us": {
     "last_report_date": "2026-12-04",
@@ -16,25 +16,25 @@
     "source": "https://www.bls.gov/news.release/empsit.nr0.htm ; CNBC (attentes) ; Babypips"
   },
   "etf_flows": {
-    "period": "Bitcoin : séance du 2026-12-24 ; ether : séance du 2026-12-28",
+    "period": "Bitcoin : séance du 2026-12-24 ; ether : séance du 2026-12-29",
     "btc_etf_net_flow_usd": 281700000,
-    "eth_etf_net_flow_usd": -9700000,
+    "eth_etf_net_flow_usd": 4900000,
     "note": "Relevé automatique : somme BTC des 5 dernières séances +20,2 M$.",
     "source": "Farside Investors (data/etf-flows.json)",
     "resume": "ETF bitcoin : +281,7 M$ le 24/12 ; +20 M$ sur 5 séances."
   },
   "gold": {
-    "spot_usd_per_oz": 3592.13,
-    "note": "29/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,12 %), pas le cours au comptant officiel.",
+    "spot_usd_per_oz": 3539.25,
+    "note": "30/12/2026 : approximation du cours de l'or (moyenne de deux jetons adossés, écart 0,27 %), pas le cours au comptant officiel.",
     "source": "CoinGecko /simple/price : moyenne PAX Gold + Tether Gold (jetons adossés chacun à une once d'or) — approximation du cours au comptant",
-    "resume": "L'or se situe à environ 3 592 $ l'once (approximation)."
+    "resume": "L'or se situe à environ 3 539 $ l'once (approximation)."
   },
   "fed_policy": {
     "funds_rate_range": "4.00%-4.25%",
     "stance": "hawkish",
     "balance_sheet_trend": "stable",
     "treasury_yield_10y_pct": 5.04,
-    "note": "Relevé automatique du 29/12/2026 (FRED, robot Fabien). 10 ans 5,04 %, 2 ans 4,85 %, écart 10 ans - 2 ans +0,19 pt. Dernier communiqué de politique monétaire : « Federal Reserve issues FOMC statement » (09/12). Texte généré par règle à partir des chiffres : aucune analyse de ce qui est attendu par les marchés.",
+    "note": "Relevé automatique du 30/12/2026 (FRED, robot Fabien). 10 ans 5,04 %, 2 ans 4,85 %, écart 10 ans - 2 ans +0,19 pt. Dernier communiqué de politique monétaire : « Federal Reserve issues FOMC statement » (09/12). Texte généré par règle à partir des chiffres : aucune analyse de ce qui est attendu par les marchés.",
     "resume": "Taux directeur de la Fed à 4,00 %-4,25 % (+0,50 pt sur 6 mois) : cadre restrictif, plutôt défavorable aux actifs risqués.",
     "treasury_yield_2y_pct": 4.85,
     "curve_2s10s_pts": 0.19,
@@ -42,7 +42,7 @@
     "stance_source": "règle automatique : variation du taux directeur sur 6 mois (hausse = hawkish, baisse = dovish)"
   },
   "site_confidence": {
-    "last_computed_at": "2026-12-29T04:52:55Z",
+    "last_computed_at": "2026-12-30T03:40:23Z",
     "level": "faible",
     "note": "Règle automatique : réussite stricte 19,3 % sur 145 verdicts résolus, repère de la classe majoritaire 44,1 % (élevée ≥ repère + 5 pts, faible < repère − 5 pts).",
     "resume": "Confiance du site faible : 19,3 % de réussite stricte sur 145 verdicts résolus, contre 44,1 % pour le repère naïf."
