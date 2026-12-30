@@ -3143,5 +3143,14 @@
     "sentiment": "négatif",
     "message": "Victor : 1 robot(s) à surveiller sur 15 : Éva. Éva : problème depuis 2 jours (dernière donnée il y a 148 h (tolérance 30 h)). À corriger : dis-moi « corrige Éva ».",
     "source": "data/equipe-status.json (robot Victor)"
+  },
+  {
+    "id": "alert-20261230-tao-mouvement",
+    "ticker_ou_theme": "TAO",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-30T17:58:30Z",
+    "sentiment": "négatif",
+    "message": "TAO -12,1 % en 24 h (152,9 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
   }
 ]
