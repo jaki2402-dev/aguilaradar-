@@ -3152,5 +3152,40 @@
     "sentiment": "négatif",
     "message": "TAO -12,1 % en 24 h (152,9 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
     "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261231-eth-mouvement",
+    "ticker_ou_theme": "ETH",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-31T03:01:18Z",
+    "sentiment": "positif",
+    "message": "ETH +6,7 % en 24 h (1 647,79 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261231-tao-mouvement",
+    "ticker_ou_theme": "TAO",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-31T03:01:18Z",
+    "sentiment": "négatif",
+    "message": "TAO -12,7 % en 24 h (156,93 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261231-btc-mouvement",
+    "ticker_ou_theme": "BTC",
+    "type": "mouvement_jour",
+    "triggered_at": "2026-12-31T03:01:18Z",
+    "sentiment": "positif",
+    "message": "BTC +5,7 % en 24 h (50 974 $). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h"
+  },
+  {
+    "id": "alert-20261231-fed-1-483117639",
+    "ticker_ou_theme": "FED",
+    "type": "fed_communique",
+    "triggered_at": "2026-12-31T03:01:20Z",
+    "message": "Fed : Minutes of the Federal Open Market Committee, December 8-9, 2026. Impact possible sur les taux et la liquidité : lis le communiqué avant d'agir, pas de réaction à chaud.",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:58:37Z",
+  "updated_at": "2026-12-31T03:01:20Z",
   "fed_funds": {
     "lower_pct": 4,
     "upper_pct": 4.25,
@@ -17,13 +17,13 @@
   },
   "treasury_2y": {
     "pct": 4.85,
-    "date": "2026-12-28"
+    "date": "2026-12-29"
   },
   "treasury_10y": {
-    "pct": 5.04,
-    "date": "2026-12-28"
+    "pct": 5.07,
+    "date": "2026-12-29"
   },
-  "curve_2s10s_pts": 0.19,
+  "curve_2s10s_pts": 0.22,
   "liquidity": {
     "net_liquidity_bn": 5856,
     "date": "2026-12-23",
@@ -38,6 +38,11 @@
     "source": "FRED : WALCL - WTREGEN - RRPONTSYD (proxy américain, pas la liquidité mondiale)"
   },
   "fed_press": [
+    {
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "date": "2026-12-30"
+    },
     {
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -62,11 +67,6 @@
       "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
       "date": "2026-11-12"
-    },
-    {
-      "title": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-      "date": "2026-10-28"
     }
   ],
   "fed_news": [
