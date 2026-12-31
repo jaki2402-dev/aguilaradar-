@@ -3204,5 +3204,15 @@
     "sentiment": "négatif",
     "message": "Victor : 1 robot(s) à surveiller sur 15 : Éva. Éva : problème depuis 3 jours (dernière donnée il y a 172 h (tolérance 30 h)). À corriger : dis-moi « corrige Éva ».",
     "source": "data/equipe-status.json (robot Victor)"
+  },
+  {
+    "id": "alert-20261231-aioz-seuil",
+    "ticker_ou_theme": "AIOZ",
+    "type": "seuil_technique",
+    "triggered_at": "2026-12-31T18:06:00Z",
+    "verdict_id": "v-20261228-aioz",
+    "sentiment": "négatif",
+    "message": "AIOZ : -5,12 % depuis l'émission du verdict VENTE du 28/12 (0,058223 $ → 0,055239 $), seuil de mouvement directionnel de 5 % franchi à la baisse, dans le sens du verdict. Calcul automatique sur le prix, sans analyse d'actualité — le verdict reste à juger à son échéance.",
+    "source": "Calcul automatique (GitHub Action price-alerts) : prix CoinGecko /simple/price vs price_at_issue du verdict, même devise (USD)"
   }
 ]
