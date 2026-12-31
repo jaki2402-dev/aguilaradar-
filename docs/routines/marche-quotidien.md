@@ -26,7 +26,7 @@ avec `python3 -m json.tool`, ne jamais réafficher le fichier ni un `git diff` c
 Vantage) ou `mcp__Anthropic_Economic_Index`/`mcp__econ`, même s'il apparaît disponible pour cette
 session.** Un appel à l'un de ces outils **bloque la session indéfiniment en exécution automatisée,
 sans jamais committer** — cause confirmée à plusieurs reprises sur cette routine. Pour toute donnée
-prix/marché : **WebFetch en appel direct** (`api.coingecko.com`, `api.binance.com` autorisés), avec
+prix/marché : **WebFetch en appel direct** (`api.coingecko.com` autorisé ; plus Binance : exchange en cours de retrait du marché français, jamais une source), avec
 **WebSearch en repli** si l'appel direct échoue.
 
 **Seule exception du projet : `aguilaradar-opportunites-quotidien`**, qui tourne en session
