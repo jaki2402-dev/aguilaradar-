@@ -3187,5 +3187,22 @@
     "triggered_at": "2026-12-31T03:01:20Z",
     "message": "Fed : Minutes of the Federal Open Market Committee, December 8-9, 2026. Impact possible sur les taux et la liquidité : lis le communiqué avant d'agir, pas de réaction à chaud.",
     "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+  },
+  {
+    "id": "avis-jour-2026-12-31",
+    "ticker_ou_theme": "PORTEFEUILLE",
+    "type": "avis_du_jour",
+    "triggered_at": "2026-12-31T03:50:19Z",
+    "message": "PATIENCE : acheter par petites tranches, ne rien vendre dans la panique.\nACHETER 1/3 de la mise maintenant : BTC (2e tranche sous 40 000 $ ou dans 30 j) ; ETH (2e tranche sous 1 300 $ ou dans 30 j).\nTROP D'ALTCOINS : 46 % du portefeuille (plafond 30 %). Pas d'argent neuf dedans ; finance le cœur BTC/ETH en allégeant les plus faibles.\nMoteur court terme : 16/16 en VENTE = il constate la baisse en cours sur 14 j, ce n'est pas un ordre de vente. Le long terme achète par tranches parce que le prix baisse.\nGARDER sans argent neuf : FET, TIA, LINK, GRT, PEAQ, INJ, JUP, TAO.\nALLÉGER si tu as besoin de liquidités : CTSI, AIOZ, FLUX.\nPortefeuille 5 374 € (-47,6 % vs investi, +2,8 % sur 24 h) · peur/cupidité 19 · ETF BTC 3 séances +224 M$ (sorties : contexte, pas un blocage).",
+    "sentiment": "positif"
+  },
+  {
+    "id": "alert-20261231-equipe",
+    "ticker_ou_theme": "ÉQUIPE",
+    "type": "rapport_equipe",
+    "triggered_at": "2026-12-31T03:50:20Z",
+    "sentiment": "négatif",
+    "message": "Victor : 1 robot(s) à surveiller sur 15 : Éva. Éva : problème depuis 3 jours (dernière donnée il y a 172 h (tolérance 30 h)). À corriger : dis-moi « corrige Éva ».",
+    "source": "data/equipe-status.json (robot Victor)"
   }
 ]
