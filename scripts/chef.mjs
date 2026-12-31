@@ -74,8 +74,13 @@ function main() {
   if (problems.length) {
     const alerts = readJson("data/alerts.json") || [];
     const id = `alert-${nowIso.slice(0, 10).replace(/-/g, "")}-equipe`;
-    if (!alerts.some((a) => a.id === id)) {
-      alerts.push({ id, ticker_ou_theme: "ÉQUIPE", type: "rapport_equipe", triggered_at: nowIso, sentiment: "négatif", message: `Victor : ${status.resume} ${status.a_ameliorer[0] || ""}`.trim(), source: "data/equipe-status.json (robot Victor)" });
+    // Pas de rappel quotidien identique : on notifie un nouveau problème (liste de robots différente) ou,
+    // pour un problème qui dure, un rappel tous les 3 jours seulement.
+    const names = problems.map((p) => p.prenom).sort().join(",");
+    const lastRep = alerts.filter((a) => a.type === "rapport_equipe").pop();
+    const sameAsLast = lastRep && lastRep.robots === names && Date.parse(nowIso) - Date.parse(lastRep.triggered_at) < 72 * 3600000;
+    if (!alerts.some((a) => a.id === id) && !sameAsLast) {
+      alerts.push({ id, ticker_ou_theme: "ÉQUIPE", type: "rapport_equipe", robots: names, triggered_at: nowIso, sentiment: "négatif", message: `Victor : ${status.resume} ${status.a_ameliorer[0] || ""}`.trim(), source: "data/equipe-status.json (robot Victor)" });
       writeFileSync("data/alerts.json", JSON.stringify(alerts, null, 2) + "\n");
     }
   }
