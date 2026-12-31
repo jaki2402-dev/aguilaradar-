@@ -131,23 +131,6 @@ async function fetchHistoricalCloses(cgId, days, opts = {}) {
   return opts.daily ? dailyPointValues(data.prices) : (data.prices || []).map((p) => p[1]);
 }
 
-async function fetchOrderBookImbalance(tvSymbol) {
-  if (!tvSymbol || !tvSymbol.startsWith("BINANCE:")) return null;
-  const symbol = tvSymbol.replace("BINANCE:", "");
-  try {
-    const res = await fetchWithTimeout(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=50`, 12000);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const bidVol = (data.bids || []).reduce((sum, [, qty]) => sum + parseFloat(qty), 0);
-    const askVol = (data.asks || []).reduce((sum, [, qty]) => sum + parseFloat(qty), 0);
-    const total = bidVol + askVol;
-    if (total === 0) return null;
-    return { bidPct: (bidVol / total) * 100, askPct: (askVol / total) * 100 };
-  } catch (e) {
-    return null;
-  }
-}
-
 // Source : data/favoris-context.json (clé = ticker, pas cgId — seul fichier de données dans ce
 // cas, voir CLAUDE.md), affiché sous "Contexte élargi" et son sous-titre "Thèse long terme"
 // (Bull/Base/Bear + note d'hypothèses). NE PAS CONFONDRE avec la "Thèse hebdo" de portfolio.js
@@ -444,7 +427,10 @@ async function renderTechnicalSection(asset) {
     });
   }
 
-  const orderBook = await fetchOrderBookImbalance(asset.tvSymbol);
+  // Données de repli du robot quotidien (CoinGecko) : MM200 et plus haut 1 an, jamais vides si le robot a l'actif.
+  const robot = typeof technicalViewFor === "function" && typeof window !== "undefined" && window.aguilaradarData ? technicalViewFor(asset.ticker, window.aguilaradarData.technicalFavoris, window.aguilaradarData.cmcFavoris) : null;
+  const gapTxt = robot && robot.sma200GapPct !== null ? `${robot.sma200GapPct >= 0 ? "+" : "−"}${Math.abs(robot.sma200GapPct).toFixed(0)} %` : "—";
+  const athTxt = asset.athChangePct !== undefined && asset.athChangePct !== null ? `${asset.athChangePct.toFixed(1)} %` : robot && robot.drawdownPct !== null ? `${robot.drawdownPct.toFixed(1)} % (1 an)` : "—";
   const chartId = `tv-detail-${asset.ticker}`;
 
   const html = `
@@ -463,7 +449,8 @@ async function renderTechnicalSection(asset) {
       <div class="detail-stat"><span class="hint">RSI (14)${glossaryTipHtml("RSI")}</span><strong>${rsi !== null ? rsi.toFixed(0) : "—"}</strong></div>
       <div class="detail-stat"><span class="hint">MM20${glossaryTipHtml("MM20 / MM50")}</span><strong>${sma20 !== null ? formatPrice(sma20, "EUR") : "—"}</strong></div>
       <div class="detail-stat"><span class="hint">MM50${glossaryTipHtml("MM20 / MM50")}</span><strong>${sma50 !== null ? formatPrice(sma50, "EUR") : "—"}</strong></div>
-      <div class="detail-stat"><span class="hint">vs ATH${glossaryTipHtml("ATH")}</span><strong>${asset.athChangePct !== undefined && asset.athChangePct !== null ? asset.athChangePct.toFixed(1) + " %" : "—"}</strong></div>
+      <div class="detail-stat"><span class="hint">vs plus haut${glossaryTipHtml("ATH")}</span><strong>${athTxt}</strong></div>
+      <div class="detail-stat"><span class="hint">Écart MM200${glossaryTipHtml("Moyenne 200 jours")}</span><strong>${gapTxt}</strong></div>
     </div>
     ${
       volumeWindows
@@ -475,15 +462,6 @@ async function renderTechnicalSection(asset) {
       <div class="detail-stat"><span class="hint">Moy. 30j</span><strong>${volumeWindows.avg30d !== null ? formatMarketCap(volumeWindows.avg30d) : "—"}</strong></div>
     </div>`
         : ""
-    }
-    ${
-      orderBook
-        ? `<div class="detail-orderbook">
-            <span class="hint">Carnet d'ordres (Binance, temps réel)</span>
-            <div class="orderbook-bar"><div class="orderbook-bid" style="width:${orderBook.bidPct.toFixed(1)}%"></div></div>
-            <p class="hint">Achat ${orderBook.bidPct.toFixed(0)} % · Vente ${orderBook.askPct.toFixed(0)} % — un mur peut être retiré en une seconde, ne pas s'y fier seul.</p>
-          </div>`
-        : `<p class="hint">Carnet d'ordres non disponible pour cet actif (pas de paire Binance directe identifiée).</p>`
     }`;
 
   return { html, chartId: asset.showChart && asset.tvSymbol ? chartId : null };
@@ -507,6 +485,15 @@ function renderDailyTechnicalSection(ticker) {
   if (t.macdHistogram !== null && t.macdHistogram !== 0) rows.push([`MACD${glossaryTipHtml("MACD")}`, t.macdHistogram > 0 ? "élan haussier" : "élan baissier"]);
   if (t.volatilityPct !== null) rows.push([`Volatilité 30 j${glossaryTipHtml("Volatilité")}`, `${t.volatilityPct.toFixed(0)} % par an`]);
   if (t.drawdownPct !== null) rows.push(["Depuis le plus haut sur 1 an", pct(t.drawdownPct)]);
+  // Tokenomics (CoinGecko via le robot) : offre, dilution, rotation du volume.
+  const sp = t.supply;
+  if (sp && Number.isFinite(sp.circulating_supply) && Number.isFinite(sp.max_supply) && sp.max_supply > 0) rows.push(["Offre en circulation", `${((sp.circulating_supply / sp.max_supply) * 100).toFixed(0)} % de l'offre maximale${sp.circulating_supply / sp.max_supply < 0.6 ? " — déblocages à venir : pression vendeuse possible" : ""}`]);
+  else if (sp && Number.isFinite(sp.circulating_supply)) rows.push(["Offre", "non plafonnée : l'offre peut continuer d'augmenter"]);
+  if (sp && Number.isFinite(sp.fdv_usd) && Number.isFinite(sp.market_cap_usd) && sp.market_cap_usd > 0) rows.push(["Valorisation totale / actuelle", `${(sp.fdv_usd / sp.market_cap_usd).toFixed(2).replace(".", ",")} × (FDV ÷ capitalisation)`]);
+  if (sp && Number.isFinite(sp.volume_24h_usd) && Number.isFinite(sp.market_cap_usd) && sp.market_cap_usd > 0) {
+    const turn = (sp.volume_24h_usd / sp.market_cap_usd) * 100;
+    rows.push(["Volume 24 h / capitalisation", `${turn.toFixed(1).replace(".", ",")} %${turn >= 30 ? " — rotation très élevée : mouvement nerveux" : turn < 2 ? " — marché très peu actif" : ""}`]);
+  }
   const perf = t.change.filter(([, v]) => v !== null).map(([l, v]) => `${l} ${pct(v)}`);
   if (perf.length) rows.push(["Évolution", perf.join(" · ")]);
   // Règle du moteur appliquée aujourd'hui (pas un verdict enregistré : le cycle l'émet à son passage).

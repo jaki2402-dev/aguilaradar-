@@ -684,9 +684,7 @@ function renderThesisBlock(p) {
 // dépli de CHAQUE tuile (comme attachDetailToggle), pas au rendu initial des 15 positions —
 // sinon ouvrir l'onglet Portefeuille déclencherait d'un coup jusqu'à 45 requêtes réseau
 // (marché + BTC + carnet, par position) pour un contenu que personne n'a encore demandé à voir.
-// tvSymbol réel transmis (contrairement aux tuiles Favoris qui passent null) : le carnet
-// d'ordres Binance est quasi gratuit une fois le fetch de marché déjà fait, et utile sur ses
-// propres positions. showChart volontairement omis : pas de graphique TradingView dans une
+// tvSymbol transmis tel quel. showChart volontairement omis : pas de graphique TradingView dans une
 // tuile dense, même choix que pour Favoris/Opportunités.
 async function loadPortfolioTechnical(containerEl, p) {
   containerEl.innerHTML = `<p class="empty-state">Calcul des indicateurs en cours…</p>`;

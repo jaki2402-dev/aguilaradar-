@@ -336,3 +336,20 @@ describe("detail.js — fiche : RSI sur clôtures quotidiennes, cours du moment 
     expect(Array.from(await dom.window.fetchHistoricalCloses("x", 3, { daily: true }))).toEqual([1, 2, 3]);
   });
 });
+
+describe("detail.js — tokenomics et sans Binance (31/12/2026)", () => {
+  const dom = loadPage(["config.js", "prices.js", "detail.js"]);
+  const robot = { updated_at: "2026-12-30T10:00:00Z", assets: { CTSI: { rsi14: 43, sma200_gap_pct: -33.8, sma50_above_sma200: false, macd_histogram: 0.1, change_pct: {}, volatility_30d_pct: 82, drawdown_from_365d_high_pct: -62.3, as_of: "2026-12-30T00:00:00Z", supply: { market_cap_usd: 16.5e6, fdv_usd: 16.9e6, circulating_supply: 977.7e6, max_supply: 1000e6, volume_24h_usd: 10.1e6 } } } };
+  it("affiche offre en circulation, FDV et rotation du volume (alerte au-delà de 30 %)", () => {
+    dom.window.aguilaradarData = { technicalFavoris: robot };
+    const html = dom.window.renderDailyTechnicalSection("CTSI");
+    expect(html).toContain("98 % de l&#39;offre maximale");
+    expect(html).toContain("1,02 ×");
+    expect(html).toContain("rotation très élevée");
+  });
+  it("plus aucun appel à Binance dans detail.js", async () => {
+    const fs = await import("node:fs");
+    expect(fs.readFileSync("js/detail.js", "utf-8")).not.toMatch(/api\.binance\.com/);
+    expect(typeof dom.window.fetchOrderBookImbalance).toBe("undefined");
+  });
+});

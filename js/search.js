@@ -62,7 +62,7 @@ function renderTrackedVerdictResult(coin, verdict) {
       <div class="expand-hint">Voir l'analyse détaillée <span class="chevron">▾</span></div>
       <div class="detail-panel" id="${panelId}"></div>
     </div>`;
-  mountTradingViewChart("tv-search-result", `BINANCE:${(coin.symbol || "").toUpperCase()}USDT`);
+  mountTradingViewChart("tv-search-result", `KUCOIN:${(coin.symbol || "").toUpperCase()}USDT`);
   const cardEl = el.querySelector(".favori-card.clickable");
   if (cardEl && window.attachDetailToggle) {
     attachDetailToggle(cardEl, panelId, {
@@ -108,7 +108,7 @@ async function renderUntrackedResult(coin) {
       <div id="search-fiche-identite"><p class="hint">Chargement de la fiche d'identité…</p></div>
       <p class="hint">Non suivi par le moteur — pas de verdict ni de criblage sur cet actif, uniquement les données publiques ci-dessous.</p>
     </div>`;
-  mountTradingViewChart("tv-search-result", `BINANCE:${(coin.symbol || "").toUpperCase()}USDT`);
+  mountTradingViewChart("tv-search-result", `KUCOIN:${(coin.symbol || "").toUpperCase()}USDT`);
 
   const ficheEl = document.getElementById("search-fiche-identite");
   try {
