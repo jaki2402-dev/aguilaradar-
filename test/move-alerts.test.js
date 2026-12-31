@@ -22,4 +22,17 @@ describe("move-alerts", () => {
     expect(buildMoveAlerts([], 12, [{ ...a, triggered_at: "2026-12-20T10:00:00Z" }], now)).toEqual([]);
     expect(buildMoveAlerts([], 50, [], now)).toEqual([]);
   });
+  it("position détenue : seuil abaissé à 7 % pour les altcoins, message explicite", () => {
+    const held = new Set(["CTSI"]);
+    const out = buildMoveAlerts([m("CTSI", 7.5), m("FET", 7.5)], null, [], now, held);
+    expect(out.map((a) => a.ticker_ou_theme)).toEqual(["CTSI"]);
+    expect(out[0].message).toContain("dans ton portefeuille");
+  });
+  it("lit bien les 16 favoris de config.js (ARB, ONDO, LPT inclus)", async () => {
+    const fs = await import("node:fs");
+    const cfg = fs.readFileSync("js/config.js", "utf8");
+    const tickers = [...cfg.matchAll(/\{\s*ticker:\s*"([A-Z0-9]+)"[^}]*?cgId:\s*"([a-z0-9-]+)"/g)].map((x) => x[1]);
+    expect(tickers).toHaveLength(16);
+    expect(tickers).toEqual(expect.arrayContaining(["ARB", "ONDO", "LPT"]));
+  });
 });

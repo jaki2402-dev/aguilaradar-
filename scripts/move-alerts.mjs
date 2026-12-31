@@ -1,5 +1,6 @@
 // Alertes « mouvement_jour » : plus de notifications utiles, sans spam. Zéro quota Claude.
-// - Favori qui bouge fort sur 24 h (BTC/ETH ≥ 5 %, autres ≥ 10 %) : 1 alerte max par ticker et par jour.
+// - Favori qui bouge fort sur 24 h (BTC/ETH ≥ 5 %, autres ≥ 10 %, ≥ 7 % si détenu en portefeuille) : 1 alerte max par ticker et par jour.
+// - Les 16 favoris de js/config.js sont tous surveillés (avant le 31/12/2026 : 13 seulement, ARB/ONDO/LPT oubliés).
 // - Peur/cupidité extrême (≤ 15 ou ≥ 80) : 1 alerte max tous les 7 jours (sinon répétée chaque jour).
 // - Max 3 alertes par passage (chaque alerte = 1 notification push). Aucun prix = aucune alerte.
 import { fetchRetry } from "./lib/fetch-retry.mjs";
@@ -11,6 +12,7 @@ const MAX_PER_RUN = 3;
 const CORE = new Set(["BTC", "ETH"]);
 const CORE_PCT = 5;
 const ALT_PCT = 10;
+const HELD_ALT_PCT = 7;
 const FG_LOW = 15;
 const FG_HIGH = 80;
 const nbsp = (s) => s.replace(/[\u202f\u00a0]/g, " ");
@@ -18,14 +20,15 @@ const fmtPct = (n) => nbsp((n > 0 ? "+" : "") + n.toLocaleString("fr-FR", { mini
 const fmtUsd = (n) => nbsp(n >= 1 ? n.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : n.toLocaleString("fr-FR", { maximumSignificantDigits: 3 })) + " $";
 
 // markets = [{ticker, price, change24h}] ; fearGreed = nombre|null. Fonction pure (testée).
-export function buildMoveAlerts(markets, fearGreed, alerts, now = new Date()) {
+export function buildMoveAlerts(markets, fearGreed, alerts, now = new Date(), held = new Set()) {
   const nowIso = now.toISOString().replace(/\.\d{3}Z$/, "Z");
   const day = nowIso.slice(0, 10).replace(/-/g, "");
   const used = new Set((alerts || []).map((a) => a.id));
   const cands = [];
   for (const m of markets || []) {
     if (!m || typeof m.price !== "number" || typeof m.change24h !== "number" || !Number.isFinite(m.change24h)) continue;
-    const thr = CORE.has(m.ticker) ? CORE_PCT : ALT_PCT;
+    const isHeld = held.has(m.ticker);
+    const thr = CORE.has(m.ticker) ? CORE_PCT : isHeld ? HELD_ALT_PCT : ALT_PCT;
     if (Math.abs(m.change24h) < thr) continue;
     const id = `alert-${day}-${m.ticker.toLowerCase()}-mouvement`;
     if (used.has(id)) continue;
@@ -34,7 +37,7 @@ export function buildMoveAlerts(markets, fearGreed, alerts, now = new Date()) {
       score: Math.abs(m.change24h) / thr,
       a: {
         id, ticker_ou_theme: m.ticker, type: "mouvement_jour", triggered_at: nowIso, sentiment: up ? "positif" : "négatif",
-        message: `${m.ticker} ${fmtPct(m.change24h)} en 24 h (${fmtUsd(m.price)}). Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.`,
+        message: `${m.ticker} ${fmtPct(m.change24h)} en 24 h (${fmtUsd(m.price)})${isHeld ? ", dans ton portefeuille" : ""}. Mouvement mesuré, sans analyse : ni panique ni euphorie, vérifie le contexte avant d'agir.`,
         source: "Calcul automatique (GitHub Action price-alerts) : CoinGecko /coins/markets, variation 24 h",
       },
     });
@@ -68,12 +71,20 @@ async function fetchMarkets(favs) {
 }
 
 async function main() {
-  const favs = JSON.parse(readFileSync("data/long-term.json", "utf8")).positions.map((p) => ({ ticker: p.ticker, cgId: p.cgId }));
+  // Les 16 favoris viennent de js/config.js (source unique) ; long-term.json n'en couvrait que 13.
+  const cfg = readFileSync("js/config.js", "utf8");
+  const favs = [...cfg.matchAll(/\{\s*ticker:\s*"([A-Z0-9]+)"[^}]*?cgId:\s*"([a-z0-9-]+)"/g)].map((m) => ({ ticker: m[1], cgId: m[2] }));
+  if (favs.length < 10) throw new Error(`liste des favoris illisible (${favs.length})`);
+  let held = new Set();
+  try {
+    const owned = new Set(JSON.parse(readFileSync("data/portfolio.json", "utf8")).positions.filter((p) => p.qty > 0).map((p) => p.cgId));
+    held = new Set(favs.filter((f) => owned.has(f.cgId)).map((f) => f.ticker));
+  } catch { /* pas de portefeuille lisible : seuils standard */ }
   let fg = null;
   try { fg = JSON.parse(readFileSync("data/market-gauges.json", "utf8")).fear_greed?.value ?? null; } catch { /* absent : pas d'alerte sentiment */ }
   const alertsRaw = readFileSync(ALERTS_PATH, "utf8");
   const alerts = JSON.parse(alertsRaw);
-  const fresh = buildMoveAlerts(await fetchMarkets(favs), fg, alerts);
+  const fresh = buildMoveAlerts(await fetchMarkets(favs), fg, alerts, new Date(), held);
   if (!fresh.length) return console.log("Aucun mouvement notable.");
   alerts.push(...fresh);
   writeFileSync(ALERTS_PATH, JSON.stringify(alerts, null, 2) + (alertsRaw.endsWith("\n") ? "\n" : ""));
