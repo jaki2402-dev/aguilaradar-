@@ -204,8 +204,13 @@
         },
         "j3": {
           "check_at": "2027-01-01T04:52:45Z",
-          "status": "pending",
-          "outcome": null
+          "status": "resolved",
+          "outcome": {
+            "price_at_check": 0.0000013237108080725682,
+            "move_pct": -9.33,
+            "validated": false,
+            "checked_at": "2027-01-01T11:52:03Z"
+          }
         },
         "j7": {
           "check_at": "2027-01-05T04:52:45Z",
