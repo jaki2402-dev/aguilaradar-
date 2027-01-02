@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-01T03:53:19Z",
+  "updated_at": "2027-01-02T03:33:56Z",
   "horizon_days": 3,
   "threshold_pct": 2.5,
   "rule": {
     "id": "regime_recent",
     "name": "Régime récent",
-    "lab_valid": 43,
-    "lab_baseline": 47.6
+    "lab_valid": 43.3,
+    "lab_baseline": 48.1
   },
   "stats": {
-    "resolved": 0,
-    "correct": 0,
-    "pct": null,
-    "baseline_pct": null,
+    "resolved": 16,
+    "correct": 6,
+    "pct": 37.5,
+    "baseline_pct": 50,
     "pending": 48
   },
   "calls": [
@@ -24,8 +24,13 @@
       "price_at_issue": 48039.53012901402,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 47342.683435352636,
+        "move_pct": -1.45,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "ETH-20817",
@@ -35,8 +40,13 @@
       "price_at_issue": 1536.5789422455653,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 1549.3187816127027,
+        "move_pct": 0.83,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "FET-20817",
@@ -46,8 +56,13 @@
       "price_at_issue": 0.07246557987249726,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.06979791631135757,
+        "move_pct": -3.68,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "GRT-20817",
@@ -57,8 +72,13 @@
       "price_at_issue": 0.012969688291996226,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.012766798455558379,
+        "move_pct": -1.56,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "TIA-20817",
@@ -68,8 +88,13 @@
       "price_at_issue": 0.23642221343415112,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.2421472551647621,
+        "move_pct": 2.42,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "CTSI-20817",
@@ -79,8 +104,13 @@
       "price_at_issue": 0.01592302020079403,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.016736800113713094,
+        "move_pct": 5.11,
+        "actual": "ACHAT",
+        "correct": false
+      }
     },
     {
       "id": "PEAQ-20817",
@@ -90,8 +120,13 @@
       "price_at_issue": 0.016590715966689304,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.01708872108809052,
+        "move_pct": 3,
+        "actual": "ACHAT",
+        "correct": false
+      }
     },
     {
       "id": "LINK-20817",
@@ -101,8 +136,13 @@
       "price_at_issue": 7.404154950396243,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 7.209468218633786,
+        "move_pct": -2.63,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "ONDO-20817",
@@ -112,8 +152,13 @@
       "price_at_issue": 0.14636732696494764,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.13564023757867133,
+        "move_pct": -7.33,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "JUP-20817",
@@ -123,8 +168,13 @@
       "price_at_issue": 0.18989895509323013,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.18637489174513902,
+        "move_pct": -1.86,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "LPT-20817",
@@ -134,8 +184,13 @@
       "price_at_issue": 0.6524773703680214,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.6328159071357551,
+        "move_pct": -3.01,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "AIOZ-20817",
@@ -145,8 +200,13 @@
       "price_at_issue": 0.05699915297426872,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.05357129710861996,
+        "move_pct": -6.01,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "FLUX-20817",
@@ -156,8 +216,13 @@
       "price_at_issue": 0.037214283507250076,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.035538687072367126,
+        "move_pct": -4.5,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "ARB-20817",
@@ -167,8 +232,13 @@
       "price_at_issue": 0.09465612309001627,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 0.09031346879843566,
+        "move_pct": -4.59,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "INJ-20817",
@@ -178,8 +248,13 @@
       "price_at_issue": 4.922548387006421,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 4.8015200446355815,
+        "move_pct": -2.46,
+        "actual": "ATTENTE",
+        "correct": true
+      }
     },
     {
       "id": "TAO-20817",
@@ -189,8 +264,13 @@
       "price_at_issue": 177.14641537591373,
       "call": "ATTENTE",
       "resolves_day": 20820,
-      "status": "pending",
-      "outcome": null
+      "status": "resolved",
+      "outcome": {
+        "price": 145.13028176889173,
+        "move_pct": -18.07,
+        "actual": "VENTE",
+        "correct": false
+      }
     },
     {
       "id": "BTC-20818",
@@ -541,6 +621,182 @@
       "price_at_issue": 156.17859677218402,
       "call": "VENTE",
       "resolves_day": 20822,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "BTC-20820",
+      "ticker": "BTC",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 47342.683435352636,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ETH-20820",
+      "ticker": "ETH",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 1549.3187816127027,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "FET-20820",
+      "ticker": "FET",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.06979791631135757,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "GRT-20820",
+      "ticker": "GRT",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.012766798455558379,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "TIA-20820",
+      "ticker": "TIA",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.2421472551647621,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "CTSI-20820",
+      "ticker": "CTSI",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.016736800113713094,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "PEAQ-20820",
+      "ticker": "PEAQ",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.01708872108809052,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "LINK-20820",
+      "ticker": "LINK",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 7.209468218633786,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ONDO-20820",
+      "ticker": "ONDO",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.13564023757867133,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "JUP-20820",
+      "ticker": "JUP",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.18637489174513902,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "LPT-20820",
+      "ticker": "LPT",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.6328159071357551,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "AIOZ-20820",
+      "ticker": "AIOZ",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.05357129710861996,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "FLUX-20820",
+      "ticker": "FLUX",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.035538687072367126,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "ARB-20820",
+      "ticker": "ARB",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 0.09031346879843566,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "INJ-20820",
+      "ticker": "INJ",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 4.8015200446355815,
+      "call": "VENTE",
+      "resolves_day": 20823,
+      "status": "pending",
+      "outcome": null
+    },
+    {
+      "id": "TAO-20820",
+      "ticker": "TAO",
+      "issued_day": 20820,
+      "issued_at": "2027-01-02T03:33:56Z",
+      "price_at_issue": 145.13028176889173,
+      "call": "VENTE",
+      "resolves_day": 20823,
       "status": "pending",
       "outcome": null
     }

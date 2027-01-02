@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T03:57:36Z",
-  "resume": "2 robot(s) à surveiller sur 15 : Éva, Sophie.",
+  "updated_at": "2027-01-02T03:38:12Z",
+  "resume": "1 robot(s) à surveiller sur 15 : Éva.",
   "robots": [
     {
       "prenom": "Léa",
@@ -8,14 +8,14 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:10:58Z",
-      "age_h": 0.8,
+      "derniere_donnee": "2027-01-02T02:54:02Z",
+      "age_h": 0.7,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2027-01-01T03:10:51Z"
+        "at": "2027-01-02T02:53:55Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Noé",
@@ -23,14 +23,14 @@
       "workflow": "news-feed.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:11:36Z",
-      "age_h": 0.8,
+      "derniere_donnee": "2027-01-02T02:54:34Z",
+      "age_h": 0.7,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2027-01-01T03:11:26Z"
+        "at": "2027-01-02T02:54:12Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Paul",
@@ -38,14 +38,14 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:11:23Z",
-      "age_h": 0.8,
+      "derniere_donnee": "2027-01-02T02:54:08Z",
+      "age_h": 0.7,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2027-01-01T03:10:51Z"
+        "at": "2027-01-02T02:53:55Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Inès",
@@ -55,10 +55,10 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2027-01-01T03:15:25Z"
+        "at": "2027-01-02T01:41:45Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Max",
@@ -66,14 +66,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:57:25Z",
+      "derniere_donnee": "2027-01-02T03:38:02Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Éva",
@@ -81,16 +81,16 @@
       "workflow": "technical-daily.yml",
       "statut": "en_retard",
       "details": [
-        "dernière donnée il y a 52 h (tolérance 30 h)"
+        "dernière donnée il y a 76 h (tolérance 30 h)"
       ],
       "derniere_donnee": "2026-12-30T00:00:00Z",
-      "age_h": 52,
+      "age_h": 75.6,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
-      "jours_de_probleme": 4,
-      "jour": "2027-01-01"
+      "jours_de_probleme": 5,
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Théo",
@@ -98,31 +98,29 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:57:26Z",
+      "derniere_donnee": "2027-01-02T03:38:04Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Sophie",
       "role": "Analyste IA : explique pourquoi le marché bouge (faits mesurés + titres de presse, nombres contrôlés)",
       "workflow": "technical-daily.yml",
-      "statut": "en_retard",
-      "details": [
-        "dernière donnée il y a 48 h (tolérance 32 h)"
-      ],
-      "derniere_donnee": "2026-12-30T03:40:22Z",
-      "age_h": 48.3,
+      "statut": "ok",
+      "details": [],
+      "derniere_donnee": "2027-01-02T03:38:12Z",
+      "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
-      "jours_de_probleme": 1,
-      "jour": "2027-01-01"
+      "jours_de_probleme": 0,
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Pia",
@@ -130,14 +128,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:57:27Z",
+      "derniere_donnee": "2027-01-02T03:38:05Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Alice",
@@ -145,14 +143,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:57:35Z",
+      "derniere_donnee": "2027-01-02T03:38:12Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Camille",
@@ -160,14 +158,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:57:36Z",
+      "derniere_donnee": "2027-01-02T03:38:12Z",
       "age_h": 0,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Fabien",
@@ -175,14 +173,14 @@
       "workflow": "price-alerts.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2027-01-01T03:11:23Z",
-      "age_h": 0.8,
+      "derniere_donnee": "2027-01-02T02:54:08Z",
+      "age_h": 0.7,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2027-01-01T03:10:51Z"
+        "at": "2027-01-02T02:53:55Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Clara",
@@ -190,14 +188,14 @@
       "workflow": "technical-daily.yml",
       "statut": "ok",
       "details": [],
-      "derniere_donnee": "2026-12-31T23:59:00Z",
-      "age_h": 4,
+      "derniere_donnee": "2027-01-01T23:59:00Z",
+      "age_h": 3.7,
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Gaspard",
@@ -210,7 +208,7 @@
         "at": "2026-12-31T13:05:05Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     },
     {
       "prenom": "Victor",
@@ -220,14 +218,13 @@
       "details": [],
       "dernier_passage": {
         "conclusion": "success",
-        "at": "2026-12-31T03:45:47Z"
+        "at": "2027-01-01T03:52:51Z"
       },
       "jours_de_probleme": 0,
-      "jour": "2027-01-01"
+      "jour": "2027-01-02"
     }
   ],
   "a_ameliorer": [
-    "Éva : problème depuis 4 jours (dernière donnée il y a 52 h (tolérance 30 h)). À corriger : dis-moi « corrige Éva ».",
-    "Sophie : dernière donnée il y a 48 h (tolérance 32 h). À surveiller (1er jour)."
+    "Éva : problème depuis 5 jours (dernière donnée il y a 76 h (tolérance 30 h)). À corriger : dis-moi « corrige Éva »."
   ]
 }

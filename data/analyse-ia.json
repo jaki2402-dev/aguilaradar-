@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-30T03:40:22Z",
+  "updated_at": "2027-01-02T03:38:12Z",
   "modele": "openai",
   "avertissement": "Rédigé par un modèle d'IA automatique à partir de faits mesurés par les robots ; non vérifié par un humain. Les nombres cités sont contrôlés, pas le raisonnement.",
-  "explication": "Le marché crypto recule face à la baisse des prix du pétrole et à la faiblesse de l'indice peur/cupidité à 10/100, signalant un sentiment très négatif.",
+  "explication": "Le marché crypto recule sous le poids des tensions géopolitiques au Moyen-Orient, les investisseurs fuyant vers des actifs perçus comme plus sûrs.",
   "catalyseurs": [
-    "BTC et ETH en baisse de respectivement 1.95 % et 2.39 % sur 24h [non référencé]",
-    "Prix du Brent et du WTI en baisse malgré les tensions du Moyen-Orient, sous l'effet de la hausse des stocks américains [1][8][9]",
-    "Indice peur/cupidité à 10/100, niveau extrême de peur [non référencé]"
+    "Attaques US-Israël contre l'Iran [1]",
+    "Baisse du Bitcoin suite aux frappes iraniennes [5]",
+    "Internet coupé en Iran [3]"
   ],
-  "a_surveiller": "Les flux ETF Bitcoin sur les prochains jours, notamment le 24 décembre (+281.7 M$) qui pourrait soutenir le marché si le sentiment s'améliore.",
+  "a_surveiller": "L'évolution des prix du pétrole et la réaction des marchés face à d'éventuelles nouvelles escalades au Moyen-Orient.",
   "certitude": "faible",
-  "faits_utilises": 17,
+  "faits_utilises": 18,
   "errors": [
     "openai/gpt-4.1-mini réponse non JSON (200 text/plain) : OK ",
     "openai/gpt-4o-mini réponse non JSON (200 text/plain) : OK ",

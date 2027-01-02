@@ -1,9 +1,159 @@
 {
-  "last_scan_at": "2026-12-31T03:50:09Z",
+  "last_scan_at": "2027-01-02T03:38:03Z",
   "scanned_count": 200,
-  "excluded_meme_count": 11,
-  "methodology": "Criblage automatique du 2026-12-31 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 0 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
+  "excluded_meme_count": 10,
+  "methodology": "Criblage automatique du 2027-01-02 (GitHub Action, sans quota Claude) : Top 200 CoinGecko en EUR, memecoins/stablecoins/jetons enveloppés exclus, repli 7 j entre -8 % et -35 %, volume/cap ≤ 25 %, score 0-10 = repli 7 j + distance au plus haut + liquidité. 3 nouvelle(s) entrée(s) (max 3). Repère de repli mesuré, jamais une prédiction.",
   "opportunities": [
+    {
+      "id": "opp-20270102-arb",
+      "ticker": "ARB",
+      "name": "Arbitrum",
+      "cgId": "arbitrum",
+      "image": "https://coin-images.coingecko.com/coins/images/16547/large/arb.jpg?1721358242",
+      "price_eur": 0.083615,
+      "market_cap": 602463687,
+      "market_cap_rank": 81,
+      "change_24h_pct": -6.25,
+      "change_7d_pct": -19.28,
+      "change_30d_pct": -25.44,
+      "ath_change_pct": -96.17,
+      "opportunity_score": 7.2,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -19,3 % sur 7 j, à -96,2 % de son plus haut historique, rang 81, liquidité normale. Repère mesuré sur les cours du 2027-01-02 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2027-01-02T03:38:03Z",
+      "price_at_flag": 0.083615,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2027-01-02T03:38:03Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2027-01-03T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-05T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-09T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-16T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-07-01T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20270102-wld",
+      "ticker": "WLD",
+      "name": "Worldcoin",
+      "cgId": "worldcoin-wld",
+      "image": "https://coin-images.coingecko.com/coins/images/31069/large/worldcoin.jpeg?1696529903",
+      "price_eur": 0.203573,
+      "market_cap": 813504122,
+      "market_cap_rank": 66,
+      "change_24h_pct": -6.94,
+      "change_7d_pct": -18.68,
+      "change_30d_pct": -11.85,
+      "ath_change_pct": -98.1,
+      "opportunity_score": 7.1,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -18,7 % sur 7 j, à -98,1 % de son plus haut historique, rang 66, liquidité normale. Repère mesuré sur les cours du 2027-01-02 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2027-01-02T03:38:03Z",
+      "price_at_flag": 0.203573,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2027-01-02T03:38:03Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2027-01-03T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-05T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-09T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-16T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-07-01T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
+    {
+      "id": "opp-20270102-xrp",
+      "ticker": "XRP",
+      "name": "XRP",
+      "cgId": "ripple",
+      "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
+      "price_eur": 0.684284,
+      "market_cap": 43620806104,
+      "market_cap_rank": 6,
+      "change_24h_pct": -2.67,
+      "change_7d_pct": -11.7,
+      "change_30d_pct": -22.54,
+      "ath_change_pct": -79.17,
+      "opportunity_score": 6.9,
+      "recognized": true,
+      "sparkline": [],
+      "tags": [],
+      "reason": "Repli de -11,7 % sur 7 j, à -79,2 % de son plus haut historique, rang 6, liquidité normale. Repère mesuré sur les cours du 2027-01-02 (CoinGecko, EUR), pas une prédiction.",
+      "flagged_at": "2027-01-02T03:38:03Z",
+      "price_at_flag": 0.684284,
+      "threshold_pct": 5,
+      "price_refreshed_at": "2027-01-02T03:38:03Z",
+      "horizons": {
+        "j1": {
+          "check_at": "2027-01-03T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j3": {
+          "check_at": "2027-01-05T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j7": {
+          "check_at": "2027-01-09T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "j14": {
+          "check_at": "2027-01-16T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        },
+        "m6": {
+          "check_at": "2027-07-01T03:38:03Z",
+          "status": "pending",
+          "outcome": null
+        }
+      }
+    },
     {
       "id": "opp-20261230-xdc",
       "ticker": "XDC",
@@ -6206,5 +6356,5 @@
       "archived_reason": "Declin specifique a l'actif confirme sur 3 cycles consecutifs, plus severe que le marche a chaque fois (-3,37% le 23/10, -6,19% le 24/10, -2,92% le 25/10 sur 24h) : -11,6% sur 7j, declin lisible sur la 2e moitie de la semaine dans le sparkline (pic ~5,3 USD en milieu de semaine, repli regulier jusqu'a ~4,46-4,49 USD)."
     }
   ],
-  "last_checked_at": "2026-12-31T03:50:09Z"
+  "last_checked_at": "2027-01-02T03:38:03Z"
 }
